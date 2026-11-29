@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lineare Funktionen – Selbstlernen</title>
+<style>
+/* VOICE everyday learning: ruhig, klar, ermutigend – Schüler*innen arbeiten allein
+   IDEA ein Matheheft mit Karopapier, in dem die Lehrkraft mit Textmarker markiert hat (gelb = m, rosa = n)
+   PICTURE pro Modul ein großes Koordinatensystem / eine Tabelle auf Karopapier, die sich bewegt (senkrechte Linie, Steigungsdreieck)
+   COLOUR weißes Papier, blau-schwarze Tinte, Karo-Hellblau, Marker gelb + rosa, Rotstift für Korrekturen, Grün für richtig
+   TYPE Calibri für alles
+   LAYOUT oben Lernpfad mit 5 Stationen; darunter das aktive Modul in einer Spalte (max 980px); Hilfe-Knopf immer unten rechts */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121a24);--paper:light-dark(#ffffff,#16212e);--ink:light-dark(#1d2a44,#e8eef7);--soft:light-dark(#55627a,#a9b6c8);
+--grid:light-dark(#d6e4f2,#24374c);--grid2:light-dark(#b9cfe6,#2f4a66);--line:light-dark(#c9d5e3,#2c3d52);
+--m:light-dark(#ffe14d,#a88f00);--mInk:light-dark(#5a4a00,#fff3a8);--n:light-dark(#ff9cc8,#a8326a);--nInk:light-dark(#7a1446,#ffd2e6);
+--red:light-dark(#d2232a,#ff6b6b);--ok:light-dark(#127a45,#4fd08c);--okBg:light-dark(#e3f6ec,#123426);--badBg:light-dark(#fde8e8,#3a1618);
+--tip:light-dark(#fff7d6,#2b2710);--blue:light-dark(#2457c5,#7aa7ff);--panel:light-dark(#f3f7fb,#1b2838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Calibri,Carlito,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-weight:700;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(28px,4vw,38px);margin-bottom:6px}h3{font-size:24px;margin:22px 0 6px}
+p{margin:8px 0}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:10px max(16px,4vw) 8px}
+.topRow{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;justify-content:space-between}
+.topRow small{color:var(--soft);font-size:14px}
+.route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px;position:relative}
+.route a{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);color:var(--ink);text-decoration:none;background:var(--paper);min-height:44px}
+.route a b{font-size:15px;line-height:1.2}.route a span{font-size:13px;color:var(--soft)}
+.route a.on{border-color:var(--blue);box-shadow:inset 0 -4px 0 var(--blue)}
+.route a.done{background:var(--okBg);border-color:var(--ok)}
+.route .sh{display:none}
+.route a.done b::after{content:" ✓";color:var(--ok)}
+main{max-width:980px;margin:0 auto;padding:18px max(16px,4vw) 120px}
+section.view{display:none}section.view.on{display:block}
+.paper{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--line);border-radius:12px;padding:18px}
+.lead{font-size:19px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+.mk{background:var(--m);color:var(--mInk);padding:0 4px;border-radius:4px;font-weight:700}
+.nk{background:var(--n);color:var(--nInk);padding:0 4px;border-radius:4px;font-weight:700}
+.def{border-left:6px solid var(--blue);background:var(--panel);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.heft{border:2px dashed var(--soft);border-radius:12px;padding:12px 16px;margin:18px 0;background:var(--paper)}
+.heft h3{margin:0 0 4px;font-size:22px}
+.heft h3::before{content:"✎ ";color:var(--blue)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card h4{margin:0 0 6px;font-size:16px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;fill:var(--ink)}
+.fig{max-width:460px;margin:0 auto}
+#m2Graph{max-width:170px;margin:0 auto}
+table.wt{border-collapse:collapse;margin:8px 0;font-variant-numeric:tabular-nums}
+table.wt td,table.wt th{border:1.5px solid var(--ink);padding:6px 12px;text-align:center;min-width:44px}
+table.wt th{background:var(--panel)}
+.scroll{overflow-x:auto}
+.task{border:2px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;background:var(--paper)}
+.task.ok{border-color:var(--ok)}
+.task h3{margin-top:0}
+.task .q{margin:8px 0 12px;padding:10px 14px;border-left:5px solid var(--blue);background:var(--panel);border-radius:0 10px 10px 0}
+.task .q .wt{background:var(--paper)}
+.instr{padding:10px 14px;border:2px solid var(--blue);border-radius:10px;background:var(--panel)}
+.instr::before{content:"Arbeitsauftrag: ";font-weight:700;color:var(--blue)}
+.fields label>span{font-weight:700}
+b.op{color:var(--blue)}
+.fields{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+.fields label{display:flex;gap:8px;align-items:center;white-space:nowrap}
+input[type=text]{font:inherit;font-size:17px;width:7.5em;padding:8px 10px;border:2px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input[type=text]:focus,button:focus-visible,a:focus-visible,select:focus{outline:3px solid var(--blue);outline-offset:2px}
+input.right{border-color:var(--ok);background:var(--okBg)}input.wrong{border-color:var(--red);background:var(--badBg)}
+select{font:inherit;padding:8px;border-radius:8px;border:2px solid var(--soft);background:var(--bg);color:var(--ink);min-height:44px}
+.choice{display:flex;flex-wrap:wrap;gap:8px}
+.choice button{min-width:90px;font-weight:700}
+.choice button.sel{border-color:var(--blue);background:var(--panel);box-shadow:inset 0 0 0 2px var(--blue)}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel)}
+button.main{background:var(--ink);color:var(--bg)}
+button.main:hover{opacity:.9}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;position:relative}
+button.locked{opacity:.5;cursor:not-allowed;border-style:dashed}
+button.locked:hover{background:var(--paper)}
+.pop{position:absolute;z-index:4;display:none;width:280px;max-width:100%;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:15px;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.pop.show{display:block}
+.mk,.nk{display:inline-block;vertical-align:middle}
+:root{--ax:light-dark(#b9efc6,#1d5c33);--axI:light-dark(#0c4520,#d4f7de);--ay:light-dark(#b5dbff,#1c4a78);--ayI:light-dark(#0a355f,#d6ebff);
+--bx:light-dark(#ffd2a6,#7a4310);--bxI:light-dark(#5e2c00,#ffe6cc);--by:light-dark(#ddcbff,#4b2f8a);--byI:light-dark(#35196e,#ebe1ff)}
+.ax,.ay,.bx,.by{padding:0 4px;border-radius:4px;font-weight:700}
+.ax{background:var(--ax);color:var(--axI)}.ay{background:var(--ay);color:var(--ayI)}.bx{background:var(--bx);color:var(--bxI)}.by{background:var(--by);color:var(--byI)}
+.fr .ax,.fr .ay,.fr .bx,.fr .by{padding:0 3px}
+.namebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.namebox input{width:min(100%,320px)}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:var(--okBg);margin:12px 0}
+.warn{padding:12px 16px;border-radius:12px;background:var(--badBg);color:var(--red);font-weight:700;margin:12px 0}
+textarea{font:15px/1.4 ui-monospace,Consolas,monospace;width:100%;min-height:110px;padding:10px;border:2px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink)}
+.codebox{min-height:90px;word-break:break-all}
+table.res{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;width:100%}
+table.res th,table.res td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.res th{background:var(--panel);position:sticky;top:0}
+table.res td.n{white-space:nowrap}
+table.res .g{color:var(--ok);font-weight:700}table.res .r{color:var(--red);font-weight:700}table.res .s{color:var(--soft)}
+.foot{margin-top:40px;text-align:right;font-size:14px}.foot a{color:var(--soft)}
+.pop ul{margin:6px 0 0;padding-left:20px}
+.pop b{color:inherit}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;display:none}
+.fb.show{display:block}.fb.ok{background:var(--okBg);color:var(--ok);font-weight:700}.fb.bad{background:var(--badBg);color:var(--red)}
+.fb.bad b{color:var(--red)}
+.hint{background:var(--tip);border-radius:10px;padding:10px 14px;margin-top:10px;display:none}
+.hint.show{display:block}
+.sol{border:2px solid var(--blue);border-radius:10px;padding:10px 14px;margin-top:10px;display:none;background:var(--paper)}
+.sol.show{display:block}
+.wt.lt td,.wt.lt th{text-align:left}
+body.cv .route a:not([data-r=m11]),body.cv .ghOnly{display:none!important}
+body.cv .route{grid-template-columns:minmax(0,1fr)}
+#verChoose .card a.go{display:inline-block;margin-top:6px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.aufg{border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:18px 0;background:var(--paper)}
+.aufg>h3{margin-top:4px}.aufg h4.sk{margin:16px 0 4px;font-size:17px;color:var(--soft)}
+.examHead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}.examHead h3{margin:0 8px 0 0}
+.klsel button{font-weight:700}
+.photo{border:2px solid var(--blue);border-radius:12px;padding:10px 14px;margin-top:14px;background:var(--panel)}
+.photo h4{margin:2px 0 4px}.ph-prev{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.ph-prev img{max-height:120px;border-radius:8px;border:1px solid var(--line)}
+.fbk h5{margin:10px 0 4px;font-size:16px}.fbk h5.g,.fbk p.g{color:var(--ok)}.fbk h5.r{color:var(--red)}
+.fbk .err{margin:6px 0;padding:6px 10px;border-left:4px solid var(--red);background:var(--paper);border-radius:0 8px 8px 0}.fbk .tp{margin-top:4px;color:var(--ink)}
+.fbk .sw{margin:6px 0;padding:6px 10px;border-left:4px solid var(--blue);background:var(--paper);border-radius:0 8px 8px 0}.fbk .sw span{color:var(--soft);font-size:14px}
+.fbk code{font-family:inherit;font-weight:700}.fbk .next1{font-weight:700}
+.fb.fbk{color:var(--ink);background:var(--paper);border:1px solid var(--line)}
+.calc{font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-size:19px;line-height:1.5}
+.eq{font-family:"Cambria Math","STIX Two Math","DejaVu Sans",serif;font-size:1.15em;font-weight:700}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:4px 2px;line-height:1.25}
+.fr>span{padding:0 4px}
+.fr>span:first-child{border-bottom:2px solid currentColor}
+.calc .r{color:var(--red);font-size:17px;margin-left:12px}
+.next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:26px}
+.next a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700}
+.next a.go{background:var(--ink);color:var(--bg)}
+.helpBtn{position:fixed;right:max(16px,3vw);bottom:18px;z-index:6;background:var(--red);color:#fff;border-color:var(--red);font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.helpBtn:hover{background:var(--red);opacity:.92}
+.ladder{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.ladder li{counter-increment:s;position:relative;padding:8px 10px 8px 52px;margin:6px 0;border-radius:10px;background:var(--panel)}
+.ladder li::before{content:counter(s);position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:8px 0;background:var(--paper)}
+summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+.slider{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0}
+input[type=range]{width:min(100%,320px);accent-color:var(--blue);min-height:44px}
+.badge{font-weight:700;padding:4px 10px;border-radius:8px}
+.badge.y{background:var(--okBg);color:var(--ok)}.badge.n{background:var(--badBg);color:var(--red)}
+.check li{list-style:none;margin:6px 0}
+.check{padding:0}
+.check label{display:flex;gap:10px;align-items:flex-start}
+.check input{width:22px;height:22px;margin-top:3px}
+.status{display:grid;gap:8px;margin:12px 0}
+.status div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;background:var(--panel);flex-wrap:wrap}
+.tag{font-size:14px;color:var(--soft)}
+.small{font-size:15px;color:var(--soft)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+@media(max-width:760px){.route a span{display:none}.cols,.cols3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.route{grid-template-columns:repeat(6,minmax(0,1fr))}.route .lg{display:none}.route .sh{display:inline}.route a{align-items:center;justify-content:center;padding:6px}.route a b{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.task.ok{transition:border-color .3s}}
+
+/* Schritt-für-Schritt */
+.stp{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0;background:var(--paper)}
+.stpTitle{margin:0 0 6px}
+.stpCols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;font-weight:700;color:var(--soft);font-size:14px;padding:0 10px 4px;border-bottom:1px solid var(--line)}
+.stpRows{display:grid;gap:4px;margin-top:6px}
+.stpRow{border-radius:10px;padding:6px 10px;border-left:4px solid transparent}
+.stpRow.hid{display:none}
+.stpRow.cur{background:var(--panel);border-left-color:var(--blue)}
+.stpHd{font-weight:700;color:var(--blue);margin:10px 0 4px}
+.stpGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.stpHow{display:flex;gap:10px;align-items:flex-start}
+.stpNo{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px}
+.stpRow:not(.cur) .stpNo{background:var(--soft)}
+.stpEx .calc{margin:0}
+.stpBar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.stpBtns{display:flex;gap:8px;flex-wrap:wrap}
+.stpBtns button[disabled]{opacity:.45;cursor:default}
+/* Wahl der Darstellung */
+.modeSw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--panel)}
+.modeSw>span{font-weight:700;margin-right:4px}
+.modeSw button.sel{border-color:var(--blue);box-shadow:inset 0 -3px 0 var(--blue);font-weight:700}
+.modeSw small{flex-basis:100%;color:var(--soft)}
+body:not(.modeAll) .vAll{display:none}
+body.modeAll .vStep{display:none}
+body.modeAll .stp .stpRow.hid{display:block}
+body.modeAll .stp .stpRow.cur{background:none;border-left-color:transparent}
+body.modeAll .stp .stpNo{background:var(--soft)}
+body.modeAll .stp .stpBar{display:none}
+.swLink{margin:6px 0 0;text-align:right}
+.linkbtn{background:none;border:0;padding:4px 2px;min-height:0;color:var(--blue);text-decoration:underline;font-weight:700;cursor:pointer}
+body:not(.modeAll) .stp .swToStep{display:none}
+body.modeAll .stp .swToAll{display:none}
+.dual .vAll>.swLink{text-align:left;margin:0 0 6px}
+@media(max-width:700px){.stpGrid,.stpCols{grid-template-columns:1fr;gap:6px}.stpCols span:last-child{display:none}.stpEx{padding-left:38px}}
+
+.stpEx>p{margin:2px 0}
+.stpEx .scroll,.stpEx .paper{margin:4px 0}
+.stpEx .calc>div{white-space:normal}
+body:not(.modeAll) .cols:has(.stp){grid-template-columns:1fr}
+.stp{container-type:inline-size}
+@container (max-width:600px){.stpGrid,.stpCols{grid-template-columns:1fr;gap:6px}.stpCols span:last-child{display:none}.stpEx{padding-left:38px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topRow"><h1>Lineare Funktionen – Selbstlernen</h1><small id="progTxt">11 Stationen</small></div>
+  <nav class="route" aria-label="Lernpfad">
+    <a href="#m1" data-r="m1"><b><span class="lg">1 · Was ist eine Funktion?</span><span class="sh">1</span></b><span>ca. 15 min</span></a>
+    <a href="#m2" data-r="m2"><b><span class="lg">2 · Darstellungsformen</span><span class="sh">2</span></b><span>ca. 10 min</span></a>
+    <a href="#m3" data-r="m3"><b><span class="lg">3 · Lineare Funktionen</span><span class="sh">3</span></b><span>ca. 20 min</span></a>
+    <a href="#m4" data-r="m4"><b><span class="lg">4 · Funktionsterm anwenden</span><span class="sh">4</span></b><span>ca. 25 min</span></a>
+    <a href="#m5" data-r="m5"><b><span class="lg">5 · Term ablesen</span><span class="sh">5</span></b><span>ca. 20 min</span></a>
+    <a href="#m6" data-r="m6"><b><span class="lg">6 · Graph zeichnen</span><span class="sh">6</span></b><span>ca. 15 min</span></a>
+    <a href="#m7" data-r="m7"><b><span class="lg">7 · Term aus zwei Punkten</span><span class="sh">7</span></b><span>ca. 20 min</span></a>
+    <a href="#m8" data-r="m8"><b><span class="lg">8 · Achsenschnittpunkte</span><span class="sh">8</span></b><span>ca. 15 min</span></a>
+    <a href="#m9" data-r="m9"><b><span class="lg">9 · Schnittpunkt zweier Geraden</span><span class="sh">9</span></b><span>ca. 20 min</span></a>
+    <a href="#m10" data-r="m10"><b><span class="lg">10 · Sachaufgaben</span><span class="sh">10</span></b><span>ca. 20 min</span></a>
+    <a href="#m11" data-r="m11"><b><span class="lg">11 · Übungsklausuren</span><span class="sh">K</span></b><span>je ca. 90 min</span></a>
+  </nav>
+</header>
+
+<main>
+<!-- ================= START ================= -->
+<section class="view" id="v-start">
+  <h2>So arbeitest du</h2>
+  <p class="lead">Hier lernst du selbstständig, was eine <b>Funktion</b> ist und wie man mit <b>linearen Funktionen</b> rechnet. Arbeite die Stationen der Reihe nach durch – oben siehst du deinen Lernpfad.</p>
+  <div class="cols">
+    <div class="card">
+      <h4>In jeder Station</h4>
+      <ol>
+        <li><b>Du wählst, wie du lernst:</b> Oben in jeder Station kannst du <b>Schritt für Schritt</b> wählen (links steht, was man jetzt macht und wie man es macht, rechts dieselbe Zeile im Beispiel – mit <b>Nächster Schritt</b> kommt die nächste Zeile dazu) oder <b>Alles auf einmal</b> (die ganze Rechnung sofort). Das gilt für die Beispiele und für die Lösungswege.</li>
+        <li><b>Lesen &amp; ausprobieren:</b> kurze Erklärung mit Beispiel.</li>
+        <li><b>Notiere für die Klausur:</b> Den gestrichelten Kasten „Notiere für die Klausur“ schreibst du in dein Heft ab.</li>
+        <li><b>Übung:</b> Erst im Heft rechnen, dann das Ergebnis eintippen und auf <b>Prüfen</b> klicken.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h4>Wenn du nicht weiterkommst</h4>
+      <p>Bei jeder Übung gibt es <b>Tipp 1</b>, <b>Tipp 2</b> und einen <b>Lösungsweg</b> – immer in dieser Reihenfolge: Tipp 2 öffnet sich erst nach Tipp 1, der Lösungsweg erst nach Tipp 2 und deinem ersten Prüfversuch. Unten rechts findest du außerdem immer den roten Knopf <b>Hilfe</b> mit Spickzettel und Rechenhilfen.</p>
+      <p class="small">Eingabe: Komma oder Punkt (2,5 oder 2.5), Brüche als 3/4, Minus mit -.</p>
+    </div>
+  </div>
+  <div class="def"><b>Zehn Stationen und Übungsklausuren:</b> Die Stationen 1–10 bauen aufeinander auf, deshalb bearbeitest du sie der Reihe nach. In Station 11 testest du dich mit Übungsklausuren. Du musst nicht alles auf einmal schaffen: Die Minutenangaben oben zeigen dir ungefähr, wie lange jede Station dauert. Dein Fortschritt bleibt auf diesem Gerät gespeichert – beim nächsten Mal machst du einfach dort weiter, wo du aufgehört hast.</div>
+  <div id="nameArea"></div>
+  <div class="next"><span></span><a class="go" href="#m1" id="goM1">Los geht’s: Station 1 →</a></div>
+</section>
+
+<!-- ================= M1 ================= -->
+<section class="view" id="v-m1">
+  <h2>1 · Was ist eine Funktion?</h2>
+  <div class="meta"><span class="chip">ca. 15 Minuten</span><span class="chip">Heft + Stift bereitlegen</span></div>
+  <p class="lead">Im Alltag ordnen wir ständig Dingen etwas zu: jeder Person ihr Geburtsdatum, jedem Einkauf seinen Preis. Eine <b>Funktion</b> ist eine ganz besondere Zuordnung.</p>
+  <div class="def"><b>Definition:</b> Eine <b>Funktion</b> ist eine Zuordnung, bei der<br>1) <b>jedem</b> Wert der Ausgangsmenge<br>2) <b>genau ein</b> Wert der Zielmenge zugeordnet wird.<br>Bei uns heißt das meistens: <b>Jedem x-Wert wird genau ein y-Wert zugeordnet.</b><br>Es gibt also zwei Arten, wie etwas <b>keine</b> Funktion sein kann: Ein x-Wert bekommt <b>gar keinen</b> y-Wert (verletzt „jedem“) – oder ein x-Wert bekommt <b>mehrere</b> y-Werte (verletzt „genau ein“).</div>
+  <div class="cols3">
+    <div class="card"><h4>Funktion ✓</h4><div id="m1ArrowOk"></div><p class="small">Jede Person hat genau eine Lieblingsfarbe. Dass Ali und Ben dieselbe Farbe haben, ist erlaubt.</p></div>
+    <div class="card"><h4>Keine Funktion ✗ (zwei)</h4><div id="m1ArrowNo"></div><p class="small">Cem werden <b>zwei</b> Farben zugeordnet. Das verletzt „genau ein“.</p></div>
+    <div class="card"><h4>Keine Funktion ✗ (keiner)</h4><div id="m1ArrowNo2"></div><p class="small">Cem wird <b>gar keine</b> Farbe zugeordnet. Das verletzt „jedem“.</p></div>
+  </div>
+  <h3>Der Test beim Graphen: die senkrechte Linie</h3>
+  <p>Schiebe die rote senkrechte Linie hin und her. Bei einer Funktion muss sie den Graphen an <b>jeder</b> Stelle <b>genau einmal</b> schneiden. Schneidet sie ihn irgendwo <b>mehr als einmal</b> (mehrere y-Werte) oder <b>gar nicht</b> (kein y-Wert), dann ist es <b>keine</b> Funktion.</p>
+  <div class="slider"><label for="vx">x-Wert der Linie:</label><input type="range" id="vx" min="-5" max="5" step="0.25" value="1"><span id="vxVal" class="chip">x = 1</span></div>
+  <div class="cols">
+    <div class="paper"><div id="vA"></div><p id="vAtxt"></p></div>
+    <div class="paper"><div id="vB"></div><p id="vBtxt"></p></div>
+  </div>
+  <div class="heft"><h3>Notiere für die Klausur</h3>
+    <p><b>Funktion:</b> Eine Zuordnung, bei der <b>jedem</b> x-Wert <b>genau ein</b> y-Wert zugeordnet wird.</p>
+    <p><b>Test beim Graphen:</b> Jede senkrechte Linie muss den Graphen <b>genau einmal</b> schneiden. Zweimal oder öfter ⇒ keine Funktion. Gar nicht ⇒ auch keine Funktion.</p>
+    <p>Zeichne dir dazu je ein Beispiel für „Funktion“ und „keine Funktion“ (Pfeildiagramm) ab.</p>
+  </div>
+  <h3>Übung: Funktion oder nicht?</h3>
+  <p class="instr">Entscheide bei jeder Zuordnung, ob sie eine Funktion ist. Klicke danach auf <b>Prüfen</b>.</p>
+  <div id="t-m1"></div>
+  <div class="next"><a href="#start">← Start</a><a class="go" href="#m2">Weiter zu Station 2 →</a></div>
+</section>
+
+<!-- ================= M2 ================= -->
+<section class="view" id="v-m2">
+  <h2>2 · Darstellungsformen</h2>
+  <div class="meta"><span class="chip">ca. 10 Minuten</span></div>
+  <p class="lead">Ein und dieselbe Funktion kann man auf verschiedene Arten aufschreiben. Hier siehst du <b>eine</b> Funktion in sechs Darstellungen.</p>
+  <div class="def"><b>Beispiel Handyvertrag:</b> Der Vertrag kostet 5 € Grundgebühr pro Monat. Jedes Gigabyte (GB) Datenvolumen kostet zusätzlich 2 €. <br>x = Anzahl der GB, y = Preis in €.</div>
+  <div class="cols3">
+    <div class="card"><h4>1. Text</h4><p>„5 € Grundgebühr und 2 € pro GB.“</p></div>
+    <div class="card"><h4>2. Funktionsgleichung</h4><p class="calc">f(x) = 2 · x + 5</p></div>
+    <div class="card"><h4>3. Wertetabelle</h4><div class="scroll"><table class="wt"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y</th><td>5</td><td>7</td><td>9</td><td>11</td></tr></table></div></div>
+    <div class="card"><h4>4. Punkte</h4><p class="calc">P₁(0|5) · P₂(1|7) · P₃(2|9)</p><p class="small">Erst x, dann y – getrennt durch einen Strich.</p></div>
+    <div class="card"><h4>5. Pfeildiagramm</h4><div id="m2Arrow"></div></div>
+    <div class="card"><h4>6. Graph</h4><div id="m2Graph"></div></div>
+  </div>
+  <div class="heft"><h3>Notiere für die Klausur</h3>
+    <p><b>Darstellungsformen einer Funktion:</b> Text, Funktionsgleichung, Wertetabelle, Punkte, Pfeildiagramm, Graph.</p>
+    <p>Schreibe das Beispiel „Handyvertrag“ mit Wertetabelle, Gleichung und zwei Punkten ab.</p>
+  </div>
+  <h3>Übung: Eine Funktion – verschiedene Darstellungen</h3>
+  <div id="t-m2"></div>
+  <div class="next"><a href="#m1">← Station 1</a><a class="go" href="#m3">Weiter zu Station 3 →</a></div>
+</section>
+
+<!-- ================= M3 ================= -->
+<section class="view" id="v-m3">
+  <h2>3 · Lineare Funktionen</h2>
+  <div class="meta"><span class="chip">ca. 20 Minuten</span><span class="chip">Wertetabelle → Funktionsterm</span></div>
+  <p class="lead">Bei manchen Funktionen wächst y immer um <b>denselben</b> Wert, wenn x um 1 wächst. Solche Funktionen heißen <b>linear</b> – ihr Graph ist eine Gerade.</p>
+  <div class="paper"><div class="scroll" id="m3Demo"></div>
+    <div class="steps"><button id="m3Prev">Beispiel 1</button><button id="m3Next">Beispiel 2</button></div>
+    <p id="m3DemoTxt"></p>
+  </div>
+  <div class="def"><b>Funktionsterm einer linearen Funktion:</b> <span class="calc">f(x) = <span class="mk">m</span> · x + <span class="nk">n</span></span><br>
+    <span class="mk">m</span> = <b>Steigung</b>: um so viel ändert sich y, wenn x um 1 größer wird.<br>
+    <span class="nk">n</span> = <b>y-Achsenabschnitt</b>: der y-Wert bei x = 0 (dort schneidet die Gerade die y-Achse).</div>
+  <div class="heft"><h3>Notiere für die Klausur</h3>
+    <p><b>Lineare Funktion:</b> f(x) = m · x + n &nbsp; (m = Steigung, n = y-Achsenabschnitt)</p>
+    <p>So findest du den Term aus einer Wertetabelle:<br>1. Um wie viel ändert sich y, wenn x um 1 wächst? → <b>m</b><br>2. Welcher y-Wert gehört zu x = 0? → <b>n</b></p>
+    <p>Schreibe Beispiel 1 mit den Pfeilen ab.</p>
+  </div>
+  <h3>Übung: Funktionsterm aus der Wertetabelle</h3>
+  <div id="t-m3"></div>
+  <details><summary>Noch eine Tabelle zum Üben (nach Bedarf)</summary><div id="g-m3"></div></details>
+  <div class="next"><a href="#m2">← Station 2</a><a class="go" href="#m4">Weiter zu Station 4 →</a></div>
+</section>
+
+<!-- ================= M4 ================= -->
+<section class="view" id="v-m4">
+  <h2>4 · Mit dem Funktionsterm rechnen</h2>
+  <div class="meta"><span class="chip">ca. 25 Minuten</span><span class="chip">Taschenrechner erlaubt</span></div>
+  <p class="lead">Mit dem Funktionsterm kannst du zu jedem x-Wert den y-Wert berechnen – und umgekehrt.</p>
+  <div class="cols">
+    <div class="card"><h4>Version 1: x gegeben, y gesucht</h4>
+      <p>gegeben: f(x) = −4x + 28 und x = <span class="mk">3</span></p>
+      <p class="calc">f(<span class="mk">3</span>) = −4 · <span class="mk">3</span> + 28 = 16</p>
+      <p>⇒ Punkt P(3|16)</p>
+      <p class="small"><b>Einsetzen</b> und ausrechnen. Tipp: Den Term genau so in den Taschenrechner eingeben.</p></div>
+    <div class="card"><h4>Version 2: y gegeben, x gesucht</h4>
+      <p>gegeben: f(x) = −4x + 28 und y = <span class="nk">8</span></p>
+      <div class="calc">&nbsp;&nbsp;&nbsp; <span class="nk">8</span> = −4x + 28 <span class="r">| −28</span><br><span class="eq">⇔</span> −20 = −4x <span class="r">| : (−4)</span><br><span class="eq">⇔</span> &nbsp;&nbsp;&nbsp; 5 = x</div>
+      <p>⇒ Punkt P(5|8)</p>
+      <p class="small">y für f(x) einsetzen und die <b>Gleichung nach x umstellen</b>.</p></div>
+  </div>
+  <div class="heft"><h3>Notiere für die Klausur</h3>
+    <p><b>Version 1 (x gegeben):</b> x einsetzen, ausrechnen ⇒ y.</p>
+    <p><b>Version 2 (y gegeben):</b> y = Funktionsterm hinschreiben, Gleichung umstellen: erst n wegbringen, dann durch m teilen ⇒ x.</p>
+    <div class="cols" style="margin-top:8px">
+      <div><p><b>Beispiel Version 1</b><br>gegeben: f(x) = −4x + 28 und x = 3<br>gesucht: y-Wert</p>
+        <p class="calc">Rechnung: f(3) = −4 · 3 + 28 = 16<br>⇒ P(3|16)</p></div>
+      <div><p><b>Beispiel Version 2</b><br>gegeben: f(x) = −4x + 28 und y = 8<br>gesucht: x-Wert</p>
+        <div class="calc">Rechnung: &nbsp;&nbsp;&nbsp; 8 = −4x + 28 <span class="r">| −28</span><br><span class="eq">⇔</span> &nbsp; −20 = −4x <span class="r">| : (−4)</span><br><span class="eq">⇔</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5 = x<br>⇒ P(5|8)</div></div>
+    </div>
+  </div>
+  <h3>Übung: Funktionsterm anwenden</h3>
+  <p class="instr">Rechne jede Teilaufgabe im Heft mit „gegeben – gesucht – Rechnung“. Tippe dann nur das Ergebnis ein und klicke auf <b>Prüfen</b>.</p>
+  <div id="t-m4"></div>
+  <details><summary>Weitere Übungsaufgabe (nach Bedarf)</summary><div id="g-m4"></div></details>
+  <div class="def"><b>Station 4 geschafft?</b> Prima! Weiter geht es mit Station 5.</div>
+  <div class="next"><a href="#m3">← Station 3</a><a class="go" href="#m5">Weiter zu Station 5 →</a></div>
+</section>
+
+<!-- ================= M5 ================= -->
+<section class="view" id="v-m5">
+  <h2>5 · Funktionsterm aus dem Graphen ablesen</h2>
+  <div class="meta"><span class="chip">ca. 20 Minuten</span><span class="chip">Taschenrechner erlaubt</span></div>
+  <p class="lead">Bei einer Geraden kannst du <span class="nk">n</span> und <span class="mk">m</span> direkt im Koordinatensystem ablesen.</p>
+  <div class="cols">
+    <div class="paper"><div id="m5Demo"></div>
+      <div class="steps"><button data-ex="0">Gerade A</button><button data-ex="1">Gerade B</button><button data-ex="2">Gerade C</button></div></div>
+    <div>
+      <p><b>Schritt 1 – n ablesen:</b> Wo schneidet die Gerade die y-Achse? Dieser y-Wert ist <span class="nk">n</span>.</p>
+      <p><b>Schritt 2 – zwei gut ablesbare Punkte suchen:</b> Punkte, die genau auf Kästchen-Ecken liegen.</p>
+      <p><b>Schritt 3 – Steigungsdreieck:</b> Vom linken Punkt aus <b>nach rechts</b> und dann <b>nach oben (+)</b> bzw. <b>nach unten (−)</b> zum zweiten Punkt gehen.</p>
+      <p class="calc">m = <span class="fr"><span>nach oben/unten</span><span>nach rechts</span></span> &nbsp;&nbsp; oder &nbsp;&nbsp; m = <span class="fr"><span>y₂ − y₁</span><span>x₂ − x₁</span></span></p>
+      <p id="m5DemoTxt" class="def"></p>
+    </div>
+  </div>
+  <div class="heft"><h3>Notiere für die Klausur</h3>
+    <p><b>Funktionsterm ablesen:</b><br>
+    <b>Schritt 1:</b> n ablesen: n = y-Wert am Schnittpunkt mit der y-Achse.<br>
+    <b>Schritt 2:</b> Zwei gut ablesbare Punkte auf der Geraden suchen (genau auf Kästchen-Ecken).<br>
+    <b>Schritt 3:</b> Steigungsdreieck zeichnen: vom linken Punkt nach rechts, dann nach oben bzw. unten zum zweiten Punkt.<br>
+    <b>Schritt 4:</b> m berechnen: &nbsp;m = <span class="fr"><span>nach oben/unten</span><span>nach rechts</span></span> &nbsp;&nbsp; Geht es nach unten, ist m negativ.<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Oder mit Formel: &nbsp;m = <span class="fr"><span>y₂ − y₁</span><span>x₂ − x₁</span></span><br>
+    <b>Schritt 5:</b> m und n in f(x) = m · x + n einsetzen.</p>
+    <p>Zeichne Gerade A mit Steigungsdreieck ab.</p>
+  </div>
+  <h3>Übung: Lies m und n ab</h3>
+  <div class="paper fig"><div id="m5Task"></div></div>
+  <div id="t-m5"></div>
+  <details><summary>Weitere Gerade zum Üben (nach Bedarf)</summary><div id="g-m5"></div></details>
+  <div class="next"><a href="#m4">← Station 4</a><a class="go" href="#m6">Weiter zu Station 6 →</a></div>
+</section>
+
+<!-- ================= M6 ================= -->
+<section class="view" id="v-m6">
+  <h2>6 · Funktionsgraph zeichnen</h2>
+  <div class="meta"><span class="chip">ca. 15 Minuten</span><span class="chip">mit Lineal im Heft</span></div>
+  <p class="lead">Jetzt drehst du Station 5 um: Du hast den Funktionsterm und zeichnest den Graphen. Dafür brauchst du nur <span class="nk">n</span> und <span class="mk">m</span>.</p>
+  <div class="cols">
+    <div class="paper"><div id="m6Demo"></div>
+      <div class="steps"><button data-st="1">Schritt 1</button><button data-st="2">Schritt 2</button><button data-st="3">Schritt 3</button></div>
+      <div class="steps"><button data-dx="0">Beispiel a(x)</button><button data-dx="1">Beispiel b(x)</button></div></div>
+    <div>
+      <p><b>Schritt 1 – n eintragen:</b> Markiere den Punkt P₁(0|<span class="nk">n</span>) auf der y-Achse.</p>
+      <p><b>Schritt 2 – Steigungsdreieck:</b> Schreibe <span class="mk">m</span> als Bruch. Der <b>Nenner</b> sagt, wie weit du nach <b>rechts</b> gehst, der <b>Zähler</b>, wie weit nach <b>oben (+)</b> oder <b>unten (−)</b>. So findest du P₂.</p>
+      <p><b>Schritt 3 – Gerade zeichnen:</b> Lege das Lineal an beide Punkte und zeichne die Gerade über die Punkte hinaus bis zum Rand.</p>
+      <p id="m6DemoTxt" class="def"></p>
+    </div>
+  </div>
+  <div class="heft"><h3>Notiere für die Klausur</h3>
+    <p><b>Funktionsgraph zeichnen:</b><br>
+    <b>Schritt 1:</b> n auf der y-Achse markieren ⇒ P₁(0|n).<br>
+    <b>Schritt 2:</b> m als Bruch schreiben: &nbsp;m = <span class="fr"><span>nach oben/unten</span><span>nach rechts</span></span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Ganze Zahl: m = −2 = <span class="fr"><span>−2</span><span>1</span></span> &nbsp;·&nbsp; Dezimalzahl: m = 0,75 = <span class="fr"><span>3</span><span>4</span></span><br>
+    <b>Schritt 3:</b> Von P₁ aus nach rechts und dann nach oben bzw. unten gehen ⇒ P₂.<br>
+    <b>Schritt 4:</b> Gerade mit dem Lineal durch P₁ und P₂ zeichnen.</p>
+    <p>Zeichne Beispiel a(x) mit Steigungsdreieck in dein Heft.</p>
+  </div>
+  <h3>Übung: Zeichne die Graphen</h3>
+  <p class="instr">Zeichne jeden Graphen zuerst ins Heft. Klicke dann im Koordinatensystem auf <b>zwei Gitterpunkte</b>, durch die die Gerade geht, und klicke auf <b>Prüfen</b>.</p>
+  <div id="t-m6"></div>
+  <details><summary>Weitere Übungsaufgabe (nach Bedarf)</summary><div id="g-m6"></div></details>
+  <div class="next"><a href="#m5">← Station 5</a><a class="go" href="#m7">Weiter zu Station 7 →</a></div>
+</section>
+
+<!-- ================= M7 ================= -->
+<section class="view" id="v-m7">
+  <h2>7 · Funktionsterm aus zwei Punkten aufstellen</h2>
+  <div class="meta"><span class="chip">ca. 20 Minuten</span><span class="chip">Taschenrechner erlaubt</span></div>
+  <p class="lead">Oft hast du keinen Graphen, sondern nur zwei Punkte. Daraus kannst du <span class="mk">m</span> und <span class="nk">n</span> berechnen.</p>
+  <div class="def"><b>Farben:</b> Jede Zahl behält ihre Farbe – so siehst du, wo sie eingesetzt wird.<br>
+  P₁(<span class="ax">x₁</span>|<span class="ay">y₁</span>) &nbsp;und&nbsp; P₂(<span class="bx">x₂</span>|<span class="by">y₂</span>)</div>
+  <div class="cols">
+    <div class="card"><h4>Beispiel 1</h4>
+      <p>gegeben: P₁(<span class="ax">2</span>|<span class="ay">1</span>) und P₂(<span class="bx">6</span>|<span class="by">7</span>)<br>gesucht: f(x) = <span class="mk">m</span> · x + <span class="nk">n</span></p>
+      <p><b>m berechnen:</b></p>
+      <p class="calc">m = <span class="fr"><span><span class="by">y₂</span> − <span class="ay">y₁</span></span><span><span class="bx">x₂</span> − <span class="ax">x₁</span></span></span> = <span class="fr"><span><span class="by">7</span> − <span class="ay">1</span></span><span><span class="bx">6</span> − <span class="ax">2</span></span></span> = <span class="fr"><span>6</span><span>4</span></span> = <span class="mk">1,5</span></p>
+      <p><b>n berechnen:</b> <span class="mk">m</span> und P₁(<span class="ax">2</span>|<span class="ay">1</span>) in f(x) = m · x + n einsetzen</p>
+      <div class="calc">&nbsp;&nbsp;&nbsp; <span class="ay">1</span> = <span class="mk">1,5</span> · <span class="ax">2</span> + n<br><span class="eq">⇔</span> 1 = 3 + n <span class="r">| −3</span><br><span class="eq">⇔</span> <span class="nk">−2</span> = n</div>
+      <p class="calc">⇒ f(x) = <span class="mk">1,5</span>x <span class="nk">− 2</span></p></div>
+    <div class="card"><h4>Beispiel 2 (mit negativen Zahlen)</h4>
+      <p>gegeben: P₁(<span class="ax">−2</span>|<span class="ay">9</span>) und P₂(<span class="bx">4</span>|<span class="by">−3</span>)<br>gesucht: f(x) = <span class="mk">m</span> · x + <span class="nk">n</span></p>
+      <p><b>m berechnen:</b></p>
+      <p class="calc">m = <span class="fr"><span><span class="by">y₂</span> − <span class="ay">y₁</span></span><span><span class="bx">x₂</span> − <span class="ax">x₁</span></span></span> = <span class="fr"><span><span class="by">−3</span> − <span class="ay">9</span></span><span><span class="bx">4</span> − (<span class="ax">−2</span>)</span></span> = <span class="fr"><span>−12</span><span>6</span></span> = <span class="mk">−2</span></p>
+      <p><b>n berechnen:</b> <span class="mk">m</span> und P₁(<span class="ax">−2</span>|<span class="ay">9</span>) einsetzen</p>
+      <div class="calc">&nbsp;&nbsp;&nbsp; <span class="ay">9</span> = <span class="mk">−2</span> · (<span class="ax">−2</span>) + n<br><span class="eq">⇔</span> 9 = 4 + n <span class="r">| −4</span><br><span class="eq">⇔</span> <span class="nk">5</span> = n</div>
+      <p class="calc">⇒ f(x) = <span class="mk">−2</span>x <span class="nk">+ 5</span></p></div>
+  </div>
+  <div class="def"><b>Achtung bei Minus-Zahlen:</b> Negative Zahlen beim Einsetzen immer in Klammern schreiben: 4 − (−2) = 4 + 2 = 6. Oben und unten im Bruch musst du die Punkte in <b>derselben Reihenfolge</b> abziehen: oben <span class="by">y₂</span> − <span class="ay">y₁</span>, unten <span class="bx">x₂</span> − <span class="ax">x₁</span>.</div>
+  <div class="heft"><h3>Notiere für die Klausur</h3>
+    <p><b>Funktionsterm aus zwei Punkten aufstellen:</b><br>
+    gegeben: P₁(<span class="ax">x₁</span>|<span class="ay">y₁</span>) und P₂(<span class="bx">x₂</span>|<span class="by">y₂</span>) &nbsp;·&nbsp; gesucht: f(x) = <span class="mk">m</span> · x + <span class="nk">n</span><br>
+    <b>Schritt 1:</b> m berechnen: &nbsp;m = <span class="fr"><span><span class="by">y₂</span> − <span class="ay">y₁</span></span><span><span class="bx">x₂</span> − <span class="ax">x₁</span></span></span><br>
+    <b>Schritt 2:</b> n berechnen: m und einen Punkt in f(x) = m · x + n einsetzen (<span class="ay">y₁</span> für f(x), <span class="ax">x₁</span> für x) und nach n umstellen.<br>
+    <b>Schritt 3:</b> m und n in f(x) = m · x + n einsetzen.</p>
+    <p>Schreibe Beispiel 1 vollständig ab – gerne mit Textmarkern in denselben Farben.</p>
+  </div>
+  <h3>Übung: Stelle den Funktionsterm auf</h3>
+  <p class="instr">Rechne im Heft mit „gegeben – gesucht – Rechnung“. Tippe dann m und n ein.</p>
+  <div id="t-m7"></div>
+  <details><summary>Weitere Übungsaufgabe (nach Bedarf)</summary><div id="g-m7"></div></details>
+  <div class="next"><a href="#m6">← Station 6</a><a class="go" href="#m8">Weiter zu Station 8 →</a></div>
+</section>
+
+<!-- ================= M8 ================= -->
+<section class="view" id="v-m8">
+  <h2>8 · Schnittpunkte mit den Koordinatenachsen</h2>
+  <div class="meta"><span class="chip">ca. 15 Minuten</span><span class="chip">Taschenrechner erlaubt</span></div>
+  <p class="lead">Jede schräge Gerade schneidet die <b>y-Achse</b> und die <b>x-Achse</b>. Diese beiden Punkte kannst du ganz leicht berechnen.</p>
+  <div class="cols">
+    <div class="paper"><div id="m8Demo" style="max-width:300px;margin:0 auto"></div></div>
+    <div>
+      <div class="card"><h4>Schnittpunkt mit der y-Achse S<sub>y</sub></h4>
+        <p>Auf der y-Achse ist <b>x = 0</b>. Also x = 0 einsetzen.</p>
+        <p>gegeben: f(x) = 5x − 15</p>
+        <p class="calc">f(0) = 5 · 0 − 15 = −15<br>⇒ S<sub>y</sub>(0|−15)</p>
+        <p class="small">Der y-Wert ist immer n!</p></div>
+      <div class="card" style="margin-top:12px"><h4>Schnittpunkt mit der x-Achse N (Nullstelle)</h4>
+        <p>Auf der x-Achse ist <b>y = 0</b>. Also f(x) = 0 setzen und nach x umstellen.</p>
+        <div class="calc">&nbsp;&nbsp;&nbsp; 0 = 5x − 15 <span class="r">| +15</span><br><span class="eq">⇔</span> 15 = 5x <span class="r">| : 5</span><br><span class="eq">⇔</span> &nbsp;&nbsp;3 = x<br>⇒ N(3|0)</div></div>
+    </div>
+  </div>
+  <div class="heft"><h3>Notiere für die Klausur</h3>
+    <p><b>Schnittpunkt mit der y-Achse:</b> x = 0 einsetzen ⇒ S<sub>y</sub>(0|n)<br>
+    <b>Schnittpunkt mit der x-Achse (Nullstelle):</b> f(x) = 0 setzen und nach x umstellen ⇒ N(x|0)</p>
+    <div class="cols" style="margin-top:8px">
+      <div><p>gegeben: f(x) = 5x − 15<br>gesucht: Schnittpunkt mit der y-Achse</p><p class="calc">Rechnung: f(0) = 5 · 0 − 15 = −15<br>⇒ S<sub>y</sub>(0|−15)</p></div>
+      <div><p>gegeben: f(x) = 5x − 15<br>gesucht: Nullstelle</p><div class="calc">Rechnung: &nbsp;&nbsp;&nbsp; f(x) = 0<br><span class="eq">⇔</span> 5x − 15 = 0 <span class="r">| +15</span><br><span class="eq">⇔</span> &nbsp;&nbsp;&nbsp;&nbsp;5x = 15 <span class="r">| : 5</span><br><span class="eq">⇔</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x = 3<br>⇒ N(3|0)</div></div>
+    </div>
+  </div>
+  <h3>Übung: Berechne die Schnittpunkte mit den Achsen</h3>
+  <p class="instr">Rechne im Heft. Tippe dann den y-Wert von S<sub>y</sub> und den x-Wert von N ein.</p>
+  <div id="t-m8"></div>
+  <details><summary>Weitere Übungsaufgabe (nach Bedarf)</summary><div id="g-m8"></div></details>
+  <div class="next"><a href="#m7">← Station 7</a><a class="go" href="#m9">Weiter zu Station 9 →</a></div>
+</section>
+
+<!-- ================= M9 ================= -->
+<section class="view" id="v-m9">
+  <h2>9 · Schnittpunkt zweier Geraden</h2>
+  <div class="meta"><span class="chip">ca. 20 Minuten</span><span class="chip">Taschenrechner erlaubt</span></div>
+  <p class="lead">Im Schnittpunkt S haben beide Funktionen <b>denselben x-Wert</b> und <b>denselben y-Wert</b>. Deshalb setzt man die beiden Funktionsterme gleich: <b>f(x) = g(x)</b>.</p>
+  <div class="cols">
+    <div class="paper"><div id="m9Demo"></div></div>
+    <div class="card"><h4>Beispiel</h4>
+      <p>gegeben: f(x) = 3x − 4 und g(x) = −x + 8<br>gesucht: Schnittpunkt S</p>
+      <div class="calc">&nbsp;&nbsp;&nbsp; f(x) = g(x)<br><span class="eq">⇔</span> 3x − 4 = −x + 8 <span class="r">| +4</span><br><span class="eq">⇔</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3x = −x + 12 <span class="r">| +x</span><br><span class="eq">⇔</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;4x = 12 <span class="r">| : 4</span><br><span class="eq">⇔</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x = 3</div>
+      <p>Schnittstelle: x = 3</p>
+      <p class="calc">y-Wert berechnen: f(3) = 3 · 3 − 4 = 5</p>
+      <p class="calc">Schnittpunkt: S(3|5)</p>
+      <p class="small">Probe: g(3) = −3 + 8 = 5 ✓ – beide Funktionen liefern denselben y-Wert.</p></div>
+  </div>
+  <div class="def"><b>Reihenfolge beim Umstellen:</b> 1. Alle Zahlen <b>ohne</b> x auf eine Seite bringen. 2. Alle Zahlen <b>mit</b> x auf die andere Seite bringen. 3. Durch die Zahl vor dem x teilen.</div>
+  <div class="heft"><h3>Notiere für die Klausur</h3>
+    <p><b>Schnittpunkt zweier Funktionen:</b><br>
+    <b>Schritt 1:</b> Gleichsetzen: f(x) = g(x)<br>
+    <b>Schritt 2:</b> Nach x umstellen: Zahlen ohne x auf eine Seite, Zahlen mit x auf die andere Seite, durch die Zahl vor x teilen ⇒ Schnittstelle x<br>
+    <b>Schritt 3:</b> y-Wert berechnen: x in f(x) (oder g(x)) einsetzen<br>
+    <b>Schritt 4:</b> Schnittpunkt angeben: S(x|y)</p>
+    <p>Schreibe das Beispiel vollständig ab.</p>
+  </div>
+  <h3>Übung: Berechne den Schnittpunkt</h3>
+  <p class="instr">Rechne im Heft wie im Beispiel. Tippe dann x und y des Schnittpunkts ein.</p>
+  <div id="t-m9"></div>
+  <details><summary>Weitere Übungsaufgabe (nach Bedarf)</summary><div id="g-m9"></div></details>
+  <div class="next"><a href="#m8">← Station 8</a><a class="go" href="#m10">Weiter zu Station 10 →</a></div>
+</section>
+
+<!-- ================= M10 ================= -->
+<section class="view" id="v-m10">
+  <h2>10 · Sachaufgaben mit linearen Funktionen</h2>
+  <div class="meta"><span class="chip">ca. 20 Minuten</span><span class="chip">Taschenrechner erlaubt</span></div>
+  <p class="lead">In Sachaufgaben steckt alles, was du bisher gelernt hast. Der wichtigste Schritt: herausfinden, was <b>x</b> und was <b>y</b> ist – und ob in der Frage x oder y gesucht ist.</p>
+  <div class="card"><h4>Beispiel: Eine Kerze brennt ab</h4>
+    <p>Eine Kerze brennt gleichmäßig ab. Nach 2 Stunden ist sie noch 25 cm hoch, nach 6 Stunden noch 15 cm.</p>
+    <p><b>x</b> = Zeit in Stunden<br><b>y</b> = Höhe der Kerze in cm</p>
+    <p><b>a) Funktionsgleichung aufstellen</b> (Station 7): P₁(2|25), P₂(6|15)</p>
+    <div class="calc">m = <span class="fr"><span>15 − 25</span><span>6 − 2</span></span> = <span class="fr"><span>−10</span><span>4</span></span> = −2,5<br>
+    &nbsp;&nbsp;&nbsp; 25 = −2,5 · 2 + n<br><span class="eq">⇔</span> 25 = −5 + n <span class="r">| +5</span><br><span class="eq">⇔</span> 30 = n &nbsp;&nbsp; ⇒ f(x) = −2,5x + 30</div>
+    <div class="cols" style="margin-top:10px">
+      <div><p><b>b) Wie hoch ist die Kerze nach 4 Stunden?</b><br>gesucht: y-Wert &nbsp; gegeben: x = 4</p><p class="calc">Rechnung: f(4) = −2,5 · 4 + 30 = 20</p><p>Antwort: Nach 4 Stunden ist die Kerze noch 20 cm hoch.</p></div>
+      <div><p><b>c) Wann ist die Kerze abgebrannt?</b><br>gesucht: x-Wert &nbsp; gegeben: y = 0</p><div class="calc">Rechnung: &nbsp;&nbsp; 0 = −2,5x + 30 <span class="r">| −30</span><br><span class="eq">⇔</span> −30 = −2,5x <span class="r">| : (−2,5)</span><br><span class="eq">⇔</span> &nbsp;&nbsp;12 = x</div><p>Antwort: Nach 12 Stunden ist die Kerze abgebrannt.</p></div>
+    </div>
+  </div>
+  <div class="heft"><h3>Notiere für die Klausur</h3>
+    <p><b>Sachaufgaben – welche Frage braucht welche Rechnung?</b></p>
+    <div class="scroll"><table class="wt lt">
+      <tr><th style="text-align:left">Frage im Text</th><th style="text-align:left">gegeben / gesucht</th><th style="text-align:left">Rechnung</th></tr>
+      <tr><td>„Startwert/Grundgebühr … und pro Stunde …“</td><td>n = Startwert, m = Änderung pro Einheit</td><td>direkt f(x) = m · x + n</td></tr>
+      <tr><td>Zwei Angaben („nach 2 h …, nach 6 h …“)</td><td>zwei Punkte</td><td>Station 7: m und n berechnen</td></tr>
+      <tr><td>„Wie viel / wie hoch … nach … ?“</td><td>x gegeben, y gesucht</td><td>einsetzen (Version 1)</td></tr>
+      <tr><td>„Wann / nach wie vielen … ist … ?“</td><td>y gegeben, x gesucht</td><td>Gleichung umstellen (Version 2)</td></tr>
+      <tr><td>„Wann ist … leer / bei null?“</td><td>y = 0</td><td>Nullstelle (Station 8)</td></tr>
+      <tr><td>„Wie viel … zu Beginn?“</td><td>x = 0</td><td>y-Achsenabschnitt n</td></tr>
+      <tr><td>„Wann sind beide gleich?“</td><td>zwei Funktionen</td><td>Schnittpunkt (Station 9)</td></tr>
+    </table></div>
+    <p>Schreibe immer: <b>gesucht – gegeben – Rechnung – Antwort</b> (Antwortsatz mit Einheit!).</p>
+  </div>
+  <h3>Übung: Sachaufgaben</h3>
+  <p class="instr">Bearbeite beide Aufgaben vollständig im Heft – mit Antwortsätzen. Tippe dann die Ergebnisse ein.</p>
+  <div id="t-m10"></div>
+  <div class="def"><b>Geschafft!</b> Das waren alle zehn Stationen zu den linearen Funktionen. Teste dich jetzt mit einer Übungsklausur.</div>
+  <div class="next"><a href="#m9">← Station 9</a><a class="go" href="#m11">Weiter zu den Übungsklausuren →</a></div>
+</section>
+
+<!-- ================= M11 ================= -->
+<section class="view" id="v-m11">
+  <h2>11 · Übungsklausuren</h2>
+  <div class="meta"><span class="chip">je ca. 90 Minuten</span><span class="chip">Taschenrechner erlaubt</span></div>
+  <p class="lead">Jetzt testest du dich wie in einer echten Klausur. In jeder Übungsklausur kommen <b>alle Themen der Stationen 1–10</b> vor.</p>
+  <div class="def"><b>So gehst du vor:</b><br>
+  <b>1.</b> Wähle eine Übungsklausur und bearbeite sie <b>komplett auf Papier</b> – ohne Hilfen, mit Taschenrechner, in etwa 90 Minuten. Schreibe alles so auf, wie du es in den Kästen „Notiere für die Klausur“ gelernt hast.<br>
+  <b>2.</b> Kontrolliere danach jede Aufgabe:<br>
+  <span class="claudeOnly" hidden>&nbsp;&nbsp;• <b>Foto-Rückmeldung:</b> Fotografiere deine Lösung. Du bekommst zuerst Tipps, was du verbessern kannst. Wenn du fertig bist, gibt es eine abschließende Rückmeldung mit Punkteschätzung und die Musterlösung.<br></span>
+  &nbsp;&nbsp;• <b>Selbstkontrolle:</b> Tippe deine Ergebnisse ein und klicke auf <b>Prüfen</b>. Wenn etwas falsch ist: erst Tipp 1, dann Tipp 2 – danach kannst du den Lösungsweg ansehen.<br>
+  <b>3.</b> Vergleiche deine Aufschreibweise mit dem Lösungsweg und verbessere sie in deinem Heft.</div>
+  <div id="verChoose" class="ghOnly">
+    <h3>Bevor es losgeht: Mit oder ohne Claude?</h3>
+    <p>Du kannst deine Übungsklausuren auf zwei Arten kontrollieren. Wähle eine Version:</p>
+    <div class="cols">
+      <div class="card"><h4>Version mit Claude (Foto-Rückmeldung)</h4>
+        <p>Du fotografierst deine Lösung und bekommst von Claude erst Tipps und dann eine ausführliche Rückmeldung mit Punkteschätzung und Musterlösung.</p>
+        <p><b>Nur wenn beides stimmt:</b><br>✓ Du bist <b>mindestens 18 Jahre</b> alt.<br>✓ Du hast ein <b>eigenes claude.ai-Konto</b> (oder möchtest eins anlegen).</p>
+        <p class="small">Die Claude-Version öffnet sich in einem neuen Tab. Gib dort <b>denselben Namen</b> ein wie hier und schicke am Ende auch dort deinen Abgabe-Code ab.</p>
+        <a class="go" id="toClaude" href="#" target="_blank" rel="noopener">Zur Version mit Claude →</a></div>
+      <div class="card"><h4>Version ohne Claude (Selbstkontrolle)</h4>
+        <p>Du tippst deine Ergebnisse ein, bekommst Tipps und den Lösungsweg – ganz ohne Konto.</p>
+        <p><b>Für alle</b>, die unter 18 sind, kein claude.ai-Konto haben oder keins anlegen möchten.</p>
+        <button class="main" id="useNoClaude" type="button">Hier ohne Claude weitermachen</button></div>
+    </div>
+  </div>
+  <p id="verChosen" class="small" hidden>Du arbeitest in der Version <b>ohne Claude</b>. <button type="button" id="verChange">Auswahl ändern</button></p>
+  <div id="cvNo" class="warn" hidden>Die Foto-Rückmeldung ist für dich gerade nicht verfügbar (z. B. weil du nicht bei claude.ai angemeldet bist oder nicht zugestimmt hast). Du kannst trotzdem hier mit der Selbstkontrolle arbeiten – oder die <a id="toGh" href="#">Version ohne Claude</a> nutzen.</div>
+  <div id="exWrap">
+  <div class="steps klsel"><button data-kl="k1" class="sel">Übungsklausur 1</button><button data-kl="k2">Übungsklausur 2</button><button data-kl="k3">Übungsklausur 3</button></div>
+  <div id="exams"></div>
+  </div>
+  <div class="def"><b>Geschafft!</b> Wenn du alle drei Übungsklausuren bearbeitet hast, bist du gut auf die Klausur vorbereitet. Gehe jetzt zum Abschluss.</div>
+  <div class="next"><a href="#m10">← Station 10</a><a class="go" href="#ende">Zum Abschluss →</a></div>
+</section>
+
+<!-- ================= ENDE ================= -->
+<section class="view" id="v-ende">
+  <h2>Abschluss</h2>
+  <p class="lead">Hier siehst du, was du schon geschafft hast. Du kannst jederzeit zu einer Station zurückkehren.</p>
+  <div class="status" id="statusList"></div>
+  <h3>Ich kann …</h3>
+  <p class="small">Hake ehrlich ab. Was du nicht abhaken kannst, schreibst du als Frage ins Heft.</p>
+  <ul class="check" id="selfCheck"></ul>
+  <div class="heft"><h3>Notiere in deinem Heft (Lernnachweis)</h3>
+    <p>Schreibe ab: <b id="proofTxt"></b></p>
+    <p>Notiere außerdem <b>eine Frage</b>, die du mit deiner Lehrkraft klären möchtest.</p>
+  </div>
+  <h3>Abgabe-Code</h3>
+  <p class="instr">Wenn deine Lehrkraft es verlangt, kopierst du deinen Abgabe-Code und schickst ihn ihr (z. B. im privaten Teams-Chat). Der Code enthält deinen Namen und deinen aktuellen Bearbeitungsstand – du kannst ihn jederzeit neu erzeugen, wenn du weitergearbeitet hast.</p>
+  <textarea id="codeOut" class="codebox" readonly aria-label="Abgabe-Code"></textarea>
+  <div class="btns"><button class="main" id="copyCode" type="button">Code kopieren</button><span id="copyMsg" class="small" style="align-self:center"></span></div>
+  <div class="next"><a href="#m11">← Übungsklausuren</a><button id="resetAll">Meinen Fortschritt löschen</button></div>
+</section>
+
+<!-- ================= LEHRKRAFT ================= -->
+<section class="view" id="v-lehrkraft">
+  <h2>Lehrkraft-Ansicht: Auswertung</h2>
+  <p class="lead">Füge hier die Abgabe-Codes der Schüler*innen ein – beliebig viele untereinander oder durcheinander. Die Codes werden nur in diesem Browser gespeichert.</p>
+  <textarea id="codesIn" aria-label="Abgabe-Codes" placeholder="LF1-… (ein oder mehrere Codes)"></textarea>
+  <div class="btns"><button class="main" id="evalBtn" type="button">Codes hinzufügen und auswerten</button><button id="copyTable" type="button">Tabelle kopieren (für Excel)</button><button id="clearCodes" type="button">Liste leeren</button><span id="evalMsg" class="small" style="align-self:center"></span></div>
+  <p class="small">Lesart je Station: <b>gelöst/gesamt</b> · V = Prüfversuche · T = geöffnete Tipps · L = Lösungsweg angesehen. Zusatzaufgaben: über „Neue Aufgabe“ zusätzlich richtig gelöste Aufgaben.</p>
+  <div class="scroll nob" id="resTable"></div>
+  <div class="next"><a href="#start">← Zur Startseite</a></div>
+</section>
+
+<!-- ================= HILFE ================= -->
+<section class="view" id="v-hilfe">
+  <h2>Hilfe – ich komme nicht weiter</h2>
+  <p class="lead">Kein Problem. Geh diese Hilfe-Leiter von oben nach unten durch:</p>
+  <ol class="ladder">
+    <li><b>Lies die Aufgabe noch einmal langsam.</b> Was ist gegeben? Was ist gesucht? Schreib es ins Heft.</li>
+    <li><b>Schau dir die Erklärung und das Beispiel der Station noch einmal an.</b> Die Übungen funktionieren genauso.</li>
+    <li><b>Öffne Tipp 1, dann Tipp 2</b> bei der Übung.</li>
+    <li><b>Nutze den Spickzettel und die Rechenhilfen</b> weiter unten auf dieser Seite.</li>
+    <li><b>Öffne den Lösungsweg</b>, rechne ihn im Heft Schritt für Schritt nach – und mach danach eine <b>weitere Übungsaufgabe</b> (bei den Stationen 3 bis 9), um zu prüfen, ob du es jetzt kannst.</li>
+    <li><b>Immer noch unklar?</b> Schreib die Aufgabe und deine Frage ins Heft (Überschrift „Fragen“) und mach mit der nächsten Teilaufgabe oder Station weiter. Frag deine Lehrkraft, sobald es geht.</li>
+  </ol>
+  <h3>Spickzettel</h3>
+  <details open><summary>Was ist eine Funktion?</summary><p>Jedem x-Wert wird <b>genau ein</b> y-Wert zugeordnet. Zwei Fehler sind möglich: Ein x-Wert hat <b>keinen</b> y-Wert (verletzt „jedem“) oder <b>mehrere</b> y-Werte (verletzt „genau ein“). Graph: Jede senkrechte Linie muss den Graphen <b>genau einmal</b> schneiden – nicht zweimal, aber auch nicht keinmal. Pfeildiagramm: Bei jedem Element links startet genau ein Pfeil. Tabelle: Kein x-Wert darf mit zwei verschiedenen y-Werten vorkommen.</p></details>
+  <details><summary>Darstellungsformen</summary><p>Text · Funktionsgleichung f(x) = … · Wertetabelle · Punkte P(x|y) · Pfeildiagramm · Graph. Punkte schreibt man immer <b>erst x, dann y</b>: P(2|9) heißt x = 2, y = 9.</p></details>
+  <details><summary>Lineare Funktion f(x) = m · x + n</summary><p><span class="mk">m</span> = Steigung (Änderung von y, wenn x um 1 wächst), <span class="nk">n</span> = y-Achsenabschnitt (y-Wert bei x = 0). Aus der Tabelle: Differenz zweier benachbarter y-Werte → m; y-Wert bei x = 0 → n. Fehlt x = 0 in der Tabelle, rechne einen Schritt zurück: y-Wert bei x = 1 minus m.</p></details>
+  <details><summary>Version 1 und 2</summary><p><b>x gegeben:</b> einsetzen, z. B. f(3) = −4 · 3 + 28 = 16.<br><b>y gegeben:</b> 8 = −4x + 28 &nbsp;| −28 &nbsp;<span class="eq">⇔</span> −20 = −4x &nbsp;| : (−4) &nbsp;<span class="eq">⇔</span> 5 = x.</p></details>
+  <details><summary>Steigungsdreieck</summary><p>Zwei Gitterpunkte auf der Geraden suchen. Vom linken Punkt nach rechts gehen, dann hoch (+) oder runter (−). m = <span class="fr"><span>nach oben/unten</span><span>nach rechts</span></span> &nbsp;oder&nbsp; m = <span class="fr"><span>y₂ − y₁</span><span>x₂ − x₁</span></span>. Beispiel: 3 nach rechts, 2 nach oben ⇒ m = <span class="fr"><span>2</span><span>3</span></span>.</p></details>
+  <details><summary>Graph zeichnen</summary><p>1. P₁(0|n) auf der y-Achse markieren. 2. m als Bruch schreiben (m = −2 = <span class="fr"><span>−2</span><span>1</span></span>, 0,5 = <span class="fr"><span>1</span><span>2</span></span>). 3. Nenner nach rechts, Zähler nach oben (+) oder unten (−) ⇒ P₂. 4. Gerade durch beide Punkte zeichnen.</p></details>
+  <details><summary>Funktionsterm aus zwei Punkten</summary><p>m = <span class="fr"><span>y₂ − y₁</span><span>x₂ − x₁</span></span>, dann m und einen Punkt in f(x) = m · x + n einsetzen und nach n umstellen. Probe: Den anderen Punkt einsetzen – passt es?</p></details>
+  <details><summary>Schnittpunkte mit den Achsen</summary><p>y-Achse: x = 0 einsetzen ⇒ S<sub>y</sub>(0|n). x-Achse (Nullstelle): f(x) = 0 setzen und nach x umstellen ⇒ N(x|0).</p></details>
+  <details><summary>Schnittpunkt zweier Geraden</summary><p>f(x) = g(x) gleichsetzen. Zahlen ohne x auf eine Seite, Zahlen mit x auf die andere, durch die Zahl vor x teilen ⇒ Schnittstelle. Dann y-Wert berechnen: x in f(x) einsetzen ⇒ S(x|y).</p></details>
+  <details><summary>Sachaufgaben</summary><p>Erst klären: Was ist x, was ist y? Startwert ⇒ n, Änderung pro Einheit ⇒ m. Zwei Angaben ⇒ zwei Punkte. Ist in der Frage x gegeben (einsetzen) oder y gegeben (umstellen)? „Leer“ heißt y = 0, „zu Beginn“ heißt x = 0, „gleich viel“ heißt Schnittpunkt. Immer mit Antwortsatz!</p></details>
+  <h3>Rechenhilfen</h3>
+  <details><summary>Rechnen mit negativen Zahlen</summary><p>Minus mal Minus = Plus: (−3) · (−4) = 12. &nbsp; Minus mal Plus = Minus: (−3) · 4 = −12.<br>−20 : (−4) = 5 &nbsp;&nbsp; 20 : (−4) = −5.<br>Im Taschenrechner negative Zahlen in Klammern eingeben: −4 · (−2) + 28.</p></details>
+  <details><summary>Gleichungen umstellen</summary><p>Ziel: x steht allein. Was auf der einen Seite gemacht wird, wird auch auf der anderen Seite gemacht.<br>Steht „+ 28“ bei x → auf beiden Seiten <b>− 28</b>. Steht „− 15“ bei x → auf beiden Seiten <b>+ 15</b>. Steht „6 · x“ → auf beiden Seiten <b>: 6</b>.</p></details>
+  <details><summary>Brüche und Dezimalzahlen</summary><p>1/2 = 0,5 · 1/4 = 0,25 · 3/4 = 0,75 · 2/3 ≈ 0,67. In die Felder kannst du Brüche als 2/3 eintippen.</p></details>
+  <details><summary>Technik</summary><p>Dein Fortschritt wird meistens im Browser gespeichert. Falls die Seite neu geladen wurde und alles leer ist: einfach weitermachen – deine Rechnungen stehen ja im Heft. Eingaben: Komma oder Punkt, Minus mit „-“, Brüche als „3/4“.</p></details>
+  <div class="next"><button class="main" id="backBtn" type="button">← Zurück zur Aufgabe</button></div>
+</section>
+</main>
+
+<button class="helpBtn" id="helpBtn" type="button">Hilfe</button>
+
+<script>
+{
+/* ---------- Version ---------- */
+const VERSION='github'; /* 'github' = ohne Claude (Einstieg für alle) · 'claude' = nur Übungsklausuren mit Foto-Rückmeldung */
+const CLAUDE_URL='https://claude.ai/artifact/Si1C8EjcDe8a23dEQ8ujSf';
+const GH_URL='https://lehrergoettert.github.io/Lineare_Funktionen/';
+/* ---------- Speicher ---------- */
+const KEY='lf-selbstlern-v3';
+let NAME='';try{NAME=localStorage.getItem(KEY+':name')||'';}catch(e){}
+const blank=()=>({tasks:{},self:{},extra:{},start:Date.now()});
+let st=blank();
+if(NAME){try{const s=JSON.parse(localStorage.getItem(KEY+':'+NAME)||'null');if(s&&s.tasks){st=Object.assign(blank(),s);}}catch(e){}}
+const save=()=>{if(!NAME)return;try{localStorage.setItem(KEY+':'+NAME,JSON.stringify(st));}catch(e){}};
+const $=s=>document.querySelector(s);
+
+/* ---------- Zahlen ---------- */
+function parseNum(raw){
+  let s=String(raw).trim().replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/,/g,'.');
+  if(!s)return NaN;
+  const f=s.match(/^([+-]?\d+(?:\.\d+)?)\/([+-]?\d+(?:\.\d+)?)$/);
+  if(f){const b=Number(f[2]);return b===0?NaN:Number(f[1])/b;}
+  if(!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s))return NaN;
+  return Number(s);
+}
+const de=x=>{const r=Math.round(x*10000)/10000;return String(r).replace('.',',').replace('-','−');};
+const sgn=x=>x<0?'− '+de(-x):'+ '+de(x);
+function frac(p,q){if(q<0){p=-p;q=-q;}const g=(a,b)=>b?g(b,a%b):Math.abs(a);const d=g(p,q);p/=d;q/=d;return q===1?de(p):(p<0?'−':'')+`<span class="fr"><span>${Math.abs(p)}</span><span>${q}</span></span>`;}
+function termStr(m,n,mTxt){const ms=mTxt||de(m);const mm=m===1&&!mTxt?'':(m===-1&&!mTxt?'−':ms+' · ');let t='f(x) = '+mm+'x';if(n!==0)t+=' '+sgn(n);return t;}
+
+/* ---------- Koordinatensystem (SVG) ---------- */
+function plot(o){
+  const xmin=o.xmin??-6,xmax=o.xmax??6,ymin=o.ymin??-6,ymax=o.ymax??6,u=o.u??30,p=26;
+  const W=(xmax-xmin)*u+2*p,H=(ymax-ymin)*u+2*p;
+  const X=x=>p+(x-xmin)*u,Y=y=>p+(ymax-y)*u;
+  let g='';
+  for(let x=xmin;x<=xmax;x++)g+=`<line x1="${X(x)}" y1="${Y(ymin)}" x2="${X(x)}" y2="${Y(ymax)}" stroke="var(--grid2)" stroke-width="1"/>`;
+  for(let y=ymin;y<=ymax;y++)g+=`<line x1="${X(xmin)}" y1="${Y(y)}" x2="${X(xmax)}" y2="${Y(y)}" stroke="var(--grid2)" stroke-width="1"/>`;
+  g+=`<line x1="${X(xmin)}" y1="${Y(0)}" x2="${X(xmax)+10}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="2"/><line x1="${X(0)}" y1="${Y(ymin)}" x2="${X(0)}" y2="${Y(ymax)-10}" stroke="var(--ink)" stroke-width="2"/>`;
+  g+=`<path d="M${X(xmax)+10} ${Y(0)} l-8 -5 v10z M${X(0)} ${Y(ymax)-10} l-5 8 h10z" fill="var(--ink)"/>`;
+  g+=`<text x="${X(xmax)+4}" y="${Y(0)+20}" font-size="14">x</text><text x="${X(0)+8}" y="${Y(ymax)-2}" font-size="14">y</text>`;
+  const step=o.tick??1;
+  for(let x=xmin+1;x<xmax;x++)if(x!==0&&x%step===0)g+=`<text x="${X(x)}" y="${Y(0)+15}" font-size="11" text-anchor="middle">${x<0?'−'+(-x):x}</text>`;
+  for(let y=ymin+1;y<ymax;y++)if(y!==0&&y%step===0)g+=`<text x="${X(0)-5}" y="${Y(y)+4}" font-size="11" text-anchor="end">${y<0?'−'+(-y):y}</text>`;
+  const id='c'+Math.random().toString(36).slice(2,8);
+  let body='';
+  (o.curves||[]).forEach(c=>{body+=`<polyline points="${c.pts.map(q=>X(q[0])+','+Y(q[1])).join(' ')}" fill="none" stroke="${c.color}" stroke-width="3" stroke-linejoin="round"/>`;});
+  (o.lines||[]).forEach(l=>{body+=`<line x1="${X(xmin-1)}" y1="${Y(l.m*(xmin-1)+l.n)}" x2="${X(xmax+1)}" y2="${Y(l.m*(xmax+1)+l.n)}" stroke="${l.color}" stroke-width="3"/>`;});
+  if(o.extra)body+=o.extra(X,Y,u);
+  let labels=o.over?o.over(X,Y,u):'';
+  (o.lines||[]).forEach(l=>{if(!l.label)return;let lx=l.lx??xmax-0.7;let ly=l.m*lx+l.n;if(ly>ymax-0.5){lx=(ymax-0.6-l.n)/l.m;ly=ymax-0.6;}if(ly<ymin+0.5){lx=(ymin+0.6-l.n)/l.m;ly=ymin+0.6;}
+    labels+=`<text x="${X(lx)+8}" y="${Y(ly)-8}" font-size="16" font-weight="700" style="paint-order:stroke;stroke:var(--paper);stroke-width:5px" fill="${l.color}">${l.label}</text>`;});
+  (o.pts||[]).forEach(q=>{labels+=`<circle cx="${X(q.x)}" cy="${Y(q.y)}" r="5.5" fill="${q.color||'var(--ink)'}" stroke="var(--paper)" stroke-width="2"/>`+(q.t?`<text x="${X(q.x)+(q.dx??8)}" y="${Y(q.y)+(q.dy??-8)}" font-size="14" font-weight="700" style="paint-order:stroke;stroke:var(--paper);stroke-width:5px" ${q.anchor?`text-anchor="${q.anchor}"`:''}>${q.t}</text>`:'');});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||'Koordinatensystem'}"><defs><clipPath id="${id}"><rect x="${X(xmin)}" y="${Y(ymax)}" width="${(xmax-xmin)*u}" height="${(ymax-ymin)*u}"/></clipPath></defs>${g}<g clip-path="url(#${id})">${body}</g>${labels}</svg>`;
+}
+/* ---------- Pfeildiagramm ---------- */
+function arrows(L,R,pairs,opt={}){
+  const W=360,rowH=34,H=Math.max(L.length,R.length)*rowH+56;
+  const ly=i=>40+i*rowH+(Math.max(L.length,R.length)-L.length)*rowH/2,ry=i=>40+i*rowH+(Math.max(L.length,R.length)-R.length)*rowH/2;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pfeildiagramm">`;
+  s+=`<text x="70" y="18" font-size="13" text-anchor="middle" fill="var(--soft)">${opt.lt||''}</text><text x="290" y="18" font-size="13" text-anchor="middle">${opt.rt||''}</text>`;
+  s+=`<ellipse cx="70" cy="${H/2+8}" rx="58" ry="${H/2-22}" fill="none" stroke="var(--ink)" stroke-width="2"/><ellipse cx="290" cy="${H/2+8}" rx="58" ry="${H/2-22}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  L.forEach((t,i)=>s+=`<text x="70" y="${ly(i)+5}" font-size="15" text-anchor="middle">${t}</text>`);
+  R.forEach((t,i)=>s+=`<text x="290" y="${ry(i)+5}" font-size="15" text-anchor="middle">${t}</text>`);
+  pairs.forEach(([a,b,c])=>{const x1=112,y1=ly(a),x2=246,y2=ry(b);const col=c||'var(--blue)';
+    s+=`<line x1="${x1}" y1="${y1}" x2="${x2-6}" y2="${y2}" stroke="${col}" stroke-width="2.2"/>`;
+    const ang=Math.atan2(y2-y1,x2-6-x1),hx=x2-6,hy=y2;s+=`<path d="M${hx} ${hy} L${hx-10*Math.cos(ang-0.4)} ${hy-10*Math.sin(ang-0.4)} L${hx-10*Math.cos(ang+0.4)} ${hy-10*Math.sin(ang+0.4)}z" fill="${col}"/>`;});
+  return s+'</svg>';
+}
+
+/* ================= Schritt für Schritt (automatisch aus dem Lösungsweg) ================= */
+const AS=(()=>{
+const SUPN={'²':2,'³':3,'⁴':4,'⁵':5},SUPC=['','','²','³','⁴','⁵'];
+const num=s=>parseFloat(String(s).replace(/[()\s]/g,'').replace(/[−–]/g,'-').replace(',','.'));
+const fmt=x=>{const r=Math.round(x*10000)/10000;return String(r).replace('.',',').replace('-','−');};
+const plain=h=>h.replace(/<sub>/g,'').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&gt;/g,'>').replace(/&lt;/g,'<').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const term=(a,e)=>(e===0?fmt(a):(a===1?'':a===-1?'−':fmt(a))+'x'+SUPC[e]);
+function parsePoly(s){if(!s)return null;s=s.replace(/·/g,'').replace(/\s+/g,'').replace(/[−–]/g,'-');
+  if(!/^[-+]?[\d,x²³⁴⁵+\-]+$/.test(s))return null;const T=s.match(/[+-]?[^+-]+/g);if(!T)return null;const m={};
+  for(const t of T){const r=t.match(/^([+-]?)([\d,]*)(x([²³⁴⁵]?))?$/);if(!r||(!r[2]&&!r[3]))return null;
+    const c=(r[2]?num(r[2]):1)*(r[1]==='-'?-1:1),e=r[3]?(r[4]?SUPN[r[4]]:1):0;m[e]=(m[e]||0)+c;}return m;}
+function detail(m){if(!m)return '';const E=Object.keys(m).map(Number).sort((a,b)=>b-a),P=[];
+  E.forEach(e=>{const a=m[e];if(!a)return;if(e===0)P.push(`die Zahl ${fmt(a)} fällt weg`);else if(e===1)P.push(`aus ${term(a,1)} wird ${fmt(a)}`);else P.push(`aus ${term(a,e)} wird ${term(Math.round(a*e*1e6)/1e6,e-1)}`);});
+  return P.length?`<br><span class="small">Hier: ${P.join(', ')}.</span>`:'';}
+const B=s=>`<b>${s}</b>`;
+const sides=op=>`auf beiden Seiten „${op}“`;
+
+/* Erklärung für eine Umformung „| op“ */
+function opExpl(op,base,next,lead){op=op.trim();const J=lead||'Jetzt';
+  if(/^TR$/.test(op))return `${B(J+' löst man die Gleichung mit dem Taschenrechner.')} Hier passt weder Ausklammern noch Substitution. Das macht man, indem man im Gleichungslöser des WTR die Zahlen vor x³, x², x und die Zahl ohne x eintippt (fehlt ein Summand, tippt man 0).`;
+  if(/p-q-Formel/.test(op)&&/bzw\./.test(op)){const a=op.split('bzw.')[0].trim();return `${B(J+' löst man jede Gleichung einzeln.')} Die erste Gleichung löst man, indem man ${sides(a)} rechnet. Die zweite Gleichung hat die Form x² + px + q = 0, also nimmt man die p-q-Formel.`;}
+  if(/p-q-Formel/.test(op)){const pq=readPQ(base);return `${B(J+' benutzt man die p-q-Formel.')} Die Gleichung hat die Form ${pq?pq.v:'x'}² + p${pq?pq.v:'x'} + q = 0 – vor ${pq?pq.v:'x'}² steht eine 1. Man liest ab: ${pq?`p = ${fmt(pq.p)} (Zahl vor ${pq.v}) und q = ${fmt(pq.q)} (Zahl ohne ${pq.v}). Die Vorzeichen gehören dazu!`:'p ist die Zahl vor x, q die Zahl ohne x.'}`;}
+  if(/^√$/.test(op)){const w=(base.match(/x² = (\S+)/)||[])[1];return `${B(J+' zieht man die Wurzel.')} Achtung: x² = ${w||'…'} hat <b>zwei</b> Lösungen, eine positive und eine negative.`;}
+  let r=op.match(/^:\s*\(?\s*([−-]?[\d,]+)\s*\)?$/);
+  if(r){const d=r[1],nx=/p-q-Formel/.test(next||'');
+    if(/x²/.test(base)&&nx)return `${B(J+' teilt man durch die Zahl vor x², also durch '+(num(d)<0?'('+d+')':d)+'.')} Für die p-q-Formel muss vor x² eine 1 stehen. Das macht man, indem man die ganze Gleichung durch ${num(d)<0?'('+d+')':d} teilt – jeden Summanden einzeln.`;
+    const v=/x²/.test(base)?'x²':'x';return `${B(J+' teilt man durch die Zahl vor dem '+v+', also durch '+(num(d)<0?'('+d+')':d)+'.')} Das macht man auf beiden Seiten. Dann steht ${v} allein.${num(d)<0?' Das Minus gehört zur Zahl dazu!':''}`;}
+  r=op.match(/^([+−-])\s*([\d,]*)\s*x$/);
+  if(r)return `${B(J+' bringt man alle x auf eine Seite.')} Das macht man, indem man ${sides(op)} rechnet. Dann steht x nur noch auf einer Seite.`;
+  r=op.match(/^([+−-])\s*([\d,]+)$/);
+  if(r){const m=base.match(/= ?([−-]?[\d,]+)$/);
+    if(/TR/.test(next||'')&&m&&num(m[1])!==0)return `${B(J+' bringt man '+m[1]+' auf die andere Seite.')} Der Gleichungslöser braucht auf einer Seite eine 0. Das macht man, indem man ${sides(op)} rechnet.`;
+    return `${B(J+' bringt man die Zahl ohne x auf die andere Seite.')} Das macht man, indem man ${sides(op)} rechnet – das Gegenteil von dem, was dort steht.`;}
+  return `${B(J+' formt man um.')} Das macht man, indem man ${sides(op)} rechnet.`;}
+function readPQ(base){const m=base.replace(/^[⇔⇒]\s*/,'').match(/^([xz])² ?([+−-] ?[\d,]*\s*[xz])? ?([+−-] ?[\d,]+)? ?= ?0/);if(!m)return null;
+  const v=m[1];let p=0,q=0;if(m[2]){const s=m[2].replace(/\s/g,'').replace(/[xz]/,'');p=s==='+'?1:s==='−'||s==='-'?-1:num(s);}if(m[3])q=num(m[3].replace(/\s/g,''));return {v,p,q};}
+
+/* Erklärung für eine Zeile */
+function how(t0,C){let t=t0.replace(/^Rechnung: ?/,'');const H=C.head||'',nx=C.next||'',pv=C.prev||'';let r;
+  const op=C.op||'',base=(op?t.slice(0,t.lastIndexOf('|')):t).trim().replace(/^[⇔⇒]\s*/,'');
+  /* Ableitungen */
+  if(r=t.match(/^([a-z])′\(x\) = (.+)$/)){C.D1=parsePoly(r[2]);return `${B('Jetzt bildet man die erste Ableitung '+r[1]+'′(x).')} Das macht man, indem man jeden Summanden einzeln ableitet: Die Hochzahl kommt nach vorne und wird mit der Zahl davor multipliziert, dann wird die Hochzahl um 1 kleiner. Eine Zahl ohne x fällt weg.${detail(C.F)}`;}
+  if(r=t.match(/^([a-z])″\(x\) = (.+)$/)){const d=C.D1;C.D2=parsePoly(r[2]);return `${B('Jetzt bildet man die zweite Ableitung '+r[1]+'″(x).')} Das macht man, indem man die erste Ableitung ${r[1]}′(x) noch einmal genauso ableitet.${detail(d)}`;}
+  if(r=t.match(/^([a-z])‴\(x\) = (.+)$/)){return `${B('Jetzt bildet man die dritte Ableitung '+r[1]+'‴(x).')} Das macht man, indem man die zweite Ableitung ${r[1]}″(x) noch einmal ableitet.${detail(C.D2)}`;}
+  /* Symmetrie, Globalverlauf, Antwort */
+  if(/^Symmetrie:/.test(t)){const v=/alle Exponenten sind gerade/.test(t)?'alle Exponenten sind gerade ⇒ achsensymmetrisch':/alle Exponenten sind ungerade/.test(t)?'alle Exponenten sind ungerade ⇒ punktsymmetrisch':'gerade und ungerade Exponenten kommen vor ⇒ keine erkennbare Symmetrie';
+    return `${B('Jetzt bestimmt man die Symmetrie.')} Das macht man, indem man sich alle Exponenten anschaut. Eine Zahl ohne x zählt als gerader Exponent, x ohne Hochzahl ist x¹ (ungerade). Hier: ${v}.`;}
+  if(/^Globalverlauf:/.test(t))return `${B('Jetzt bestimmt man den Globalverlauf.')} Das macht man, indem man nur den Summanden mit dem <b>höchsten Exponenten</b> anschaut: Ist der Exponent gerade oder ungerade? Ist der Vorfaktor positiv oder negativ? Dann liest man in der Tabelle ab, woher der Graph kommt und wohin er läuft.`;
+  if(/^Antwort/.test(t))return `${B('Jetzt schreibt man einen Antwortsatz.')} Das macht man, indem man die Frage aus der Aufgabe mit dem Ergebnis in einem ganzen Satz beantwortet – mit Einheit.`;
+  if(/außerhalb .*(keinen Sinn|nicht)/.test(t))return `${B('Jetzt prüft man, welche Lösungen passen.')} Das macht man, indem man jede Lösung mit dem Definitionsbereich vergleicht. Nur die Lösungen darin sind im Sachzusammenhang sinnvoll.`;
+  /* Schnittpunkte mit den Achsen */
+  if(/^Nullstellen:/.test(t))return `${B('Jetzt wählt man das Verfahren für die Nullstellen.')} Das macht man, indem man sich den Funktionsterm genau anschaut. ${t.replace(/^Nullstellen: ?/,'')}`;
+  if(/^⇒ N[₁₂₃₄]?\(/.test(t)||/^N\(/.test(t))return `${B('Jetzt gibt man die Nullstellen als Punkte an.')} Das macht man, indem man jede Lösung als N(x | 0) schreibt${/N₂/.test(t)?' – der Größe nach nummeriert':''}. Auf der x-Achse ist y immer 0.`;
+  if(/^S[yᵧ]: |Schnittpunkt mit der y-Achse:/.test(t))return `${B('Jetzt berechnet man den Schnittpunkt mit der y-Achse.')} Das macht man, indem man x = 0 in die Funktion einsetzt – auf der y-Achse ist x immer 0. Der Punkt heißt dann S<sub>y</sub>(0 | f(0)).`;
+  if(/^⇒ S[yᵧ]?\(0/.test(t))return `${B('Jetzt gibt man den Schnittpunkt mit der y-Achse an.')} Das macht man, indem man x = 0 und das Ergebnis als Punkt S<sub>y</sub>(0 | y) schreibt.`;
+  /* Extrem- und Wendepunkte */
+  if(r=t.match(/^([a-z])″\(([^)]+)\) = .*⇒ (Hochpunkt|Tiefpunkt|Sattelpunkt)/)){const s=r[3]==='Tiefpunkt'?`Das Ergebnis ist <b>positiv</b> ⇒ Linkskurve ∪ ⇒ <b>Tiefpunkt</b>.`:r[3]==='Hochpunkt'?`Das Ergebnis ist <b>negativ</b> ⇒ Rechtskurve ∩ ⇒ <b>Hochpunkt</b>.`:`Das Ergebnis ist <b>0</b> ⇒ <b>Sattelpunkt</b>.`;
+    return `${B('Jetzt prüft man die Stelle x = '+r[2]+'.')} Das macht man, indem man sie in die <b>zweite</b> Ableitung ${r[1]}″(x) einsetzt: Jedes x wird durch ${r[2]} ersetzt. ${s}`;}
+  if(r=t.match(/^([a-z])‴\(([^)]+)\) = .*⇒ (R-L|L-R)/))return `${B('Jetzt prüft man das hinreichende Kriterium an der Stelle x = '+r[2]+'.')} Das macht man, indem man ${r[2]} in die <b>dritte</b> Ableitung ${r[1]}‴(x) einsetzt. Ist das Ergebnis ungleich 0, liegt eine Wendestelle vor. ${r[3]==='R-L'?'Hier ist es <b>positiv</b> ⇒ R-L-Wendestelle: Aus einer Rechtskurve wird eine Linkskurve.':'Hier ist es <b>negativ</b> ⇒ L-R-Wendestelle: Aus einer Linkskurve wird eine Rechtskurve.'}`;
+  if(/^⇒ Extremstellen:/.test(t))return `${B('Jetzt schreibt man den Antwortsatz.')} Das macht man, indem man für jede Stelle aufschreibt, was dort liegt.`;
+  if(/^Extrempunkte:/.test(t))return `${B('Jetzt gibt man die Punkte an.')} Das macht man, indem man x und y als Punkt (x | y) schreibt und dazusagt, was für ein Punkt es ist.`;
+  if(/^⇒ W\(/.test(t))return `${B('Jetzt gibt man den Wendepunkt an.')} Das macht man, indem man x und y als Punkt W(x | y) schreibt und dazusagt, ob es ein R-L- oder ein L-R-Wendepunkt ist.`;
+  if(/^Im Wendepunkt/.test(t))return `${B('Jetzt deutet man die Steigung im Wendepunkt.')} Ist sie negativ, fällt der Graph dort am stärksten. Ist sie positiv, steigt er dort am stärksten.`;
+  /* Tangente / Gerade */
+  if(r=t.match(/^Punkt: ([a-z])\(([^)]+)\)/))return `${B('Jetzt berechnet man den Berührpunkt P.')} Das macht man, indem man x₀ = ${r[2]} in die Funktion ${r[1]}(x) einsetzt. Das Ergebnis ist der y-Wert des Punktes.`;
+  if(r=t.match(/^Steigung: m = ([a-z])′\(([^)]+)\)/))return `${B('Jetzt berechnet man die Steigung der Tangente.')} Das macht man, indem man x₀ = ${r[2]} in die <b>erste Ableitung</b> ${r[1]}′(x) einsetzt. Die Tangente hat im Punkt P dieselbe Steigung wie der Graph.`;
+  if(r=t.match(/^Steigung: ([a-z])′\(([^)]+)\)/))return `${B('Jetzt berechnet man die Steigung im Wendepunkt.')} Das macht man, indem man x<sub>W</sub> = ${r[2]} in die <b>erste Ableitung</b> ${r[1]}′(x) einsetzt.`;
+  if(r=t.match(/^Ansatz: ([a-z])\(x\) = m · x \+ n$/)){C.g=r[1];}
+  if(r)return `${B('Jetzt schreibt man den Ansatz auf.')} Eine Tangente ist eine Gerade, also hat sie die Form ${r[1]}(x) = m · x + n. Die Steigung m kennt man schon, n fehlt noch.`;
+  if(r=t.match(/^Ansatz: ([a-z])\(x\) = (.+?) · x \+ n, Punkt \((.+)\) einsetzen/)){C.g=r[1];}
+  if(r)return `${B('Jetzt schreibt man den Ansatz auf.')} Die Steigung m = ${r[2]} ist schon gegeben, also schreibt man sie gleich in ${r[1]}(x) = m · x + n. Es fehlt nur noch n. Dafür setzt man den Punkt (${r[3]}) ein.`;
+  if(r=t.match(/^(\S+) = (\S+) · (\S+) \+ n$/))return `${B('Jetzt setzt man die Steigung und den Punkt ein.')} Das macht man, indem man in ${C.g||'f'}(x) = m · x + n für ${C.g||'f'}(x) den y-Wert ${r[1]}, für m die Steigung ${r[2]} und für x den x-Wert ${r[3]} schreibt. Negative Zahlen in Klammern.`;
+  if(r=t.match(/^⇔ (\S+) = (\S+) \+ n \| (.+)$/))return `${B('Jetzt rechnet man das Produkt aus und bringt n allein.')} Das macht man, indem man ${sides(r[3])} rechnet. Dann steht n allein.`;
+  if(r=t.match(/^⇔ (\S+) = n ⇒ ([a-z])\(x\) = (.+)$/))return `${B('Jetzt steht n allein: n = '+r[1]+'.')} Damit schreibt man die fertige Funktionsgleichung auf: m und n in ${r[2]}(x) = m · x + n einsetzen.`;
+  if(r=t.match(/^⇔ (\S+) = n$/))return `${B('Jetzt steht n allein: n = '+r[1]+'.')} Das ist der y-Achsenabschnitt der Geraden.`;
+  if(r=t.match(/^⇒ ([a-z])\(x\) = (.+)$/))return `${B('Jetzt schreibt man die fertige Geradengleichung auf.')} Das macht man, indem man m und n in ${r[1]}(x) = m · x + n einsetzt.`;
+  /* Änderungsrate, Steigung */
+  if(/^I = \[/.test(t))return `${B('Jetzt schreibt man das Intervall auf.')} Das macht man, indem man den Anfang x₁ und das Ende x₂ des Zeitraums in eckige Klammern schreibt.`;
+  if(/^m = /.test(t)&&/\(x/.test(t))return `${B('Jetzt berechnet man die mittlere Änderungsrate.')} Das macht man mit der Formel m = (f(x₂) − f(x₁)) : (x₂ − x₁): Oben stehen die Funktionswerte an den Intervallgrenzen, unten die x-Werte – beide Male in derselben Reihenfolge. Die Funktionswerte berechnet man vorher mit dem TR.`;
+  if(/^m = /.test(t))return `${B('Jetzt berechnet man die Steigung m.')} Das macht man mit der Formel m = (y₂ − y₁) : (x₂ − x₁): Oben stehen die y-Werte, unten die x-Werte – beide Male zuerst P₂, dann P₁. Negative Zahlen in Klammern.`;
+  /* Schnittpunkt zweier Geraden */
+  if(/^[a-z]\(x\) = [a-z]\(x\)$/.test(t))return `${B('Jetzt setzt man die beiden Funktionsterme gleich.')} Im Schnittpunkt haben beide Funktionen denselben y-Wert, also gilt ${t}.`;
+  if(r=t.match(/^Schnittstelle: x = (\S+)/))return `${B('Jetzt hat man die Schnittstelle x = '+r[1]+'.')} An dieser Stelle haben beide Funktionen denselben Funktionswert.`;
+  if(r=t.match(/^y-Wert berechnen: ([a-z])\((\S+)\)/))return `${B('Jetzt berechnet man den y-Wert des Schnittpunkts.')} Das macht man, indem man die Schnittstelle x = ${r[2]} in eine der beiden Funktionen einsetzt – hier in ${r[1]}(x).`;
+  if(/^Schnittpunkt: S\(/.test(t))return `${B('Jetzt gibt man den Schnittpunkt an.')} Das macht man, indem man die Schnittstelle x und den y-Wert als Punkt S(x | y) schreibt.`;
+  /* Funktionswert einsetzen */
+  if(r=t.match(/^([a-z])′\(([^)x]+)\) = /))return `${B('Jetzt berechnet man die Steigung an der Stelle x = '+r[2]+'.')} Das macht man, indem man ${r[2]} in die <b>erste Ableitung</b> ${r[1]}′(x) einsetzt.${/Wendepunkt/.test(H)?' Das ist die Steigung im Wendepunkt.':/[Mm]omentan/.test(H)?' Das ist die momentane Änderungsrate.':''}`;
+  if(r=t.match(/^([a-z])\(([^)x]+)\) = .+ = (\S+)(.*)$/)){const n=r[1],x=r[2],tail=r[4]||'';
+    if(/✓/.test(tail))return `${B('Jetzt macht man die Punktprobe.')} Das macht man, indem man den x-Wert ${x} des Punktes in ${n}(x) einsetzt. Das Ergebnis ist gleich dem y-Wert des Punktes ⇒ ✓ Der Punkt liegt auf dem Graphen.`;
+    if(/≠/.test(tail))return `${B('Jetzt macht man die Punktprobe.')} Das macht man, indem man den x-Wert ${x} des Punktes in ${n}(x) einsetzt. Das Ergebnis ist <b>nicht</b> gleich dem y-Wert des Punktes ⇒ Der Punkt liegt nicht auf dem Graphen.`;
+    const pt=/⇒ W\(/.test(tail)?' Mit x und y schreibt man gleich den Wendepunkt W auf.':/⇒ S[yᵧ]?\(/.test(tail)?' Das ist der Schnittpunkt mit der y-Achse.':/⇒ P\(/.test(tail)?' Mit x und y hat man den Punkt P.':'';
+    if(/y-Werte? berechnen/.test(H)||/⇒ W\(/.test(tail))return `${B('Jetzt berechnet man den y-Wert zu x = '+x+'.')} Das macht man, indem man ${x} in die <b>Ausgangsfunktion</b> ${n}(x) einsetzt – nicht in eine Ableitung. Negative Zahlen in Klammern, Potenzen zuerst.${pt}`;
+    if(num(x)===0)return `${B('Jetzt setzt man x = 0 ein.')} Das macht man, indem man jedes x im Funktionsterm durch 0 ersetzt.${pt||' So erhält man den Startwert bzw. den Schnittpunkt mit der y-Achse.'}`;
+    return `${B('Jetzt setzt man x = '+x+' ein.')} Das macht man, indem man jedes x im Funktionsterm ${n}(x) durch ${num(x)<0?'('+x+')':x} ersetzt und mit dem TR ausrechnet.${pt}`;}
+  /* Gleichungen lösen */
+  if(/^setze/.test(t))return `${B('Jetzt ersetzt man x² durch z')} (Substitution). Dann wird aus x⁴ einfach z² – so entsteht eine Gleichung, die man mit der p-q-Formel lösen kann.`;
+  if(/^Resubstituiere/.test(t))return `${B('Jetzt macht man die Substitution rückgängig')} (Resubstitution). Das macht man, indem man für z wieder x² schreibt.`;
+  if(/^[⇔⇒]? ?[xz]\d;\d = −/.test(t)&&/±/.test(t))return `${B('Jetzt setzt man p und q in die p-q-Formel ein:')} ${(t.match(/([xz])\d;/)||[,'x'])[1]}₁;₂ = −p/2 ± √((p/2)² − q). Negative Zahlen schreibt man dabei in Klammern.`;
+  if(/^= .*±.*√/.test(t)&&!C.rootDone){C.rootDone=1;return `${B('Jetzt rechnet man vor und unter der Wurzel aus.')} Das macht man, indem man −p/2 und (p/2)² ausrechnet.${/\+/.test(t.split('√')[1]||'')?' Minus ein negatives q wird zu plus.':''}`;}
+  if(/^= .*±.*√/.test(t))return `${B('Jetzt fasst man unter der Wurzel zusammen.')} Das macht man, indem man die beiden Zahlen unter der Wurzel zusammenrechnet.`;
+  if(/^= .*±/.test(t))return `${B('Jetzt zieht man die Wurzel.')} Das macht man im Kopf oder mit dem Taschenrechner.`;
+  if(/^≈ .*±/.test(t))return `Die Wurzel geht nicht auf. ${B('Jetzt rundet man mit dem Taschenrechner')} auf vier Stellen.`;
+  if(/Wurzel negativ/.test(t))return `Unter der Wurzel steht eine negative Zahl ⇒ ${B('es gibt keine Lösung.')}`;
+  if(/doppelte Lösung/.test(t))return `Unter der Wurzel steht 0, also ist ± 0 egal: ${B('Es gibt nur eine Lösung.')} Man schreibt sie als doppelte Lösung.`;
+  if(/^⇒ z\d/.test(t))return `${B('Jetzt schreibt man die beiden Lösungen für z auf:')} einmal mit „−“, einmal mit „+“. Verbunden werden sie mit ∨ („oder“).`;
+  if(/x² = .*\|√.*∨.*x² =/.test(t))return `${B('Jetzt zieht man aus beiden Gleichungen die Wurzel.')} Achtung: Jede Gleichung x² = … mit positiver Zahl hat eine positive und eine negative Lösung. Ist die Zahl negativ, gibt es keine Lösung.`;
+  if(/^⇔ x · \(/.test(t))return `${B('Jetzt klammert man x aus.')} Das macht man, indem man aus jedem Summanden ein x herausnimmt und es vor die Klammer schreibt. In der Klammer steht, was übrig bleibt.`;
+  if(/^\(x [+−] /.test(t)&&/\) · \(/.test(t))return `${B('Jetzt setzt man das Produkt gleich 0.')} Die Funktion steht schon als Produkt da – man muss nichts ausmultiplizieren.`;
+  if(r=t.match(/^⇔ x = 0 ∨ (.+) = 0/))return `${B('Jetzt benutzt man den Satz vom Nullprodukt:')} Ein Produkt ist 0, wenn einer der Faktoren 0 ist. Also ist x = 0 <b>oder</b> die Klammer = 0. ${op?opExpl(op,(r[1]+' = 0'),nx,'Danach'):''}`;
+  if(/^⇔ x [+−] [\d,]+ = 0 ∨/.test(t))return `${B('Jetzt benutzt man den Satz vom Nullprodukt:')} Ein Produkt ist 0, wenn einer der Faktoren 0 ist. Also setzt man jeden Faktor einzeln gleich 0. ${op?opExpl(op,base,nx,'Danach'):''}`;
+  if(/^⇔ x1 = 0 ∨/.test(t)&&op){const b2=base.split('∨').pop().trim();return `x₁ = 0 steht schon fest. Die zweite Gleichung löst man weiter. ${opExpl(op,b2,nx)}`;}
+  if(/^⇔ x1 = [^∨]+$/.test(t))return `${B('Jetzt hat man die Lösung der ersten Gleichung.')} Die zweite Gleichung löst man in den nächsten Zeilen mit der p-q-Formel.`;
+  if(/∨/.test(t)&&/^[⇔⇒] ?x/.test(t)){
+    if(/TR/.test(pv))return `${B('Jetzt liest man die Lösungen im Taschenrechner ab.')} Das macht man, indem man alle Lösungen der Größe nach aufschreibt – auf vier Stellen gerundet und mit ∨ („oder“) verbunden.`;
+    if(/Resubstit|√/.test(pv))return `${B('Jetzt schreibt man alle Lösungen für x auf,')} nummeriert und mit ∨ („oder“) verbunden.`;
+    if(/x1 = 0/.test(t))return `${B('Jetzt schreibt man alle Lösungen auf.')} x₁ = 0 kommt vom ausgeklammerten x, die anderen aus der Klammer. Verbunden werden sie mit ∨ („oder“).`;
+    return `${B('Jetzt schreibt man die beiden Lösungen auf.')} Das macht man, indem man einmal „−“ und einmal „+“ rechnet. Die Lösungen werden nummeriert (die kleinere zuerst) und mit ∨ („oder“) verbunden.`;}
+  if(r=t.match(/^⇔ x = ([^\s⇒]+)(.*)$/)||t.match(/^⇔ ([−\d,]+) = x(.*)$/)){const tail=r[2]||'';
+    return `${B('Jetzt steht x allein: x = '+r[1]+'.')}${/Not\. Krit|xW|Wende/.test(H)?' Das ist die mögliche Wendestelle.':''}${/⇒ N\(/.test(tail)?' Als Punkt auf der x-Achse: N('+r[1]+'|0).':/⇒ P\(/.test(tail)?' Damit hat man den Punkt P.':''}`;}
+  if(/^⇔/.test(nx)&&(r=base.match(/^([a-z])\(x\) = ([−\d,]+)$/))){const c=num(r[2]);return c===0?`${B('Jetzt setzt man die Funktion gleich 0.')} Auf der x-Achse ist y = 0. So entsteht eine Gleichung, die man nach x auflöst.`:`${B('Jetzt stellt man die Gleichung auf.')} Der gesuchte Funktionswert ${r[2]} wird gleich dem Funktionsterm ${r[1]}(x) gesetzt.`;}
+  if(op){/* erste Zeile einer Gleichung */
+    if(C.firstEq&&!/^⇔/.test(t)){let pre;
+      if(/Notwendig|E\) = 0/.test(H))pre=`${B('Jetzt setzt man die erste Ableitung gleich 0')} (notwendiges Kriterium für Extremstellen).`;
+      else if(/Not\. Krit|W\) = 0|Wende/.test(H))pre=`${B('Jetzt setzt man die zweite Ableitung gleich 0')} (notwendiges Kriterium für Wendestellen).`;
+      else if(r=base.match(/^([−\d,]+) = .*x/))pre=num(r[1])===0?`${B('Jetzt setzt man f(x) = 0.')} Auf der x-Achse ist y = 0. Man schreibt 0 für f(x) und stellt nach x um.`:`${B('Jetzt setzt man den y-Wert '+r[1]+' für f(x) ein.')} So entsteht eine Gleichung, die man nach x umstellt.`;
+      else if(/= 0$/.test(base))pre=`${B('Jetzt setzt man den Funktionsterm gleich 0.')}`;
+      else pre=`${B('Jetzt schreibt man die Gleichung auf.')}`;
+      return pre+' '+opExpl(op,base,nx,'Danach');}
+    return opExpl(op,base,nx);}
+  if(/= 0$/.test(t)&&!/^⇔/.test(t)){
+    if(/Notwendig|E\) = 0/.test(H))return `${B('Jetzt setzt man die erste Ableitung gleich 0')} (notwendiges Kriterium für Extremstellen).${/^\(?[−-]?[\d,]*x/.test(t)&&/x · \(/.test(nx)?' In jedem Summanden kommt x vor, es gibt keine Zahl ohne x ⇒ Ausklammern.':''}`;
+    if(/setze/.test(nx))return `${B('Jetzt setzt man den Funktionsterm gleich 0.')} Es kommen nur x⁴, x² und eine Zahl vor ⇒ Substitution.`;
+    if(/x · \(/.test(nx))return `${B('Jetzt setzt man den Funktionsterm gleich 0.')} In jedem Summanden kommt x vor, es gibt keine Zahl ohne x ⇒ Ausklammern.`;
+    return `${B('Jetzt setzt man den Funktionsterm gleich 0.')}`;}
+  if(/^z² .*= 0/.test(t))return `${B('Jetzt schreibt man die Gleichung mit z auf.')}`;
+  /* Lineare Funktionen: Texte */
+  if(r=t.match(/^([a-z])\(x\) = ([^=|]+)$/)){const P=parsePoly(r[2]);if(P&&Math.max(...Object.keys(P).map(Number))<=1)return `${B('Jetzt schreibt man den Funktionsterm auf.')} Das macht man, indem man m und n in ${r[1]}(x) = m · x + n einsetzt.`;}
+  if(/^gegeben:/.test(t))return `${B('Jetzt schreibt man auf, was gegeben und was gesucht ist.')} So weiß man, welche Rechnung man braucht.`;
+  if(/Startwert .*⇒ n = .*⇒ m = /.test(t))return `${B('Jetzt stellt man die Funktionsgleichung auf.')} Das macht man, indem man den Startwert als n nimmt und die Änderung pro Einheit als m (bei einer Abnahme ist m negativ).`;
+  if(/^(x wird|y w[aä]chst|y wird|a\) y)/.test(t)||/^[a-z]\) y (wächst|wird)/.test(t))return `${B('Jetzt liest man m und n aus der Wertetabelle ab.')} Das macht man, indem man schaut, um wie viel sich y ändert, wenn x um 1 größer wird – das ist m. Der y-Wert bei x = 0 ist n.`;
+  if(/^[a-z]: Schnitt mit der y-Achse/.test(t))return `${B('Jetzt liest man n und m am Graphen ab.')} Das macht man, indem man zuerst n an der y-Achse abliest. Dann geht man vom Punkt (0|n) nach rechts und nach oben oder unten zum nächsten Gitterpunkt: m = nach oben/unten : nach rechts.`;
+  if(/waagerecht/.test(t))return `${B('Jetzt liest man n und m ab.')} Eine waagerechte Gerade steigt nicht und fällt nicht ⇒ m = 0. Übrig bleibt nur n.`;
+  if(/^g[₁₂₃]: \(/.test(t)||/^n = .*; von/.test(t))return `${B('Jetzt liest man m mit dem Steigungsdreieck ab.')} Das macht man, indem man vom Punkt auf der y-Achse nach rechts und nach oben oder unten geht: m = nach oben/unten : nach rechts.`;
+  if(/^Schritt 1: n = /.test(t))return `${B('Jetzt markiert man n auf der y-Achse.')} Das macht man, indem man den Punkt P₁(0|n) einzeichnet.`;
+  if(/^Schritt 2: m = /.test(t))return `${B('Jetzt zeichnet man das Steigungsdreieck.')} Das macht man, indem man m als Bruch schreibt: Der Nenner sagt, wie weit man nach rechts geht, der Zähler, wie weit nach oben (+) oder unten (−). So findet man P₂.`;
+  if(/^Schritt 3: Gerade/.test(t))return `${B('Jetzt zeichnet man die Gerade.')} Das macht man, indem man das Lineal an P₁ und P₂ anlegt und die Gerade bis zum Rand zeichnet.`;
+  if(/^⇒ (Punkt )?P\(/.test(t))return `${B('Jetzt gibt man den Punkt an.')} Das macht man, indem man x und y als Punkt P(x|y) schreibt.`;
+  if(/^⇒ Der Punkt/.test(t))return `${B('Jetzt schreibt man das Ergebnis der Punktprobe auf.')}`;
+  if(/Probe/.test(t))return `${B('Jetzt macht man die Probe.')} Das macht man, indem man das Ergebnis noch einmal einsetzt und prüft, ob es stimmt.`;
+  return '';}
+
+/* Zeilen aus dem Lösungsweg holen */
+const HEADRX=/^(Schritt \d+:|\d\. |[a-h]\) ?|\d\) |Beispiel|Not\. Krit|hin\. Krit|Ableitungen berechnen|y-Werte? berechnen|Steigung im Wendepunkt|Wendepunkt gesucht|Version \d)/;
+const ROWRX=/^(Schritt 3: Gerade|Extrempunkte:|Antwort|Symmetrie:|Globalverlauf:|S[yᵧ]: |Nullstellen:|Startwert|gegeben:)|außerhalb/;
+function isHead(el,t){if(!t)return false;if(/⇒/.test(t)||ROWRX.test(t))return false;
+  const f=el.firstElementChild,first=el.firstChild;if(f&&f.tagName==='B'&&first===f&&plain(f.innerHTML).length>2)return true;
+  if(f&&f.tagName==='U'&&first===f&&!/^Antwort/.test(t))return true;
+  if(/^Antwort/.test(t))return false;if(HEADRX.test(t))return true;if(/:$/.test(t)&&t.length<90)return true;return false;}
+function collect(root){const items=[];
+  const pushText=(html)=>{const t=plain(html);if(t)items.push({k:'txt',html,t});};
+  const walk=n=>{[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){if(c.textContent.trim())pushText(c.textContent);return;}
+    if(c.nodeType!==1)return;const tg=c.tagName,cl=c.classList;
+    if(cl.contains('calc')&&tg!=='SPAN'){const divs=[...c.children].filter(x=>x.tagName==='DIV');
+      const lines=divs.length?divs.map(d=>d.innerHTML):c.innerHTML.split(/<br\s*\/?>/i);
+      lines.forEach((h,i)=>{const t=plain(h);const o=(h.match(/<span class="r">\s*\|\s*([\s\S]*?)<\/span>/)||[])[1];if(t)items.push({k:'calc',html:h.replace(/^(\s|&nbsp;)+/,''),t,op:o?plain(o):'',first:i===0});});return;}
+    if(tg==='P'||tg==='LI'){if(cl.contains('small')){items.push({k:'note',html:c.outerHTML});return;}
+      const segs=c.innerHTML.split(/<br\s*\/?>/i);
+      if(segs.length>1){segs.forEach(s=>{const d=document.createElement('p');d.innerHTML=s;const t=plain(s);if(!t)return;items.push({k:isHead(d,t)?'head':'txt',html:s,t});});return;}
+      const t=plain(c.innerHTML);if(!t)return;items.push({k:isHead(c,t)?'head':'txt',html:c.innerHTML,t});return;}
+    if(tg==='TABLE'||c.querySelector&&c.querySelector(':scope table')&&!c.querySelector('.calc')){items.push({k:'table',html:c.outerHTML});return;}
+    if(tg==='SVG'||cl.contains('fig')||c.querySelector&&c.querySelector(':scope svg')&&!c.querySelector('.calc,p')){items.push({k:'fig',html:c.outerHTML});return;}
+    if(tg==='H4'||tg==='H3'){items.push({k:'head',html:c.innerHTML,t:plain(c.innerHTML)});return;}
+    if(tg==='OL'||tg==='UL'){walk(c);return;}
+    if(tg==='DIV'||tg==='SPAN'||tg==='B'||tg==='I'||tg==='U'){if(tg==='DIV'){walk(c);return;}pushText(c.outerHTML);return;}
+    items.push({k:'other',html:c.outerHTML});});};
+  walk(root);return items;}
+
+function build(html,seed){const tpl=document.createElement('template');tpl.innerHTML=html;const it=collect(tpl.content);
+  const C={head:'',F:null,D1:null,D2:null};const setF=t=>{const m=t.match(/(?:^|[^a-z′″‴])([a-z])\(x\) = ([^⇒,;]+?)(?:\s*(?:⇒|bei|gesucht|,|und|$))/);if(m&&m[1]!=='t'){const P=parsePoly(m[2]);if(P&&Object.keys(P).length>1){C.F=P;C.D1=C.D2=null;}}};
+  if(seed)setF(plain(seed));
+  const rows=[],pre=[];let firstEq=true,headHTML='',lastWasHead=false;
+  const calcText=it.map(x=>x.t||'');
+  it.forEach((x,i)=>{
+    if(x.k==='head'||x.k==='txt'){const mg=(x.t||'').match(/([a-z])\(x\) = m · x \+ n/);if(mg)C.g=mg[1];}
+    if(x.k==='head'){const hh=x.html.replace(/^\s+/,'');headHTML=(lastWasHead&&headHTML)?headHTML+' · '+hh:hh;lastWasHead=true;C.head=x.t;setF(x.t);firstEq=true;C.rootDone=0;return;}
+    if(x.k==='note'){if(rows.length)rows[rows.length-1].ex+=x.html;else rows.push({head:headHTML,how:'',ex:x.html,note:1});return;}
+    if(x.k==='table'){rows.push({head:headHTML,how:`${B('Jetzt erstellt man eine Wertetabelle.')} Das macht man mit der Tabellen-Funktion des WTR: Funktionsterm eingeben, Start- und Endwert und die Schrittweite 1 einstellen.`,ex:x.html});return;}
+    if(x.k==='fig'){const L=rows[rows.length-1];if(L&&/zeichnet/.test(L.how)){L.ex+=x.html;return;}const tb=L&&/Wertetabelle/.test(L.how);rows.push({head:headHTML,how:tb?`${B('Jetzt zeichnet man den Graphen.')} Das macht man, indem man die Punkte aus der Wertetabelle und die besonderen Punkte ins Koordinatensystem einträgt und sie mit einer glatten Kurve verbindet.`:`${B('Jetzt zeichnet man den Graphen.')}`,ex:x.html});return;}
+    if(x.k==='other'){rows.push({head:headHTML,how:'',ex:x.html});return;}
+    const lastWasHead0=lastWasHead;lastWasHead=false;const t=x.t;if(x.k==='txt')setF(t);
+    let nxt='';for(let j=i+1;j<it.length;j++){if(it[j].t){nxt=it[j].t;break;}}
+    let prv='';for(let j=i-1;j>=0;j--){if(it[j].k==='calc'||it[j].k==='txt'){prv=it[j].t;break;}}
+    C.next=nxt;C.prev=prv;C.firstEq=firstEq;C.op=x.op||'';
+    let h=how(t,C);
+    if(x.k==='calc'){if(/\|/.test(t)||/= 0$/.test(t)||/^[a-z]\(x\) = /.test(t))firstEq=false;}
+    if(!h&&x.k==='txt'&&lastWasHead0){headHTML+='<br>'+x.html;lastWasHead=true;return;}
+    if(!h&&x.k==='txt'){const p=`<p>${x.html}</p>`;if(rows.length)rows[rows.length-1].ex+=p;else pre.push(p);return;}
+    let fb=0;if(!h){h=`${B('Jetzt rechnet man weiter.')}`;fb=1;AS.miss.push(t);}
+    const ex=x.k==='calc'?`<div class="calc"><div>${x.html}</div></div>`:`<p>${x.html}</p>`;
+    rows.push({head:headHTML,how:h,ex,fb});});
+  rows.pre=pre.join('');return rows;}
+
+function STP(rows,o={}){if(!rows.length)return '';const N=rows.length;let lastHead='';
+  const body=rows.map((r,i)=>{const hd=r.head&&r.head!==lastHead?(lastHead=r.head,`<div class="stpHd">${r.head}</div>`):'';
+    return `<div class="stpRow${i===0?' cur':' hid'}" data-i="${i}">${hd}<div class="stpGrid"><div class="stpHow"><span class="stpNo">${i+1}</span><div>${r.how}</div></div><div class="stpEx">${r.ex||''}</div></div></div>`;}).join('');
+  return `<div class="stp" data-k="1" data-n="${N}">${o.title?`<p class="stpTitle"><b>${o.title}</b></p>`:''}
+   <div class="stpCols" aria-hidden="true"><span>So geht’s</span><span>Am Beispiel</span></div>
+   <div class="stpRows">${body}</div>
+   <div class="stpBar"><span class="stpCount"><b class="stpI">1</b> von ${N}</span><span class="stpBtns"><button type="button" data-s="prev" disabled>← Zurück</button><button type="button" class="main" data-s="next">Nächster Schritt →</button><button type="button" data-s="all">Alle Schritte zeigen</button></span></div><p class="swLink swToAll"><button type="button" class="linkbtn" data-mode="all">Lieber alles auf einmal sehen</button></p></div>`;}
+const DUAL=(a,b)=>`<div class="dual"><div class="vStep">${a}</div><div class="vAll"><p class="swLink"><button type="button" class="linkbtn" data-mode="step">Lieber Schritt für Schritt erklären lassen</button></p>${b}</div></div>`;
+/* Lösungsweg/Beispiel → beide Darstellungen (oder unverändert, wenn zu kurz) */
+function auto(html,seed,min=2){const rows=build(html,seed);const real=rows.filter(r=>r.how&&!r.fb).length;if(real<min)return html;return DUAL(rows.pre+STP(rows),html);}
+/* Element in-place umbauen; Überschriften (h4) bleiben oben */
+function el(e,seed,min=2){if(!e||e.dataset.stp)return;e.dataset.stp=1;let keep='';const f=e.firstElementChild;
+  let html=e.innerHTML;if(f&&/^H[34]$/.test(f.tagName)){keep=f.outerHTML;f.remove();html=e.innerHTML;}
+  const out=auto(html,seed,min);e.innerHTML=keep+out;}
+function stpGo(s,k){const rows=[...s.querySelectorAll(':scope>.stpRows>.stpRow')],N=rows.length;
+  s.dataset.k=k;rows.forEach((r,i)=>{r.classList.toggle('hid',i>=k);r.classList.toggle('cur',i===k-1);});
+  s.querySelector('.stpI').textContent=k;s.querySelector('[data-s=prev]').disabled=k<=1;s.querySelector('[data-s=next]').disabled=k>=N;s.querySelector('[data-s=all]').disabled=k>=N;return rows;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=b.closest('.stp');if(!s)return;
+  const N=+s.dataset.n;let k=+s.dataset.k||1;
+  if(b.dataset.s==='next')k=Math.min(N,k+1);else if(b.dataset.s==='prev')k=Math.max(1,k-1);else if(b.dataset.s==='all')k=N;
+  const rows=stpGo(s,k);
+  if(b.dataset.s==='next'){const r=rows[k-1];const rc=r.getBoundingClientRect();if(rc.bottom>innerHeight-60)window.scrollBy({top:rc.bottom-innerHeight+90,behavior:'smooth'});}});
+return {auto,el,build,stpGo,miss:[],plain};})();
+
+function applyMode(){const all=st.view==='all';document.body.classList.toggle('modeAll',all);document.querySelectorAll('.modeSw button').forEach(b=>b.classList.toggle('sel',(b.dataset.mode==='all')===all));}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;
+  const box=b.closest('.dual')||b.closest('.stp')||b;const top=box.getBoundingClientRect().top;
+  st.view=b.dataset.mode;save();applyMode();
+  const nb=box.getBoundingClientRect().top;window.scrollBy(0,nb-top);
+  if(b.dataset.mode==='step'){const s=box.querySelector?.('.stp')||box.closest('.stp');if(s)AS.stpGo(s,1);}});
+/* ---------- Übungs-Engine ---------- */
+const MODS={m1:[],m2:[],m3:[],m4:[],m5:[],m6:[],m7:[],m8:[],m9:[],m10:[],m11:[]};
+function renderTask(host,t,mod,opts={}){
+  if(mod)MODS[mod].push(t.id);
+  const div=document.createElement('div');div.className='task';div.id='task-'+t.id;
+  let fields='';
+  if(t.type==='choice'){
+    fields=t.items.map((it,i)=>`<div class="q">${it.q}</div><div class="choice" data-i="${i}">${it.opts.map((o,k)=>`<button type="button" data-k="${k}">${o}</button>`).join('')}</div>`).join('<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">');
+  }else if(t.type==='draw'){
+    fields=`<div class="drawbox fig" style="max-width:420px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px"></div><p class="small" style="text-align:center">Klicke oder tippe auf <b>zwei Gitterpunkte</b> (Kästchenecken). <button type="button" class="clr">Punkte löschen</button></p>`;
+  }else{
+    fields=`<div class="fields">${t.fields.map((f,i)=>`<label><span>${f.label}</span><input type="text" inputmode="decimal" id="in-${t.id}-${i}" autocomplete="off"></label>${f.br?'<span style="flex-basis:100%"></span>':''}`).join('')}</div>`;
+  }
+  div.innerHTML=`<h3>${t.title}</h3>${t.q?`<div class="q">${t.q}</div>`:''}${fields}
+   <div class="btns"><button class="main" data-a="check">Prüfen</button><button data-a="t1">Tipp 1</button><button data-a="t2">Tipp 2</button><button data-a="sol">Lösungsweg</button>${opts.gen?'<button data-a="new">Neue Aufgabe</button>':''}</div>
+   <div class="fb"></div><div class="hint" data-h="1"><b>Tipp 1:</b> ${t.tips[0]}</div><div class="hint" data-h="2"><b>Tipp 2:</b> ${t.tips[1]}</div><div class="sol"><b>Lösungsweg:</b><div>${AS.auto(t.sol,(t.title||'')+' '+(t.q||''))}</div></div>`;
+  host.appendChild(div);
+  /* rec = dauerhafte Statistik (wird gespeichert); ses = nur dieser Seitenbesuch (für die Freischaltung) */
+  const rec=opts.gen?{tries:0,ok:false,sol:false,tips:0}:(st.tasks[t.id]||(st.tasks[t.id]={tries:0,ok:false,sol:false,tips:0}));
+  const ses={tips:0,tries:0};
+  const ex=opts.gen?(st.extra[t.id]||(st.extra[t.id]={n:0,tries:0,tips:0,sol:0})):null;
+  const sel=[];
+  let dp=[];const dBox=div.querySelector('.drawbox');
+  const paint=(col)=>{if(!dBox)return;const ok2=dp.length===2&&dp[0].x!==dp[1].x;const ln=ok2?[{m:(dp[1].y-dp[0].y)/(dp[1].x-dp[0].x),n:dp[0].y-(dp[1].y-dp[0].y)/(dp[1].x-dp[0].x)*dp[0].x,color:col||'var(--blue)'}]:[];
+    dBox.innerHTML=plot({u:26,lines:ln,pts:dp.map(P=>({x:P.x,y:P.y,color:col||'var(--blue)'})),aria:'Koordinatensystem zum Zeichnen'});
+    const svg=dBox.querySelector('svg');svg.style.cursor='crosshair';svg.style.touchAction='manipulation';
+    svg.addEventListener('click',ev=>{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const c=pt.matrixTransform(svg.getScreenCTM().inverse());
+      const x=Math.round(-6+(c.x-26)/26),y=Math.round(6-(c.y-26)/26);if(x<-6||x>6||y<-6||y>6)return;
+      if(dp.length===2)dp=[];if(dp.some(P=>P.x===x&&P.y===y))return;dp.push({x,y});div.classList.remove('ok');fb.className='fb';paint();});};
+  if(dBox){div.querySelector('.clr').onclick=()=>{dp=[];fb.className='fb';paint();};}
+  div.querySelectorAll('.choice').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c.querySelectorAll('button').forEach(x=>{x.classList.remove('sel');x.style.borderColor='';});b.classList.add('sel');sel[+c.dataset.i]=+b.dataset.k;}));
+  var fb=div.querySelector('.fb');const solBtn=div.querySelector('[data-a=sol]');
+  const t2Btn=div.querySelector('[data-a=t2]'),btns=div.querySelector('.btns');
+  const pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','status');btns.appendChild(pop);
+  const missing=k=>{const L=[];if(ses.tips<1)L.push('Tipp 1 öffnen');if(k==='sol'){if(ses.tips<2)L.push('Tipp 2 öffnen');if(ses.tries<1)L.push(t.type==='draw'?'zwei Punkte setzen und einmal auf „Prüfen“ klicken':'alle Felder ausfüllen und einmal auf „Prüfen“ klicken');}return L;};
+  const refresh=()=>{[['t2',t2Btn],['sol',solBtn]].forEach(([k,b])=>{const m=missing(k).length>0;b.classList.toggle('locked',m);b.setAttribute('aria-disabled',m?'true':'false');});};
+  let popTimer;
+  const showPop=(b,k)=>{const m=missing(k);clearTimeout(popTimer);if(!m.length){pop.classList.remove('show');return;}
+    pop.innerHTML=`<b>${k==='sol'?'Lösungsweg':'Tipp 2'} noch gesperrt.</b> Dafür fehlt noch:<ul>${m.map(x=>'<li>'+x+'</li>').join('')}</ul>`;
+    pop.style.left=Math.max(0,Math.min(b.offsetLeft,btns.clientWidth-290))+'px';pop.style.top=(b.offsetTop+b.offsetHeight+8)+'px';pop.classList.add('show');};
+  const hidePop=()=>{clearTimeout(popTimer);popTimer=setTimeout(()=>pop.classList.remove('show'),300);};
+  [['t2',t2Btn],['sol',solBtn]].forEach(([k,b])=>{b.addEventListener('mouseenter',()=>showPop(b,k));b.addEventListener('focus',()=>showPop(b,k));b.addEventListener('mouseleave',hidePop);b.addEventListener('blur',hidePop);});
+  refresh();
+  if(dBox){if(rec.ok&&!opts.gen){const [q,p]=fracDec(t.line.m);dp=[{x:0,y:t.line.n},{x:p,y:t.line.n+q}];paint('var(--ok)');}else paint();}
+  if(rec.ok&&!opts.gen){div.classList.add('ok');fb.className='fb show ok';fb.textContent='Bereits richtig gelöst ✓';}
+  div.querySelector('.btns').addEventListener('click',e=>{
+    const a=e.target.closest('button')?.dataset.a;if(!a)return;
+    if(a==='t1'){div.querySelector('[data-h="1"]').classList.add('show');if(ses.tips<1){ses.tips=1;if(ex)ex.tips++;}rec.tips=Math.max(rec.tips,1);}
+    if(a==='t2'){if(missing('t2').length){showPop(t2Btn,'t2');return;}div.querySelector('[data-h="2"]').classList.add('show');if(ses.tips<2){ses.tips=2;if(ex)ex.tips++;}rec.tips=2;}
+    if(a==='sol'){if(missing('sol').length){showPop(solBtn,'sol');return;}pop.classList.remove('show');div.querySelector('.sol').classList.add('show');if(!rec.sol&&ex)ex.sol++;rec.sol=true;}
+    if(a==='new'&&opts.gen){opts.gen();return;}
+    if(a==='check'){
+      if(t.type==='draw'){
+        if(dp.length<2||dp[0].x===dp[1].x){fb.className='fb show bad';fb.innerHTML=dp.length<2?'<b>Erst zwei Punkte setzen.</b> Klicke auf zwei Kästchenecken, durch die der Graph geht. Ein Prüfversuch zählt erst, wenn zwei Punkte gesetzt sind.':'<b>Die beiden Punkte liegen senkrecht übereinander.</b> Das ergibt keine Funktion. Wähle zwei Punkte mit verschiedenen x-Werten.';refresh();save();return;}
+        rec.tries++;ses.tries++;if(ex)ex.tries++;
+        const on=P=>Math.abs(t.line.m*P.x+t.line.n-P.y)<1e-9;
+        if(on(dp[0])&&on(dp[1])){if(!rec.ok&&ex)ex.n++;rec.ok=true;div.classList.add('ok');paint('var(--ok)');fb.className='fb show ok';fb.innerHTML=(t.okMsg||'Richtig gezeichnet! Sehr gut.')+' ✓';}
+        else{paint('var(--red)');fb.className='fb show bad';fb.innerHTML='<b>Noch nicht ganz.</b><br>'+t.why(dp)+(ses.tries>=2?'<br><i>Tipp: Öffne Tipp 1 und danach Tipp 2. Danach kannst du dir auch den Lösungsweg ansehen.</i>':'');}
+        refresh();save();updateProgress();return;
+      }
+      const complete=t.type==='choice'?t.items.every((it,i)=>sel[i]!==undefined):t.fields.every((f,i)=>!isNaN(parseNum(div.querySelector(`#in-${t.id}-${i}`).value)));
+      if(!complete){fb.className='fb show bad';fb.innerHTML='<b>Erst alles ausfüllen.</b><br>'+(t.type==='choice'?'Wähle bei jeder Teilaufgabe eine Antwort aus.':'Trage in jedes Feld eine Zahl ein (z. B. 2,5 oder −3 oder 2/3).')+' Ein Prüfversuch zählt erst, wenn alle Felder ausgefüllt sind.';
+        t.type!=='choice'&&t.fields.forEach((f,i)=>{const inp=div.querySelector(`#in-${t.id}-${i}`);inp.classList.toggle('wrong',isNaN(parseNum(inp.value)));});refresh();save();return;}
+      rec.tries++;ses.tries++;if(ex)ex.tries++;let wrong=[],allOk=true;
+      if(t.type==='choice'){
+        t.items.forEach((it,i)=>{const c=div.querySelector(`.choice[data-i="${i}"]`);c.querySelectorAll('button').forEach(b=>{b.style.borderColor='';});
+          if(sel[i]===undefined){allOk=false;wrong.push(`${it.name}: noch nichts ausgewählt.`);return;}
+          if(sel[i]!==it.ans){allOk=false;wrong.push(`${it.name}: ${it.why}`);c.querySelector(`[data-k="${sel[i]}"]`).style.borderColor='var(--red)';}
+          else c.querySelector(`[data-k="${sel[i]}"]`).style.borderColor='var(--ok)';});
+      }else{
+        t.fields.forEach((f,i)=>{const inp=div.querySelector(`#in-${t.id}-${i}`);const v=parseNum(inp.value);inp.classList.remove('right','wrong');
+          if(isNaN(v)){allOk=false;inp.classList.add('wrong');wrong.push(`${f.name||f.label}: Bitte eine Zahl eintragen${inp.value.trim()?' (z. B. 2,5 oder −3 oder 2/3)':''}.`);return;}
+          const tol=f.tol??1e-6;
+          if(Math.abs(v-f.ans)<=tol){inp.classList.add('right');}
+          else{allOk=false;inp.classList.add('wrong');wrong.push(`${f.name||f.label}: ${f.why?f.why(v):'stimmt noch nicht.'}`);}
+        });
+      }
+      if(allOk){if(!rec.ok&&ex)ex.n++;rec.ok=true;div.classList.add('ok');fb.className='fb show ok';fb.innerHTML=(t.okMsg||'Richtig! Sehr gut.')+' ✓';}
+      else{fb.className='fb show bad';fb.innerHTML='<b>Noch nicht ganz.</b><br>'+wrong.join('<br>')+(ses.tries>=2?'<br><i>Tipp: Öffne Tipp 1 und danach Tipp 2. Danach kannst du dir auch den Lösungsweg ansehen.</i>':'');}
+    }
+    refresh();save();updateProgress();
+  });
+}
+
+/* ================= M1 ================= */
+$('#m1ArrowOk').innerHTML=arrows(['Ali','Ben','Cem'],['rot','blau','grün'],[[0,1],[1,1],[2,2]],{lt:'Person',rt:'Lieblingsfarbe'});
+$('#m1ArrowNo').innerHTML=arrows(['Ali','Ben','Cem'],['rot','blau','grün'],[[0,1],[1,0],[2,0,'var(--red)'],[2,2,'var(--red)']],{lt:'Person',rt:'Lieblingsfarbe'});
+$('#m1ArrowNo2').innerHTML=arrows(['Ali','Ben','Cem'],['rot','blau','grün'],[[0,1],[1,0]],{lt:'Person',rt:'Lieblingsfarbe'})+'<p class="small" style="text-align:center;color:var(--red);margin:0">Cem: kein Pfeil!</p>';
+const para=[];for(let x=-6;x<=6;x+=0.25)para.push([x,0.3*x*x-3]);
+const circ=[];for(let a=0;a<=360;a+=6)circ.push([3.2*Math.cos(a*Math.PI/180),3.2*Math.sin(a*Math.PI/180)]);
+function drawV(){
+  const x=+$('#vx').value;$('#vxVal').textContent='x = '+de(x);
+  const vline=(X,Y)=>`<line x1="${X(x)}" y1="${Y(6)}" x2="${X(x)}" y2="${Y(-6)}" stroke="var(--red)" stroke-width="3" stroke-dasharray="7 5"/>`;
+  const py=0.3*x*x-3;
+  $('#vA').innerHTML=plot({u:24,curves:[{pts:para,color:'var(--blue)'}],extra:vline,pts:py<=6?[{x,y:py,color:'var(--red)'}]:[],aria:'Parabel mit senkrechter Linie'});
+  $('#vAtxt').innerHTML=`<span class="badge y">1 Schnittpunkt</span> Zu x = ${de(x)} gehört genau ein y-Wert. Das gilt für jedes x ⇒ <b>Funktion</b>.`;
+  const r=3.2,inside=Math.abs(x)<r,yy=inside?Math.sqrt(r*r-x*x):0;
+  $('#vB').innerHTML=plot({u:24,curves:[{pts:circ,color:'var(--blue)'}],extra:vline,pts:inside?[{x,y:yy,color:'var(--red)'},{x,y:-yy,color:'var(--red)'}]:[],aria:'Kreis mit senkrechter Linie'});
+  $('#vBtxt').innerHTML=inside?`<span class="badge n">2 Schnittpunkte</span> Zu x = ${de(x)} gehören zwei y-Werte ⇒ <b>keine Funktion</b>.`:`<span class="badge n">kein Schnittpunkt</span> Zu x = ${de(x)} gehört <b>gar kein</b> y-Wert. Das verletzt „jedem x-Wert“ ⇒ auch hier <b>keine Funktion</b>.`;
+}
+$('#vx').addEventListener('input',drawV);drawV();
+
+const sideways=[];for(let y=-5;y<=5;y+=0.25)sideways.push([0.22*y*y-4,y]);
+const m1fig=`<div class="cols" style="margin:8px 0"><div class="paper">${plot({u:20,curves:[{pts:sideways,color:'var(--blue)'}],aria:'liegende Parabel'})}</div><div></div></div>`;
+renderTask($('#t-m1'),{id:'m1',type:'choice',title:'Vier Zuordnungen',
+ items:[
+  {name:'a)',q:`<b>a)</b> Pfeildiagramm: Jedem Schüler wird sein Geburtsmonat zugeordnet.<div class="fig">${arrows(['Lena','Tom','Mia','Jan'],['März','Mai','Juli'],[[0,0],[1,1],[2,0],[3,2]],{lt:'Schüler',rt:'Geburtsmonat'})}</div>`,opts:['Funktion','keine Funktion'],ans:0,why:'Jeder Schüler hat genau einen Pfeil. Dass zwei Schüler im März Geburtstag haben, ist erlaubt ⇒ Funktion.'},
+  {name:'b)',q:`<b>b)</b> Wertetabelle:<div class="scroll"><table class="wt"><tr><th>x</th><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td></tr><tr><th>y</th><td>5</td><td>6</td><td>9</td><td>7</td><td>8</td></tr></table></div>`,opts:['Funktion','keine Funktion'],ans:1,why:'Dem x-Wert 2 werden zwei y-Werte zugeordnet (6 und 9) ⇒ keine Funktion.'},
+  {name:'c)',q:`<b>c)</b> Graph:${m1fig}`,opts:['Funktion','keine Funktion'],ans:1,why:'Die senkrechte Linie bei x = 0 schneidet den Graphen zweimal (zwei y-Werte). Außerdem gibt es links von x = −4 gar keinen y-Wert ⇒ keine Funktion.'},
+  {name:'d)',q:`<b>d)</b> Text: „Jeder Zahl wird ihr Doppeltes zugeordnet.“`,opts:['Funktion','keine Funktion'],ans:0,why:'Zu jeder Zahl gibt es genau ein Doppeltes (z. B. 3 → 6) ⇒ Funktion.'}],
+ tips:['Prüfe bei jeder Zuordnung zwei Fragen: 1) Bekommt JEDER x-Wert einen y-Wert – fehlt also keiner? 2) Bekommt jeder x-Wert GENAU EINEN y-Wert – also nicht zwei oder mehr? Nur wenn beide Antworten „ja“ sind, ist es eine Funktion.',
+  'a) Startet bei jedem Schüler genau ein Pfeil? b) Kommt ein x-Wert doppelt vor – mit verschiedenen y-Werten? c) Lege gedanklich senkrechte Linien an verschiedene Stellen, z. B. bei x = 0 und bei x = −5: Wie oft schneiden sie den Graphen? Genau einmal ist richtig, zweimal oder keinmal nicht. d) Probiere eine Zahl aus: Hat 5 ein Doppeltes? Wie viele?'],
+ sol:'<p>a) <b>Funktion</b> – von jedem Schüler geht genau ein Pfeil aus (keiner fehlt, keiner hat zwei). Mehrere Pfeile, die im selben Monat ankommen, sind erlaubt.</p><p>b) <b>Keine Funktion</b> – x = 2 hat die y-Werte 6 und 9.</p><p>c) <b>Keine Funktion</b> – aus zwei Gründen: Die senkrechte Linie bei x = 0 schneidet den Graphen zweimal (bei y ≈ 4,3 und y ≈ −4,3), und für x-Werte links von −4 gibt es gar keinen y-Wert.</p><p>d) <b>Funktion</b> – jede Zahl hat genau ein Doppeltes.</p>',
+ okMsg:'Alle vier richtig! Du weißt, was eine Funktion ist.'},'m1');
+
+/* ================= M2 ================= */
+$('#m2Arrow').innerHTML=arrows(['0 GB','1 GB','2 GB'],['5 €','7 €','9 €'],[[0,0],[1,1],[2,2]],{lt:'x',rt:'y'});
+$('#m2Graph').innerHTML=plot({xmin:-1,xmax:5,ymin:-1,ymax:13,u:18,tick:2,lines:[{m:2,n:5,color:'var(--blue)'}],pts:[{x:0,y:5},{x:1,y:7},{x:2,y:9},{x:3,y:11}],aria:'Graph f(x)=2x+5'});
+renderTask($('#t-m2'),{id:'m2',title:'Fahrradverleih',
+ q:`Ein Fahrradverleih verlangt <b>4 € Grundgebühr</b> und <b>3 € pro Stunde</b>.<br>x = Anzahl der Stunden, y = Preis in €.<br><b>a)</b> Vervollständige die Wertetabelle.<br><b>b)</b> Gib den Punkt für x = 6 an.<br><b>c)</b> Welche Funktionsgleichung passt? Gib die Nummer ein:<br><b>(1) f(x) = 4x + 3</b> &nbsp;&nbsp; <b>(2) f(x) = 3x + 4</b> &nbsp;&nbsp; <b>(3) f(x) = 7x</b>
+  <div class="scroll"><table class="wt"><tr><th>x (Stunden)</th><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>y (€)</th><td>a₁</td><td>a₂</td><td>a₃</td><td>a₄</td></tr></table></div>`,
+ fields:[{label:'a₁ =',ans:7,name:'a₁'},{label:'a₂ =',ans:10,name:'a₂'},{label:'a₃ =',ans:13,name:'a₃'},{label:'a₄ =',ans:16,name:'a₄',br:true},
+  {label:'b) y-Wert von P(6|y): y =',ans:22,name:'b) y-Wert des Punktes',why:()=>'Rechne 4 € + 6 · 3 €.',br:true},{label:'c) Nummer der passenden Gleichung:',ans:2,name:'c) Gleichung',why:v=>v===1?'Bei (1) wären es 3 € Grundgebühr und 4 € pro Stunde.':v===3?'Bei (3) gibt es keine Grundgebühr.':'Wähle 1, 2 oder 3.'}],
+ tips:['Für 1 Stunde zahlst du: Grundgebühr + 1 · 3 €. Für jede weitere Stunde kommen 3 € dazu.','a₁ = 4 + 3 = 7. Für b): 4 + 6 · 3. Für c): Setze x = 1 in jede Gleichung ein – bei welcher kommt 7 heraus?'],
+ sol:'<p class="calc">a) 1 h: 4 + 3 = 7 € · 2 h: 10 € · 3 h: 13 € · 4 h: 16 €</p><p class="calc">b) 4 + 6 · 3 = 22 ⇒ P(6|22)</p><p>c) <b>(2) f(x) = 3x + 4</b> – die 3 € pro Stunde stehen beim x, die 4 € Grundgebühr kommen einmal dazu. Probe: f(1) = 3 · 1 + 4 = 7 ✓</p>',
+ okMsg:'Richtig! Du kannst zwischen Text, Tabelle, Punkt und Gleichung wechseln.'},'m2');
+
+/* ================= M3 ================= */
+const demos=[{xs:[0,1,2,3,4,'…',7,8],ys:[1,3,5,7,9,'…',15,17],m:2,n:1,txt:'x wird immer um 1 größer, y immer um <span class="mk">2</span> ⇒ m = 2. Bei x = 0 ist y = <span class="nk">1</span> ⇒ n = 1. Also <span class="calc">f(x) = <span class="mk">2</span> · x + <span class="nk">1</span></span>. Achtung: Von x = 4 bis x = 7 sind es 3 Schritte, also 3 · 2 = 6 mehr.'},
+ {xs:[0,1,2,'…',5],ys:[16,13,10,'…',1],m:-3,n:16,txt:'x wird um 1 größer, y wird um 3 <b>kleiner</b> ⇒ m = <span class="mk">−3</span>. Bei x = 0 ist y = <span class="nk">16</span> ⇒ n = 16. Also <span class="calc">f(x) = <span class="mk">−3</span> · x + <span class="nk">16</span></span>.'}];
+function tableArrows(d,hi=true){
+  const cols=d.xs.length,cw=58,W=90+cols*cw,H=170;let s=`<svg viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W,520)}px" role="img" aria-label="Wertetabelle mit Pfeilen">`;
+  const cx=i=>90+i*cw+cw/2;
+  s+=`<text x="40" y="78" font-size="20" font-weight="700" text-anchor="middle">x</text><text x="40" y="118" font-size="20" font-weight="700" text-anchor="middle">y</text>`;
+  s+=`<line x1="64" y1="92" x2="${W-6}" y2="92" stroke="var(--ink)" stroke-width="2"/><line x1="72" y1="54" x2="72" y2="134" stroke="var(--ink)" stroke-width="2"/>`;
+  d.xs.forEach((x,i)=>{
+    if(hi&&x===0)s+=`<rect x="${cx(i)-20}" y="99" width="40" height="28" rx="5" fill="var(--n)"/>`;
+    s+=`<text x="${cx(i)}" y="78" font-size="20" text-anchor="middle">${x}</text><text x="${cx(i)}" y="118" font-size="20" text-anchor="middle">${String(d.ys[i]).replace('-','−')}</text>`;});
+  for(let i=0;i<cols-1;i++){const a=d.xs[i],b=d.xs[i+1];if(a==='…'||b==='…')continue;
+    const dx=b-a,dy=d.ys[i+1]-d.ys[i];const x1=cx(i)+6,x2=cx(i+1)-6;
+    s+=`<path d="M${x1} 52 Q${(x1+x2)/2} 30 ${x2} 52" fill="none" stroke="var(--red)" stroke-width="2"/><text x="${(x1+x2)/2}" y="30" font-size="15" fill="var(--red)" text-anchor="middle">+${dx}</text>`;
+    s+=`<path d="M${x1} 136 Q${(x1+x2)/2} 158 ${x2} 136" fill="none" stroke="var(--ok)" stroke-width="2"/>`+(hi?`<rect x="${(x1+x2)/2-17}" y="148" width="34" height="20" rx="4" fill="var(--m)"/>`:'')+`<text x="${(x1+x2)/2}" y="163" font-size="15" text-anchor="middle" font-weight="700">${dy>0?'+'+dy:'−'+(-dy)}</text>`;}
+  return s+'</svg>';
+}
+let demoI=0;const showDemo=()=>{$('#m3Demo').innerHTML=tableArrows(demos[demoI]);$('#m3DemoTxt').innerHTML=demos[demoI].txt;};
+$('#m3Prev').onclick=()=>{demoI=0;showDemo();};$('#m3Next').onclick=()=>{demoI=1;showDemo();};showDemo();
+const wt=(xs,ys)=>`<div class="scroll"><table class="wt"><tr><th>x</th>${xs.map(v=>`<td>${String(v).replace('-','−')}</td>`).join('')}</tr><tr><th>y</th>${ys.map(v=>`<td>${String(v).replace('-','−')}</td>`).join('')}</tr></table></div>`;
+const mWhy=(ans)=>v=>v===-ans?'Vorzeichen prüfen: Wird y größer (+) oder kleiner (−)?':'Wie viel kommt bei y dazu, wenn x um 1 größer wird?';
+const nWhy=()=>v=>'n ist der y-Wert, der bei x = 0 steht.';
+renderTask($('#t-m3'),{id:'m3a',title:'a) Tabelle 1',q:wt([0,1,2,3,4],[5,9,13,17,21])+'Bestimme m und n und schreibe den Funktionsterm ins Heft.',
+ fields:[{label:'m =',ans:4,name:'m',why:mWhy(4)},{label:'n =',ans:5,name:'n',why:nWhy()}],
+ tips:['Schreibe die Tabelle ab und zeichne wie im Beispiel die Pfeile ein: Um wie viel wächst y von einem Wert zum nächsten?','Von 5 auf 9 sind es +4, von 9 auf 13 auch +4 … Der y-Wert unter x = 0 ist n.'],
+ sol:'<p>y wächst immer um 4 ⇒ <span class="mk">m = 4</span>. Bei x = 0 steht y = 5 ⇒ <span class="nk">n = 5</span>.</p><p class="calc">f(x) = 4 · x + 5</p>'},'m3');
+renderTask($('#t-m3'),{id:'m3b',title:'b) Tabelle 2',q:wt([0,1,2,3,'…',6],[20,17,14,11,'…',2])+'Bestimme m und n.',
+ fields:[{label:'m =',ans:-3,name:'m',why:mWhy(-3)},{label:'n =',ans:20,name:'n',why:nWhy()}],
+ tips:['Hier wird y kleiner. Dann ist m negativ.','Von 20 auf 17: −3. Kontrolle: Von x = 3 bis x = 6 sind 3 Schritte, also 3 · (−3) = −9: 11 − 9 = 2 ✓'],
+ sol:'<p>y wird immer um 3 kleiner ⇒ <span class="mk">m = −3</span>. Bei x = 0 steht 20 ⇒ <span class="nk">n = 20</span>.</p><p class="calc">f(x) = −3 · x + 20</p>'},'m3');
+renderTask($('#t-m3'),{id:'m3c',title:'c) Knobelaufgabe: Hier fehlt x = 0!',q:wt([1,2,3,4],[7,9,11,13])+'Bestimme m und n.',
+ fields:[{label:'m =',ans:2,name:'m',why:mWhy(2)},{label:'n =',ans:5,name:'n',why:()=>'Gehe von x = 1 einen Schritt zurück zu x = 0. Dann wird y um m kleiner.'}],
+ tips:['m findest du wie immer. Für n brauchst du den y-Wert bei x = 0 – der steht nicht da. Ergänze die Tabelle nach links!','Von x = 1 nach x = 0 ist ein Schritt zurück: y wird um m = 2 kleiner, also 7 − 2 = ?'],
+ sol:'<p>y wächst um 2 ⇒ <span class="mk">m = 2</span>. Einen Schritt zurück: bei x = 0 ist y = 7 − 2 = 5 ⇒ <span class="nk">n = 5</span>.</p><p class="calc">f(x) = 2 · x + 5</p>'},'m3');
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function genM3(){
+  const host=$('#g-m3');host.innerHTML='';let m=0;while(m===0)m=R(-6,6);const n=R(-10,15),start=R(0,1),xs=[0,1,2,3,4].map(v=>v+start),ys=xs.map(x=>m*x+n);
+  renderTask(host,{id:'g3',title:'Übungstabelle',q:wt(xs,ys)+'Bestimme m und n.',fields:[{label:'m =',ans:m,name:'m',why:mWhy(m)},{label:'n =',ans:n,name:'n',why:()=>start?'x = 0 fehlt: Rechne vom y-Wert bei x = 1 einmal m ab.':'n ist der y-Wert bei x = 0.'}],
+   tips:['Differenz zweier benachbarter y-Werte ⇒ m.','y-Wert bei x = 0 ⇒ n'+(start?' (einen Schritt zurückrechnen).':'.')],
+   sol:`<p>m = ${de(ys[1])} − ${de(ys[0])} = ${de(m)}; n = ${start?de(ys[0])+' − ('+de(m)+') = ':''}${de(n)}</p><p class="calc">${termStr(m,n)}</p>`},null,{gen:genM3});
+}
+genM3();
+
+/* ================= M4 ================= */
+const v1sol=(m,n,x,fn='f')=>`<p class="calc">${fn}(${de(x)}) = ${de(m)} · ${x<0?'('+de(x)+')':de(x)} ${sgn(n)} = ${de(m*x+n)} ⇒ P(${de(x)}|${de(m*x+n)})</p>`;
+const v2sol=(m,n,y)=>{const x=(y-n)/m;return `<div class="calc">${de(y)} = ${de(m)}x ${sgn(n)} <span class="r">| ${n<0?'+ '+de(-n):'− '+de(n)}</span><br><span class="eq">⇔</span> ${de(y-n)} = ${de(m)}x <span class="r">| : ${m<0?'('+de(m)+')':de(m)}</span><br><span class="eq">⇔</span> ${de(x)} = x &nbsp; ⇒ P(${de(x)}|${de(y)})</div>`;};
+const xWhy=(m,n,y)=>v=>Math.abs(m*v+n-y)<1e-9?'':(Math.abs(v-(y+n)/m)<1e-9?'Beim ersten Schritt musst du n auf beiden Seiten <b>abziehen</b> bzw. addieren – achte auf das Vorzeichen.':'Mach die Probe: Setze dein x in den Term ein. Kommt '+de(y)+' heraus?');
+const yWhy=(m,n,x)=>v=>Math.abs(v-(m*x-n))<1e-9?'Vorzeichen von n prüfen.':(Math.abs(v-(-m*x+n))<1e-9?'Minus mal Minus beachten!':'Setze x genau ein und rechne Punkt vor Strich.');
+renderTask($('#t-m4'),{id:'m4a',title:'a) f(x) = 6x − 15',q:'Berechne den fehlenden Wert.<br><b>1)</b> x = 4 → gesucht ist y (Version 1).<br><b>2)</b> x = −2 → gesucht ist y (Version 1).<br><b>3)</b> y = 33 → gesucht ist x (Version 2).<br><b>4)</b> y = −3 → gesucht ist x (Version 2).',
+ fields:[{label:'1) y =',ans:9,name:'1)',why:yWhy(6,-15,4),br:true},{label:'2) y =',ans:-27,name:'2)',why:yWhy(6,-15,-2),br:true},{label:'3) x =',ans:8,name:'3)',why:xWhy(6,-15,33),br:true},{label:'4) x =',ans:2,name:'4)',why:xWhy(6,-15,-3)}],
+ tips:['1) und 2) sind Version 1 (einsetzen), 3) und 4) sind Version 2 (Gleichung umstellen). Schau dir die beiden Beispiele oben an.','Bei 2): 6 · (−2) = −12. Bei 3): Schreibe 33 = 6x − 15 und rechne auf beiden Seiten + 15.'],
+ sol:v1sol(6,-15,4)+v1sol(6,-15,-2)+v2sol(6,-15,33)+v2sol(6,-15,-3)},'m4');
+renderTask($('#t-m4'),{id:'m4b',title:'b) g(x) = −2x + 11',q:'Berechne den fehlenden Wert.<br><b>1)</b> x = 7 → gesucht ist y.<br><b>2)</b> y = 19 → gesucht ist x.',
+ fields:[{label:'1) y =',ans:-3,name:'1)',why:yWhy(-2,11,7),br:true},{label:'2) x =',ans:-4,name:'2)',why:xWhy(-2,11,19)}],
+ tips:['Bei 1) einsetzen: g(7) = −2 · 7 + 11. Bei 2) die Gleichung 19 = −2x + 11 umstellen.','Bei 2): erst | − 11, dann | : (−2). Achtung: 8 : (−2) ist negativ.'],
+ sol:v1sol(-2,11,7,'g')+v2sol(-2,11,19)},'m4');
+function genM4(){
+  const host=$('#g-m4');host.innerHTML='';let m=0;while(m===0)m=R(-7,7);const n=R(-20,20),x1=R(-5,8),x2=R(-6,9),y2=m*x2+n;
+  renderTask(host,{id:'g4',title:'Übungsaufgabe: '+termStr(m,n).replace(' · ',''),q:`Berechne den fehlenden Wert.<br><b>1)</b> x = ${de(x1)} → gesucht ist y.<br><b>2)</b> y = ${de(y2)} → gesucht ist x.`,
+   fields:[{label:'1) y =',ans:m*x1+n,name:'1)',why:yWhy(m,n,x1),br:true},{label:'2) x =',ans:x2,name:'2)',why:xWhy(m,n,y2)}],
+   tips:['1) einsetzen und ausrechnen. 2) y für f(x) schreiben und umstellen.','2): erst n auf die andere Seite bringen (Gegenrechnung), dann durch m teilen.'],
+   sol:v1sol(m,n,x1)+v2sol(m,n,y2)},null,{gen:genM4});
+}
+genM4();
+
+/* ================= M5 ================= */
+const exs=[{m:2/3,n:1,p:3,q:2,x1:0,col:'var(--blue)',lbl:'A'},{m:-2,n:4,p:1,q:-2,x1:0,col:'var(--red)',lbl:'B'},{m:1/2,n:-2,p:2,q:1,x1:0,col:'var(--ok)',lbl:'C'}];
+function tri(X,Y,e){const x1=e.x1,y1=e.m*x1+e.n,x2=x1+e.p,y2=y1+e.q;
+  return `<path d="M${X(x1)} ${Y(y1)} H${X(x2)} V${Y(y2)}" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="${X(0)}" cy="${Y(e.n)}" r="10" fill="none" stroke="var(--n)" stroke-width="4"/>`;}
+function triLab(X,Y,e){const x1=e.x1,y1=e.m*x1+e.n,x2=x1+e.p,y2=y1+e.q;const st='style="paint-order:stroke;stroke:var(--paper);stroke-width:5px"';
+  return `<text x="${(X(x1)+X(x2))/2}" y="${Y(y1)+(e.q>0?20:-10)}" font-size="15" font-weight="700" text-anchor="middle" ${st}>${e.p} rechts</text><text x="${X(x2)+8}" y="${(Y(y1)+Y(y2))/2+5}" font-size="15" font-weight="700" ${st}>${Math.abs(e.q)} ${e.q>0?'hoch':'runter'}</text>`;}
+function showEx(i){const e=exs[i];const x1=e.x1,y1=e.m*x1+e.n;
+  $('#m5Demo').innerHTML=plot({u:26,lines:[{m:e.m,n:e.n,color:e.col,label:e.lbl}],extra:(X,Y)=>tri(X,Y,e),over:(X,Y)=>triLab(X,Y,e),pts:[{x:x1,y:y1,t:`P₁(${de(x1)}|${de(y1)})`,dx:-14,dy:e.q>0?-6:20,anchor:'end'},{x:x1+e.p,y:y1+e.q,t:`P₂(${de(x1+e.p)}|${de(y1+e.q)})`,dx:-6,dy:e.q>0?-12:24,anchor:'end'}],aria:'Gerade mit Steigungsdreieck'});
+  $('#m5DemoTxt').innerHTML=`<b>Gerade ${e.lbl}:</b> Schnitt mit der y-Achse bei <span class="nk">n = ${de(e.n)}</span>. Steigungsdreieck: ${e.p} nach rechts, ${Math.abs(e.q)} nach ${e.q>0?'oben':'unten'} ⇒ <span class="mk">m = ${e.q<0?'−':''}<span class="fr"><span>${Math.abs(e.q)}</span><span>${e.p}</span></span>${e.p===1?' = '+de(e.q):''}</span>.<br><span class="calc">${termStr(e.m,e.n,frac(e.q,e.p))}</span>`;
+  document.querySelectorAll('#v-m5 [data-ex]').forEach(b=>b.classList.toggle('sel',+b.dataset.ex===i));}
+document.querySelectorAll('#v-m5 [data-ex]').forEach(b=>b.onclick=()=>showEx(+b.dataset.ex));showEx(0);
+const tl=[{m:2,n:-1,col:'var(--blue)',lbl:'g₁'},{m:-1/2,n:3,col:'var(--red)',lbl:'g₂',lx:-5},{m:3/4,n:-4,col:'var(--ok)',lbl:'g₃',lx:3}];
+$('#m5Task').innerHTML=plot({u:26,lines:tl.map(l=>({m:l.m,n:l.n,color:l.col,label:l.lbl,lx:l.lx})),aria:'Drei Geraden g1, g2, g3'});
+const mW=(ans)=>v=>Math.abs(v+ans)<1e-6?'Vorzeichen: Geht die Gerade nach rechts hoch (+) oder runter (−)?':(Math.abs(v-1/ans)<1e-6?'Du hast rechts und oben vertauscht: m = <span class="fr"><span>nach oben/unten</span><span>nach rechts</span></span>':'Zeichne ein Steigungsdreieck zwischen zwei Gitterpunkten.');
+const nW=()=>()=>'Lies ab, wo die Gerade die y-Achse schneidet.';
+renderTask($('#t-m5'),{id:'m5',title:'Drei Geraden',q:'Bestimme für jede Gerade m und n. Schreibe die Funktionsgleichungen ins Heft. (Brüche darfst du als 3/4 eingeben.)',
+ fields:[{label:'g₁: m =',ans:2,name:'g₁ m',why:mW(2)},{label:'n =',ans:-1,name:'g₁ n',why:nW(),br:true},{label:'g₂: m =',ans:-0.5,name:'g₂ m',why:mW(-0.5),tol:0.006},{label:'n =',ans:3,name:'g₂ n',why:nW(),br:true},{label:'g₃: m =',ans:0.75,name:'g₃ m',why:mW(0.75),tol:0.006},{label:'n =',ans:-4,name:'g₃ n',why:nW()}],
+ tips:['Fang mit n an: Wo schneidet die Gerade die y-Achse? Dann suche einen zweiten Punkt, der genau auf einer Kästchenecke liegt.','g₁ geht durch (0|−1) und (1|1). g₂ geht durch (0|3) und (2|2). g₃ geht durch (0|−4) und (4|−1). Zähle jeweils: wie viel nach rechts, wie viel hoch/runter?'],
+ sol:'<p>g₁: (0|−1) → (1|1): 1 rechts, 2 hoch ⇒ m = 2, n = −1 ⇒ <span class="calc">f(x) = 2x − 1</span></p><p>g₂: (0|3) → (2|2): 2 rechts, 1 runter ⇒ m = −<span class="fr"><span>1</span><span>2</span></span> = −0,5, n = 3 ⇒ <span class="calc">f(x) = −0,5x + 3</span></p><p>g₃: (0|−4) → (4|−1): 4 rechts, 3 hoch ⇒ m = <span class="fr"><span>3</span><span>4</span></span> = 0,75, n = −4 ⇒ <span class="calc">f(x) = 0,75x − 4</span></p>',
+ okMsg:'Alle drei Geraden richtig – sehr gut!'},'m5');
+function genM5(){
+  const host=$('#g-m5');host.innerHTML='';const opts=[[1,1],[2,1],[3,1],[1,2],[2,3],[3,2],[1,3],[3,4]];const [q0,p]=opts[R(0,opts.length-1)];const q=Math.random()<0.5?-q0:q0;const m=q/p,n=R(-4,4);
+  const fig=plot({u:24,lines:[{m,n,color:'var(--blue)',label:'h'}],aria:'Übungsgerade'});
+  renderTask(host,{id:'g5',title:'Übungsgerade h',q:`<div class="paper fig">${fig}</div>Bestimme m und n.`,fields:[{label:'m =',ans:m,name:'m',why:mW(m),tol:0.006},{label:'n =',ans:n,name:'n',why:nW()}],
+   tips:['n: Schnittpunkt mit der y-Achse. Dann zweiten Gitterpunkt suchen.',`Gehe von (0|${de(n)}) aus ${p} Kästchen nach rechts – wie viele Kästchen musst du hoch oder runter?`],
+   sol:`<p>n = ${de(n)}; von (0|${de(n)}) ${p} nach rechts und ${Math.abs(q)} nach ${q>0?'oben':'unten'} ⇒ m = ${frac(q,p)}</p><p class="calc">${termStr(m,n,frac(q,p))}</p>`},null,{gen:genM5});
+}
+genM5();
+
+/* ================= gemeinsame Helfer Stationen 6–10 ================= */
+const par=v=>v<0?'('+de(v)+')':de(v);
+const lin=(m,n)=>{let s=m===1?'x':(m===-1?'−x':de(m)+'x');if(n!==0)s+=' '+sgn(n);return s;};
+const opN=n=>n<0?'+'+de(-n):'−'+de(n);            /* Gegenrechnung zu „+ n“ */
+const opX=m=>m<0?'+'+(m===-1?'':de(-m))+'x':'−'+(m===1?'':de(m))+'x';
+const fracDec=(m)=>{for(const p of [1,2,3,4,5,6,8,10]){const q=Math.round(m*p);if(Math.abs(q/p-m)<1e-9)return [q,p];}return [m,1];};
+
+/* ================= M6: Graph zeichnen ================= */
+const dEx=[{m:3/4,n:-2,nm:'a',col:'var(--blue)'},{m:-2,n:5,nm:'b',col:'var(--red)'}];let dI=0,dS=3;
+function showDraw(){const e=dEx[dI],[q,p]=fracDec(e.m);const x2=p,y2=e.n+q;
+  const st='style="paint-order:stroke;stroke:var(--paper);stroke-width:5px"';
+  $('#m6Demo').innerHTML=plot({u:26,lines:dS>=3?[{m:e.m,n:e.n,color:e.col,label:e.nm+'(x)'}]:[],
+    extra:(X,Y)=>dS>=2?`<path d="M${X(0)} ${Y(e.n)} H${X(x2)} V${Y(y2)}" fill="none" stroke="var(--ink)" stroke-width="3"/>`:'',
+    over:(X,Y)=>`<circle cx="${X(0)}" cy="${Y(e.n)}" r="10" fill="none" stroke="var(--n)" stroke-width="4"/>`+(dS>=2?`<text x="${X(x2/2)}" y="${Y(e.n)+(q>0?20:-10)}" font-size="15" font-weight="700" text-anchor="middle" ${st}>${p} rechts</text><text x="${X(x2)+8}" y="${(Y(e.n)+Y(y2))/2+5}" font-size="15" font-weight="700" ${st}>${Math.abs(q)} ${q>0?'hoch':'runter'}</text>`:''),
+    pts:[{x:0,y:e.n,t:`P₁(0|${de(e.n)})`,dx:-12,dy:q>0?20:-10,anchor:'end'}].concat(dS>=2?[{x:x2,y:y2,t:`P₂(${x2}|${de(y2)})`,dx:10,dy:q>0?-8:22}]:[]),aria:'Graph zeichnen Schritt für Schritt'});
+  const txt=[`<b>Schritt 1:</b> n = ${de(e.n)} ⇒ P₁(0|${de(e.n)}) auf der y-Achse markieren.`,
+    `<b>Schritt 2:</b> ${p===1?`m = ${de(e.m)} = `+`<span class="fr"><span>${de(q)}</span><span>1</span></span>`:`m = `+frac(q,p)} ⇒ ${p} nach rechts, ${Math.abs(q)} nach ${q>0?'oben':'unten'} ⇒ P₂(${x2}|${de(y2)}).`,
+    `<b>Schritt 3:</b> Gerade durch P₁ und P₂ zeichnen.`];
+  $('#m6DemoTxt').innerHTML=`<span class="calc">${e.nm}(x) = ${e.m===3/4?'<span class="fr"><span>3</span><span>4</span></span>x':lin(e.m,0)} ${sgn(e.n)}</span><br>`+txt.slice(0,dS).join('<br>');
+  document.querySelectorAll('#v-m6 [data-st]').forEach(b=>b.classList.toggle('sel',+b.dataset.st===dS));
+  document.querySelectorAll('#v-m6 [data-dx]').forEach(b=>b.classList.toggle('sel',+b.dataset.dx===dI));}
+document.querySelectorAll('#v-m6 [data-st]').forEach(b=>b.onclick=()=>{dS=+b.dataset.st;showDraw();});
+document.querySelectorAll('#v-m6 [data-dx]').forEach(b=>b.onclick=()=>{dI=+b.dataset.dx;dS=1;showDraw();});
+showDraw();
+function drawSol(m,n,name){const [q,p]=fracDec(m);const st='style="paint-order:stroke;stroke:var(--paper);stroke-width:5px"';
+  const fig=plot({u:22,lines:[{m,n,color:'var(--ok)',label:name}],extra:(X,Y)=>`<path d="M${X(0)} ${Y(n)} H${X(p)} V${Y(n+q)}" fill="none" stroke="var(--ink)" stroke-width="3"/>`,
+    pts:[{x:0,y:n},{x:p,y:n+q}],aria:'Lösung'});
+  return `<p>Schritt 1: n = ${de(n)} ⇒ P₁(0|${de(n)})<br>Schritt 2: m = ${p===1?de(m)+' = <span class="fr"><span>'+de(q)+'</span><span>1</span></span>':(Number.isInteger(m*100)?de(m)+' = ':'')+frac(q,p)} ⇒ ${p} nach rechts, ${Math.abs(q)} nach ${q>0?'oben':'unten'} ⇒ P₂(${p}|${de(n+q)})<br>Schritt 3: Gerade durch P₁ und P₂ zeichnen.</p><div class="fig" style="max-width:300px">${fig}</div>`;}
+const dWhy=(m,n)=>pp=>{const [a,b]=pp;const on=P=>Math.abs(m*P.x+n-P.y)<1e-9;const sm=(b.y-a.y)/(b.x-a.x);
+  const L=[];const yA=pp.find(P=>P.x===0);
+  if(yA&&!on(yA))L.push(`Dein Punkt auf der y-Achse liegt bei y = ${de(yA.y)}. Der Graph schneidet die y-Achse aber bei n – schau in den Funktionsterm.`);
+  if(Math.abs(sm+m)<1e-9&&m!==0)L.push('Die Steigung hat das falsche Vorzeichen: Ist m positiv, geht es nach rechts <b>hoch</b>, ist m negativ, nach rechts <b>runter</b>.');
+  else if(Math.abs(sm-1/m)<1e-9&&Math.abs(m)!==1)L.push('Du hast rechts und hoch/runter vertauscht: Der <b>Nenner</b> sagt, wie weit nach rechts.');
+  else if(Math.abs(sm-m)<1e-9)L.push('Die Steigung stimmt, aber die Gerade ist verschoben. Starte bei P₁(0|n).');
+  if(!L.length)L.push(on(a)||on(b)?'Ein Punkt passt, der andere nicht. Prüfe dein Steigungsdreieck.':'Keiner deiner Punkte liegt auf dem Graphen. Beginne mit n auf der y-Achse.');
+  return L.join(' ');};
+renderTask($('#t-m6'),{id:'m6a',type:'draw',title:'a) f(x) = ⅔x − 1',line:{m:2/3,n:-1},q:'Zeichne den Graphen von f(x) = <span class="fr"><span>2</span><span>3</span></span>x − 1.',why:dWhy(2/3,-1),
+ tips:['n = −1: Starte bei P₁(0|−1). m = <span class="fr"><span>2</span><span>3</span></span> ist schon ein Bruch.','Von P₁(0|−1) aus 3 nach rechts und 2 nach oben ⇒ P₂(3|1).'],sol:drawSol(2/3,-1,'f')},'m6');
+renderTask($('#t-m6'),{id:'m6b',type:'draw',title:'b) g(x) = −3x + 2',line:{m:-3,n:2},q:'Zeichne den Graphen von g(x) = −3x + 2.',why:dWhy(-3,2),
+ tips:['n = 2: Starte bei P₁(0|2). Schreibe m = −3 als Bruch: −3 = <span class="fr"><span>−3</span><span>1</span></span>.','Von P₁(0|2) aus 1 nach rechts und 3 nach unten ⇒ P₂(1|−1).'],sol:drawSol(-3,2,'g')},'m6');
+renderTask($('#t-m6'),{id:'m6c',type:'draw',title:'c) h(x) = −0,25x + 3',line:{m:-0.25,n:3},q:'Zeichne den Graphen von h(x) = −0,25x + 3.',why:dWhy(-0.25,3),
+ tips:['n = 3: Starte bei P₁(0|3). Wandle −0,25 in einen Bruch um.','−0,25 = −<span class="fr"><span>1</span><span>4</span></span>: von P₁(0|3) aus 4 nach rechts und 1 nach unten ⇒ P₂(4|2).'],sol:drawSol(-0.25,3,'h')},'m6');
+function genM6(){const host=$('#g-m6');host.innerHTML='';const opts=[[1,1],[2,1],[3,1],[1,2],[2,3],[3,2],[1,3],[3,4],[1,4],[4,3]];
+  let q,p,n;do{[q,p]=opts[R(0,opts.length-1)];if(Math.random()<0.5)q=-q;n=R(-4,4);}while(Math.abs(n+q)>5);
+  const m=q/p,mt=p===1?de(m):(Math.random()<0.4&&[2,4,5].includes(p)?de(m):frac(q,p));
+  renderTask(host,{id:'g6',type:'draw',title:'Übungsaufgabe',line:{m,n},q:`Zeichne den Graphen von k(x) = ${p===1?lin(m,n):mt+'x '+sgn(n)}.`,why:dWhy(m,n),
+   tips:[`Starte bei P₁(0|${de(n)}).`,`m = ${frac(q,p)}: ${p} nach rechts, ${Math.abs(q)} nach ${q>0?'oben':'unten'}.`],sol:drawSol(m,n,'k')},null,{gen:genM6});}
+genM6();
+
+/* ================= M7: Term aus zwei Punkten ================= */
+const cA=v=>`<span class="ax">${v}</span>`,cB=v=>`<span class="ay">${v}</span>`,cC=v=>`<span class="bx">${v}</span>`,cD=v=>`<span class="by">${v}</span>`,cM=v=>`<span class="mk">${v}</span>`,cN=v=>`<span class="nk">${v}</span>`;
+const parC=(v,f)=>v<0?'('+f(de(v))+')':f(de(v));
+function sol7(x1,y1,x2,y2,fn='f'){const m=(y2-y1)/(x2-x1),n=y1-m*x1;const [q,p]=fracDec(m);
+  return `<p>gegeben: P₁(${cA(de(x1))}|${cB(de(y1))}), P₂(${cC(de(x2))}|${cD(de(y2))}) &nbsp; gesucht: ${fn}(x) = m · x + n</p>
+  <p class="calc">m = <span class="fr"><span>${cD('y₂')} − ${cB('y₁')}</span><span>${cC('x₂')} − ${cA('x₁')}</span></span> = <span class="fr"><span>${cD(de(y2))} − ${parC(y1,cB)}</span><span>${cC(de(x2))} − ${parC(x1,cA)}</span></span> = <span class="fr"><span>${de(y2-y1)}</span><span>${de(x2-x1)}</span></span> = ${cM(de(m))}</p>
+  <p>${cM('m')} und P₁(${cA(de(x1))}|${cB(de(y1))}) in ${fn}(x) = m · x + n einsetzen:</p>
+  <div class="calc">&nbsp;&nbsp;&nbsp; ${cB(de(y1))} = ${cM(de(m))} · ${parC(x1,cA)} + n<br>${m*x1===0?'':`<span class="eq">⇔</span> ${de(y1)} = ${de(m*x1)} + n <span class="r">| ${opN(m*x1)}</span><br>`}<span class="eq">⇔</span> ${cN(de(n))} = n</div>
+  <p class="calc">⇒ ${fn}(x) = ${cM(de(m))}x${n!==0?' '+cN(sgn(n)):''}</p>`;}
+const m7W=(x1,y1,x2,y2)=>v=>{const m=(y2-y1)/(x2-x1);if(Math.abs(v+m)<1e-6)return 'Vorzeichen prüfen: Oben und unten im Bruch immer in derselben Reihenfolge abziehen (erst P₂, dann P₁). Minus-Zahlen in Klammern!';if(Math.abs(v-1/m)<1e-6)return 'Du hast den Bruch umgedreht: y-Werte nach <b>oben</b>, x-Werte nach <b>unten</b>.';return 'Setze in m = (y₂ − y₁) : (x₂ − x₁) ein. Negative Zahlen in Klammern.';};
+const n7W=(x1,y1,x2,y2)=>v=>{const m=(y2-y1)/(x2-x1),n=y1-m*x1;if(Math.abs(v-(y1+m*x1))<1e-6)return 'Beim Umstellen nach n: Steht „+ '+de(Math.abs(m*x1))+'“ bei n, musst du auf beiden Seiten das <b>Gegenteil</b> rechnen.';return 'Setze dein m und einen Punkt in f(x) = m · x + n ein und stelle nach n um. Probe mit dem anderen Punkt!';};
+function task7(id,x1,y1,x2,y2,title,host,opts){renderTask(host,{id,title,q:`Bestimme den Funktionsterm der Geraden durch P₁(${cA(de(x1))}|${cB(de(y1))}) und P₂(${cC(de(x2))}|${cD(de(y2))}).`,
+  fields:[{label:'m =',ans:(y2-y1)/(x2-x1),name:'m',why:m7W(x1,y1,x2,y2),tol:0.006},{label:'n =',ans:y1-(y2-y1)/(x2-x1)*x1,name:'n',why:n7W(x1,y1,x2,y2),tol:0.006}],
+  tips:['Schritt 1: m = (y₂ − y₁) : (x₂ − x₁) als Bruch hinschreiben. Schritt 2: m und P₁ in f(x) = m · x + n einsetzen und nach n umstellen.',`m = <span class="fr"><span>${cD(de(y2))} − ${parC(y1,cB)}</span><span>${cC(de(x2))} − ${parC(x1,cA)}</span></span>. Danach: ${cB(de(y1))} = m · ${parC(x1,cA)} + n.`],
+  sol:sol7(x1,y1,x2,y2)},opts?null:'m7',opts||{});}
+task7('m7a',1,2,4,11,'a)',$('#t-m7'));
+task7('m7b',-3,8,5,4,'b)',$('#t-m7'));
+task7('m7c',-4,-5,2,-2,'c)',$('#t-m7'));
+function genM7(){const host=$('#g-m7');host.innerHTML='';const ms=[-3,-2,-1,1,2,3,4,-0.5,0.5,1.5,-1.5];const m=ms[R(0,ms.length-1)],n=R(-6,6);
+  let x1,x2;do{x1=R(-5,6);x2=R(-5,6);}while(x1===x2||x1===0||x2===0||(!Number.isInteger(m)&&(x1%2||x2%2)));if(x1>x2)[x1,x2]=[x2,x1];
+  task7('g7',x1,m*x1+n,x2,m*x2+n,'Übungsaufgabe',host,{gen:genM7});}
+genM7();
+
+/* ================= M8: Achsenschnittpunkte ================= */
+$('#m8Demo').innerHTML=plot({u:22,xmin:-3,xmax:7,ymin:-17,ymax:5,tick:5,lines:[{m:5,n:-15,color:'var(--blue)',label:'f',lx:4}],
+  pts:[{x:0,y:-15,t:'S_y(0|−15)'.replace('_y','ᵧ'),dx:10,dy:4,color:'var(--n)'},{x:3,y:0,t:'N(3|0)',dx:10,dy:16,color:'var(--red)'}],aria:'Gerade mit Achsenschnittpunkten'});
+function sol8(m,n,fn='f'){const x0=-n/m;
+  return `<p>gegeben: ${fn}(x) = ${lin(m,n)}</p><p><b>y-Achse:</b></p><p class="calc">${fn}(0) = ${de(m)} · 0 ${sgn(n)} = ${de(n)} ⇒ S<sub>y</sub>(0|${de(n)})</p>
+  <p><b>x-Achse:</b> ${fn}(x) = 0</p><div class="calc">&nbsp;&nbsp;&nbsp; ${lin(m,n)} = 0 <span class="r">| ${opN(n)}</span><br><span class="eq">⇔</span> ${lin(m,0)} = ${de(-n)} <span class="r">| : ${par(m)}</span><br><span class="eq">⇔</span> x = ${de(x0)} &nbsp; ⇒ N(${de(x0)}|0)</div>`;}
+const sW=n=>v=>Math.abs(v+n)<1e-6?'Vorzeichen: Setze x = 0 ein – dann bleibt genau n übrig.':'Setze x = 0 in den Funktionsterm ein.';
+const nW8=(m,n)=>v=>{const x0=-n/m;if(Math.abs(v+x0)<1e-6)return 'Vorzeichen prüfen: Bringe n mit der <b>Gegenrechnung</b> auf die andere Seite und teile dann durch m (mit Vorzeichen).';if(Math.abs(v-n/m)<1e-6)return 'Fast: Achte beim Wegbringen von n auf das Vorzeichen.';if(Math.abs(v-n)<1e-6)return 'Das ist n, also der Schnittpunkt mit der y-Achse. Für die Nullstelle setzt du f(x) = 0.';return 'Setze f(x) = 0 und stelle nach x um. Probe: Setze dein x ein – kommt 0 heraus?';};
+function task8(id,m,n,title,host,opts,fn='f'){renderTask(host,{id,title:`${title} ${fn}(x) = ${lin(m,n)}`,q:`Bestimme die Schnittpunkte des Graphen von ${fn}(x) = ${lin(m,n)} mit den Koordinatenachsen.`,
+  fields:[{label:'S<sub>y</sub>: y =',ans:n,name:'S<sub>y</sub>',why:sW(n)},{label:'N: x =',ans:-n/m,name:'N',why:nW8(m,n),tol:0.006}],
+  tips:['Schnittpunkt mit der y-Achse: x = 0 einsetzen. Nullstelle: f(x) = 0 setzen und nach x umstellen.',`Nullstelle: ${lin(m,n)} = 0 &nbsp;| ${opN(n)} ⇒ dann durch ${par(m)} teilen.`],
+  sol:sol8(m,n,fn)},opts?null:'m8',opts||{});}
+task8('m8a',4,-12,'a)',$('#t-m8'));
+task8('m8b',-2,7,'b)',$('#t-m8'),null,'g');
+task8('m8c',0.5,3,'c)',$('#t-m8'),null,'h');
+function genM8(){const host=$('#g-m8');host.innerHTML='';const ms=[-6,-5,-4,-3,-2,2,3,4,5,6,0.5,-0.5,0.25];let m,x0,n;do{m=ms[R(0,ms.length-1)];x0=R(-8,8)/(Math.random()<0.25?2:1);n=-m*x0;}while(n===0||!Number.isInteger(n*4));
+  task8('g8',m,n,'Übungsaufgabe:',host,{gen:genM8},'k');}
+genM8();
+
+/* ================= M9: Schnittpunkt ================= */
+$('#m9Demo').innerHTML=plot({u:24,xmin:-3,xmax:8,ymin:-5,ymax:9,lines:[{m:3,n:-4,color:'var(--blue)',label:'f',lx:3.8},{m:-1,n:8,color:'var(--red)',label:'g',lx:6}],
+  extra:(X,Y)=>`<path d="M${X(3)} ${Y(5)} V${Y(0)} M${X(3)} ${Y(5)} H${X(0)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4" fill="none"/>`,
+  pts:[{x:3,y:5,t:'S(3|5)',dx:12,dy:-4}],aria:'Zwei Geraden mit Schnittpunkt'});
+function sol9(m1,n1,m2,n2){const xs=(n2-n1)/(m1-m2),ys=m1*xs+n1;
+  return `<p>gegeben: f(x) = ${lin(m1,n1)}, g(x) = ${lin(m2,n2)} &nbsp; gesucht: Schnittpunkt</p>
+  <div class="calc">&nbsp;&nbsp;&nbsp; f(x) = g(x)<br><span class="eq">⇔</span> ${lin(m1,n1)} = ${lin(m2,n2)} <span class="r">| ${n1===0?opX(m2):opN(n1)}</span><br>${n1===0?'':`<span class="eq">⇔</span> ${lin(m1,0)} = ${lin(m2,n2-n1)} <span class="r">| ${opX(m2)}</span>`}<br><span class="eq">⇔</span> ${lin(m1-m2,0)} = ${de(n2-n1)} <span class="r">| : ${par(m1-m2)}</span><br><span class="eq">⇔</span> x = ${de(xs)}</div>
+  <p>Schnittstelle: x = ${de(xs)}</p><p class="calc">y-Wert berechnen: f(${de(xs)}) = ${de(m1)} · ${par(xs)} ${sgn(n1)} = ${de(ys)}</p><p class="calc">Schnittpunkt: S(${de(xs)}|${de(ys)})</p>`;}
+const xW9=(m1,n1,m2,n2)=>v=>{const xs=(n2-n1)/(m1-m2);if(Math.abs(v+xs)<1e-6)return 'Vorzeichenfehler beim Umstellen. Rechne immer die Gegenrechnung auf <b>beiden</b> Seiten.';if(Math.abs(v-(n2-n1)/(m1+m2))<1e-6||Math.abs(v-(n2+n1)/(m1-m2))<1e-6)return 'Beim Rüberbringen musst du das <b>Gegenteil</b> rechnen: Aus + wird −, aus − wird +.';return 'Setze f(x) = g(x) und stelle nach x um. Probe: Setze dein x in beide Funktionen ein – kommt dasselbe heraus?';};
+const yW9=(m1,n1,m2,n2)=>v=>'Setze die Schnittstelle x in f(x) ein und rechne aus. Probe mit g(x)!';
+function task9(id,m1,n1,m2,n2,title,host,opts){const xs=(n2-n1)/(m1-m2);renderTask(host,{id,title,q:`Berechne den Schnittpunkt von f(x) = ${lin(m1,n1)} und g(x) = ${lin(m2,n2)}.`,
+  fields:[{label:'S: x =',ans:xs,name:'x-Wert',why:xW9(m1,n1,m2,n2),tol:0.006},{label:'y =',ans:m1*xs+n1,name:'y-Wert',why:yW9(m1,n1,m2,n2),tol:0.006}],
+  tips:['Gleichsetzen: f(x) = g(x). Dann erst die Zahlen ohne x auf eine Seite, dann die mit x auf die andere, dann teilen.',`${lin(m1,n1)} = ${lin(m2,n2)} &nbsp;| ${opN(n1)} &nbsp;und danach &nbsp;| ${opX(m2)}.`],
+  sol:sol9(m1,n1,m2,n2)},opts?null:'m9',opts||{});}
+task9('m9a',2,1,-1,10,'a)',$('#t-m9'));
+task9('m9b',-3,5,2,15,'b)',$('#t-m9'));
+task9('m9c',0.5,-1,-1,5,'c)',$('#t-m9'));
+function genM9(){const host=$('#g-m9');host.innerHTML='';let m1,m2;const xs=R(-4,5),ys=R(-8,10);do{m1=R(-5,5);m2=R(-5,5);}while(m1===m2||!m1||!m2||ys-m1*xs===0);
+  task9('g9',m1,ys-m1*xs,m2,ys-m2*xs,'Übungsaufgabe',host,{gen:genM9});}
+genM9();
+
+/* ================= M10: Sachaufgaben ================= */
+const ansT=t=>`<p><i>${t}</i></p>`;
+renderTask($('#t-m10'),{id:'m10a',title:'a) Mensakarte',q:`Lea lädt ihre Mensakarte mit 60 € auf. Jeden Schultag kauft sie ein Mittagessen für 4 €.<br><b>x</b> = Anzahl der Schultage<br><b>y</b> = Guthaben in €<br>
+ <b>1)</b> Stelle die Funktionsgleichung auf.<br><b>2)</b> Wie viel Guthaben hat Lea nach 8 Schultagen?<br><b>3)</b> Nach wie vielen Schultagen hat sie noch 20 €?<br><b>4)</b> Nach wie vielen Schultagen ist das Guthaben aufgebraucht?`,
+ fields:[{label:'1) m =',ans:-4,name:'1) m',why:v=>v===4?'Das Guthaben wird <b>weniger</b> ⇒ m ist negativ.':'m ist die Änderung pro Schultag.'},{label:'n =',ans:60,name:'1) n',why:()=>'n ist der Startwert (Guthaben am Anfang).',br:true},
+  {label:'2) Guthaben in € =',ans:28,name:'2)',why:yWhy(-4,60,8),br:true},{label:'3) Schultage =',ans:10,name:'3)',why:xWhy(-4,60,20),br:true},{label:'4) Schultage =',ans:15,name:'4)',why:xWhy(-4,60,0)}],
+ tips:['Startwert ⇒ n, Änderung pro Tag ⇒ m (wird es weniger, ist m negativ). 2) x ist gegeben, 3) und 4) y ist gegeben (bei 4: y = 0).','f(x) = −4x + 60. 2) f(8) ausrechnen. 3) 20 = −4x + 60 umstellen. 4) 0 = −4x + 60 umstellen.'],
+ sol:`<p><b>1)</b> Startwert 60 € ⇒ n = 60; pro Schultag 4 € weniger ⇒ m = −4 &nbsp; ⇒ <span class="calc">f(x) = −4x + 60</span></p>
+ <p><b>2)</b> gesucht: y-Wert &nbsp; gegeben: x = 8</p>${v1sol(-4,60,8).replace(' ⇒ P(8|28)','')}${ansT('Antwort: Nach 8 Schultagen hat Lea noch 28 € Guthaben.')}
+ <p><b>3)</b> gesucht: x-Wert &nbsp; gegeben: y = 20</p>${v2sol(-4,60,20).replace(/ &nbsp; ⇒ P\(.*?\)/,'')}${ansT('Antwort: Nach 10 Schultagen hat Lea noch 20 €.')}
+ <p><b>4)</b> gesucht: x-Wert &nbsp; gegeben: y = 0</p>${v2sol(-4,60,0).replace(/ &nbsp; ⇒ P\(.*?\)/,'')}${ansT('Antwort: Nach 15 Schultagen ist das Guthaben aufgebraucht.')}`},'m10');
+renderTask($('#t-m10'),{id:'m10b',title:'b) E-Scooter laden',q:`Ein E-Scooter wird gleichmäßig aufgeladen. Nach 1 Stunde zeigt der Akku 35 %, nach 3 Stunden 75 %.<br><b>x</b> = Ladezeit in Stunden<br><b>y</b> = Akkustand in %<br>
+ <b>1)</b> Stelle die Funktionsgleichung auf.<br><b>2)</b> Wie voll war der Akku zu Beginn?<br><b>3)</b> Nach wie vielen Stunden ist der Akku zu 55 % geladen?<br>
+ <b>4)</b> Ein zweiter Scooter startet gleichzeitig mit 55 % und lädt 10 % pro Stunde: k(x) = 10x + 55. Wann haben beide Scooter denselben Akkustand, und wie hoch ist er dann?`,
+ fields:[{label:'1) m =',ans:20,name:'1) m',why:m7W(1,35,3,75)},{label:'n =',ans:15,name:'1) n',why:n7W(1,35,3,75),br:true},
+  {label:'2) Akku zu Beginn in % =',ans:15,name:'2)',why:()=>'Zu Beginn ist x = 0.',br:true},{label:'3) Stunden =',ans:2,name:'3)',why:xWhy(20,15,55),br:true},
+  {label:'4) nach Stunden =',ans:4,name:'4) Zeit',why:xW9(20,15,10,55)},{label:'Akkustand in % =',ans:95,name:'4) Akkustand',why:yW9()}],
+ tips:['Zwei Angaben ⇒ zwei Punkte P₁(1|35) und P₂(3|75) ⇒ wie in Station 7. 2) x = 0. 3) y = 55 ist gegeben. 4) Schnittpunkt: f(x) = k(x).','m = <span class="fr"><span>75 − 35</span><span>3 − 1</span></span> = 20, dann 35 = 20 · 1 + n. 4) 20x + 15 = 10x + 55 umstellen.'],
+ sol:`<p><b>1)</b></p>${sol7(1,35,3,75)}
+ <p><b>2)</b> gesucht: y-Wert &nbsp; gegeben: x = 0</p><p class="calc">f(0) = 20 · 0 + 15 = 15</p>${ansT('Antwort: Zu Beginn war der Akku zu 15 % geladen.')}
+ <p><b>3)</b> gesucht: x-Wert &nbsp; gegeben: y = 55</p>${v2sol(20,15,55).replace(/ &nbsp; ⇒ P\(.*?\)/,'')}${ansT('Antwort: Nach 2 Stunden ist der Akku zu 55 % geladen.')}
+ <p><b>4)</b> gesucht: Schnittpunkt von f und k</p>${sol9(20,15,10,55).replace(/<p>gegeben:.*?<\/p>/,'').replace('g(x)','k(x)')}${ansT('Antwort: Nach 4 Stunden haben beide Scooter einen Akkustand von 95 %.')}`},'m10');
+
+/* ================= M11: Übungsklausuren ================= */
+const EXAM_IDS=[];
+let SAMPLE=null,SAMPLE_IMG=false;
+const KLs=[
+ {k:'k1',title:'Übungsklausur 1',
+  g:[{kind:'zick',ans:0},{kind:'loop',ans:1}],
+  d:[{f:'a',m:-2/5,n:2,t:'−<span class="fr"><span>2</span><span>5</span></span>x + 2'},{f:'b',m:2,n:-3,t:'2x − 3'},{f:'c',m:-3/2,n:-1,t:'−<span class="fr"><span>3</span><span>2</span></span>x − 1'},{f:'d',m:1/3,n:-2,t:'<span class="fr"><span>1</span><span>3</span></span>x − 2'}],
+  l:[{f:'f',m:3,n:-4,col:'var(--blue)',lx:2.9},{f:'g',m:-1/2,n:2,col:'var(--red)',lx:-5.2},{f:'h',m:2/3,n:-2,col:'var(--ok)',lx:5},{f:'i',m:0,n:-5,col:'#8a4fd6',lx:4.6},{f:'k',m:-2,n:-1,col:'#d17a00',lx:-3.2}],
+  p:[[1,10,4,-5],[3,4,9,6]],
+  w:{m:-3,n:18,xs:[0,1,2,3,4],b1:7,b2:33,c:[9,-8]},
+  s:{fa:'a',fb:'b',ma:-15,na:900,ein:' <span class="nob">m</span>',per:'Minute',x1:4,y1:200,x2:12,y2:400,
+    text:`Bei einem Ballonfestival werden zwei Heißluftballons beobachtet. Die Beobachtung beginnt für beide zum selben Zeitpunkt.<br>
+    Ballon A befindet sich zu Beginn der Beobachtung in 900 <span class="nob">m</span> Höhe. Er sinkt gleichmäßig um 15 <span class="nob">m</span> pro Minute.<br>
+    Ballon B steigt gleichmäßig. 4 Minuten nach Beginn der Beobachtung ist er in 200 <span class="nob">m</span> Höhe, 12 Minuten nach Beginn in 400 <span class="nob">m</span> Höhe.`,
+    qa:'Stellen Sie die Funktion auf, die die Höhe von Ballon A (in <span class="nob">m</span>) in Abhängigkeit von der Zeit (in Minuten) angibt.',
+    qb:'Bestimmen Sie rechnerisch, nach wie vielen Minuten Ballon A landet.',
+    qc:'Stellen Sie die Funktion auf, die die Höhe von Ballon B (in <span class="nob">m</span>) in Abhängigkeit von der Zeit (in Minuten) angibt.',
+    qd:'Bestimmen Sie rechnerisch, in welcher Höhe sich Ballon B zu Beginn der Beobachtung befand.',
+    qe:'Bestimmen Sie, zu welchem Zeitpunkt beide Ballons gleich hoch sind. Berechnen Sie ebenso, in welcher Höhe sie sich dann befinden.',
+    ab:'Nach 60 Minuten landet Ballon A.',ad:'Zu Beginn der Beobachtung war Ballon B in 100 Meter Höhe.',ae:'Nach 20 Minuten sind beide Ballons gleich hoch, nämlich 600 Meter.',
+    lb:['Minuten'],ld:['Höhe in <span class="nob">m</span>'],le:['Minuten','Höhe in <span class="nob">m</span>']}},
+ {k:'k2',title:'Übungsklausur 2',
+  g:[{kind:'lt',ans:1},{kind:'v',ans:0}],
+  d:[{f:'a',m:3/5,n:-1,t:'<span class="fr"><span>3</span><span>5</span></span>x − 1'},{f:'b',m:-4,n:3,t:'−4x + 3'},{f:'c',m:-1/3,n:2,t:'−<span class="fr"><span>1</span><span>3</span></span>x + 2'},{f:'d',m:5/2,n:-2,t:'<span class="fr"><span>5</span><span>2</span></span>x − 2'}],
+  l:[{f:'f',m:-1,n:4,col:'var(--blue)',lx:-1.6},{f:'g',m:1/4,n:1,col:'var(--red)',lx:4.6},{f:'h',m:4,n:-3,col:'var(--ok)',lx:1.9},{f:'i',m:0,n:3,col:'#8a4fd6',lx:-5.4},{f:'k',m:-3/2,n:-2,col:'#d17a00',lx:-4}],
+  p:[[-2,8,4,-7],[2,5,10,7]],
+  w:{m:4,n:-10,xs:[0,1,2,3,4],b1:-3,b2:30,c:[6,14]},
+  s:{fa:'l',fb:'t',ma:-8,na:240,ein:' €',per:'Woche',x1:5,y1:60,x2:12,y2:102,
+    text:`Lena hat zu Beginn des Schuljahres 240 € auf ihrem Konto. Sie hebt jede Woche 8 € ab.<br>
+    Tim spart zur selben Zeit jede Woche den gleichen Betrag. 5 Wochen nach Beginn des Schuljahres hat er 60 € gespart, nach 12 Wochen 102 €.`,
+    qa:'Stellen Sie die Funktion auf, die Lenas Kontostand (in €) in Abhängigkeit von der Zeit (in Wochen) angibt.',
+    qb:'Bestimmen Sie rechnerisch, nach wie vielen Wochen Lenas Konto leer ist.',
+    qc:'Stellen Sie die Funktion auf, die Tims Ersparnisse (in €) in Abhängigkeit von der Zeit (in Wochen) angibt.',
+    qd:'Bestimmen Sie rechnerisch, wie viel Geld Tim zu Beginn des Schuljahres schon hatte.',
+    qe:'Bestimmen Sie, nach wie vielen Wochen beide gleich viel Geld haben. Berechnen Sie ebenso, wie viel Geld das ist.',
+    ab:'Nach 30 Wochen ist Lenas Konto leer.',ad:'Zu Beginn des Schuljahres hatte Tim schon 30 €.',ae:'Nach 15 Wochen haben beide gleich viel Geld, nämlich 120 €.',
+    lb:['Wochen'],ld:['Betrag in €'],le:['Wochen','Betrag in €']}},
+ {k:'k3',title:'Übungsklausur 3',
+  g:[{kind:'par',ans:0},{kind:'scub',ans:1}],
+  d:[{f:'a',m:1/4,n:-1,t:'<span class="fr"><span>1</span><span>4</span></span>x − 1'},{f:'b',m:-2,n:4,t:'−2x + 4'},{f:'c',m:4/3,n:-2,t:'<span class="fr"><span>4</span><span>3</span></span>x − 2'},{f:'d',m:-5/3,n:1,t:'−<span class="fr"><span>5</span><span>3</span></span>x + 1'}],
+  l:[{f:'f',m:1/2,n:-3,col:'var(--blue)',lx:-4.2},{f:'g',m:-3,n:5,col:'var(--red)',lx:0.6},{f:'h',m:3/5,n:2,col:'var(--ok)',lx:4},{f:'i',m:0,n:-1,col:'#8a4fd6',lx:4.4},{f:'k',m:-2/3,n:1,col:'#d17a00',lx:-4.6}],
+  p:[[3,2,5,12],[-3,1,6,7]],
+  w:{m:-5,n:12,xs:[1,2,3,4],b1:-2,b2:-23,c:[-1,17]},
+  s:{fa:'g',fb:'t',ma:-3,na:120,ein:' cm',per:'Tag',x1:2,y1:34,x2:8,y2:64,
+    text:`In einem Skigebiet liegen zu Beginn des Frühlings auf dem Gipfel 120 cm Schnee. Der Schnee schmilzt gleichmäßig um 3 cm pro Tag.<br>
+    Im Tal wird zur selben Zeit mit Schneekanonen eine Übungspiste aufgebaut. Die Schneehöhe wächst dabei gleichmäßig: 2 Tage nach Frühlingsbeginn ist der Schnee 34 cm hoch, nach 8 Tagen 64 cm.`,
+    qa:'Stellen Sie die Funktion auf, die die Schneehöhe auf dem Gipfel (in cm) in Abhängigkeit von der Zeit (in Tagen) angibt.',
+    qb:'Bestimmen Sie rechnerisch, nach wie vielen Tagen der Gipfel schneefrei ist.',
+    qc:'Stellen Sie die Funktion auf, die die Schneehöhe der Übungspiste (in cm) in Abhängigkeit von der Zeit (in Tagen) angibt.',
+    qd:'Bestimmen Sie rechnerisch, wie hoch der Schnee auf der Übungspiste zu Frühlingsbeginn war.',
+    qe:'Bestimmen Sie, nach wie vielen Tagen auf dem Gipfel und auf der Übungspiste gleich viel Schnee liegt. Berechnen Sie ebenso, wie hoch der Schnee dann ist.',
+    ab:'Nach 40 Tagen ist der Gipfel schneefrei.',ad:'Zu Frühlingsbeginn war der Schnee auf der Übungspiste 24 cm hoch.',ae:'Nach 12 Tagen liegt auf dem Gipfel und auf der Übungspiste gleich viel Schnee, nämlich 84 cm.',
+    lb:['Tage'],ld:['Schneehöhe in cm'],le:['Tage','Schneehöhe in cm']}}
+];
+const curve=kind=>{const P=[];
+  if(kind==='zick')return [[-6.5,-2],[-4,3],[-1.5,-1],[1,4],[3.5,0],[6.5,3]];
+  if(kind==='loop'){for(let t=-2.6;t<=2.6;t+=0.05)P.push([t*t-3,t*(t*t-3)/1.6]);return P;}
+  if(kind==='lt'){for(let y=-6.5;y<=6.5;y+=0.5)P.push([Math.abs(y)*0.8-3,y]);return P;}
+  if(kind==='v'){for(let x=-6.5;x<=6.5;x+=0.5)P.push([x,Math.abs(x-1)*1.2-3]);return P;}
+  if(kind==='par'){for(let x=-6.5;x<=6.5;x+=0.2)P.push([x,-0.25*x*x+4]);return P;}
+  if(kind==='scub'){for(let y=-6.5;y<=6.5;y+=0.1)P.push([0.12*y*y*y-1.8*y,y]);return P;}};
+const fName=(f,m,n)=>`${f}(x) = ${m===0?de(n):lin(m,n)}`;
+/* Musterlösung als Text für Claude */
+function solText(html){const d=document.createElement('div');d.innerHTML=html;
+  d.querySelectorAll('.fr').forEach(e=>{const [a,b]=e.children;e.replaceWith('('+a.textContent.trim()+')/('+b.textContent.trim()+')');});
+  d.querySelectorAll('br').forEach(e=>e.replaceWith('\n'));d.querySelectorAll('p,div,li,tr').forEach(e=>e.append('\n'));d.querySelectorAll('svg').forEach(e=>e.remove());
+  return d.textContent.replace(/[ \t ]+/g,' ').replace(/\n\s*\n+/g,'\n').trim();}
+
+function buildExam(K,host){
+  const blocks=[];const aufg=(nr,pts,html)=>{const a=document.createElement('div');a.className='aufg';a.id=`${K.k}-a${nr}`;a.innerHTML=`<h3>Aufgabe ${nr} <span class="chip">${pts} Punkte</span></h3><div class="q">${html}</div><h4 class="sk">Selbstkontrolle</h4><div class="skh"></div>`;host.appendChild(a);return a;};
+  const add=(id)=>{EXAM_IDS.push(id);return id;};
+  /* ---- A1 ---- */
+  let a=aufg(1,6,`<b>Entscheiden</b> Sie, ob der abgebildete Graph zu einer Funktion gehören kann. <b>Begründen</b> Sie Ihre Antwort.<div class="cols" style="margin-top:8px">${K.g.map((g,i)=>`<div class="paper"><b>${'ab'[i]})</b>${plot({u:16,curves:[{pts:curve(g.kind),color:'var(--red)'}],aria:'Graph '+'ab'[i]})}</div>`).join('')}</div>`);
+  const OP=['Funktion – jedem x-Wert wird genau ein y-Wert zugeordnet.','Keine Funktion – manchen x-Werten werden mehrere y-Werte zugeordnet.','Keine Funktion – der Graph ist keine Gerade.'];
+  const why1=(ans)=>ans===0?'Lege gedanklich senkrechte Linien an: Jede schneidet den Graphen genau einmal ⇒ Funktion. Ob der Graph gerade ist, spielt keine Rolle.':'Es gibt senkrechte Linien, die den Graphen mehrmals schneiden ⇒ einem x-Wert werden mehrere y-Werte zugeordnet.';
+  const sol1=K.g.map((g,i)=>`<p><b>${'ab'[i]})</b> ${g.ans===0?'Es handelt sich um eine <b>Funktion</b>, weil jedem x-Wert genau ein y-Wert zugeordnet wird. (Jede senkrechte Linie schneidet den Graphen genau einmal.)':'Es handelt sich um <b>keine Funktion</b>, weil manchen x-Werten mehrere y-Werte zugeordnet werden. (Eine senkrechte Linie schneidet den Graphen dort mehrmals.)'}</p>`).join('');
+  renderTask(a.querySelector('.skh'),{id:add(K.k+'a1'),type:'choice',title:'Welche Begründung passt?',items:K.g.map((g,i)=>({name:'ab'[i]+')',q:`<b>${'ab'[i]})</b>`,opts:OP,ans:g.ans,why:why1(g.ans)})),
+   tips:['Nutze den Test mit der senkrechten Linie aus Station 1.','Schneidet irgendeine senkrechte Linie den Graphen zweimal oder öfter, ist es keine Funktion. Ob der Graph eine Gerade ist, ist egal.'],sol:sol1},'m11');
+  blocks.push({nr:1,pts:6,el:a,sol:sol1,ewh:'a) Funktion/keine Funktion + Begründung: 3 Punkte; b) Funktion/keine Funktion + Begründung: 3 Punkte'});
+  /* ---- A2 ---- */
+  a=aufg(2,12,`<b>Zeichnen</b> Sie die Graphen der folgenden linearen Funktionen in <b>ein</b> Koordinatensystem.<br>${K.d.map(d=>`${d.f}(x) = ${d.t}`).join('<br>')}`);
+  const g2=a.querySelector('.skh');g2.innerHTML='<p class="small">Setze für jeden Graphen zwei Gitterpunkte, die du in deinem Heft benutzt hast.</p><div class="cols"></div>';
+  const sol2=K.d.map(d=>`<p><b>${d.f}(x) = ${d.t}</b></p>`+drawSol(d.m,d.n,d.f)).join('');
+  K.d.forEach(d=>{const [q,p]=fracDec(d.m);renderTask(g2.querySelector('.cols'),{id:add(K.k+'a2'+d.f),type:'draw',title:`${d.f}(x) = ${d.t}`,line:{m:d.m,n:d.n},why:dWhy(d.m,d.n),
+    tips:[`Starte bei P₁(0|${de(d.n)}) auf der y-Achse.`,`m = ${frac(q,p)}: ${p} nach rechts, ${Math.abs(q)} nach ${q>0?'oben':'unten'} ⇒ P₂(${p}|${de(d.n+q)}).`],sol:drawSol(d.m,d.n,d.f)},'m11');});
+  blocks.push({nr:2,pts:12,el:a,sol:sol2,ewh:'je Graph korrekt eingezeichnet (richtiger y-Achsenabschnitt und richtige Steigung): 3 Punkte, also 4 × 3 Punkte'});
+  /* ---- A3 ---- */
+  a=aufg(3,15,`<b>Bestimmen</b> Sie die Funktionsterme der linearen Funktionen, deren Graphen im Koordinatensystem abgebildet sind.<div class="paper fig" style="max-width:520px;margin-top:8px">${plot({u:30,lines:K.l.map(l=>({m:l.m,n:l.n,color:l.col,label:l.f,lx:l.lx})),aria:'Fünf Geraden'})}</div>`);
+  const sol3=K.l.map(l=>{if(l.m===0)return `<p><b>${l.f}:</b> Die Gerade verläuft waagerecht (parallel zur x-Achse) ⇒ m = 0. Sie schneidet die y-Achse bei ${de(l.n)} ⇒ n = ${de(l.n)}.<br><span class="calc">${l.f}(x) = ${de(l.n)}</span></p>`;
+    const [q,p]=fracDec(l.m);return `<p><b>${l.f}:</b> Schnitt mit der y-Achse bei ${de(l.n)} ⇒ <span class="nk">n = ${de(l.n)}</span>. Steigungsdreieck von (0|${de(l.n)}): ${p} nach rechts, ${Math.abs(q)} nach ${q>0?'oben':'unten'} ⇒ <span class="mk">m = ${frac(q,p)}</span><br><span class="calc">${l.f}(x) = ${p===1?lin(l.m,l.n):frac(q,p)+'x '+sgn(l.n)}</span></p>`;}).join('');
+  renderTask(a.querySelector('.skh'),{id:add(K.k+'a3'),title:'m und n der fünf Geraden',q:'Trage für jede Gerade m und n ein (Brüche als 2/3).',
+   fields:K.l.flatMap(l=>[{label:`${l.f}: m =`,ans:l.m,name:l.f+': m',why:l.m===0?()=>'Die Gerade ist waagerecht – wie groß ist dann die Steigung?':mW(l.m),tol:0.006},{label:'n =',ans:l.n,name:l.f+': n',why:nW(),br:true}]),
+   tips:['Wie in Station 5: n am Schnittpunkt mit der y-Achse ablesen, dann mit einem Steigungsdreieck zwischen zwei Gitterpunkten m bestimmen. Eine waagerechte Gerade hat m = 0.',K.l.map(l=>`${l.f}: n = ${de(l.n)}`).join(' · ')+'. Für m: Gehe von (0|n) aus nach rechts bis zum nächsten Gitterpunkt auf der Geraden.'],sol:sol3},'m11');
+  blocks.push({nr:3,pts:15,el:a,sol:sol3,ewh:'je Funktionsgleichung korrekt angegeben: 3 Punkte, also 5 × 3 Punkte'});
+  /* ---- A4 ---- */
+  a=aufg(4,16,`<b>Bestimmen</b> Sie den Funktionsterm der Funktion, die durch die beiden genannten Punkte P₁ und P₂ verläuft.<br>${K.p.map((P,i)=>`<b>${'ab'[i]})</b> P₁(${cA(de(P[0]))}|${cB(de(P[1]))}) und P₂(${cC(de(P[2]))}|${cD(de(P[3]))})`).join('<br>')}`);
+  const sol4=K.p.map((P,i)=>`<p><b>${'ab'[i]})</b></p>`+sol7(...P)).join('');
+  K.p.forEach((P,i)=>{const [x1,y1,x2,y2]=P;const m=(y2-y1)/(x2-x1);renderTask(a.querySelector('.skh'),{id:add(K.k+'a4'+'ab'[i]),title:`${'ab'[i]}) P₁(${cA(de(x1))}|${cB(de(y1))}), P₂(${cC(de(x2))}|${cD(de(y2))})`,
+    fields:[{label:'m =',ans:m,name:'m',why:m7W(...P),tol:0.006},{label:'n =',ans:y1-m*x1,name:'n',why:n7W(...P),tol:0.006}],
+    tips:['Wie in Station 7: Erst m = (y₂ − y₁) : (x₂ − x₁), dann m und P₁ in f(x) = m · x + n einsetzen und nach n umstellen.',`m = <span class="fr"><span>${cD(de(y2))} − ${parC(y1,cB)}</span><span>${cC(de(x2))} − ${parC(x1,cA)}</span></span>. Danach: ${cB(de(y1))} = m · ${parC(x1,cA)} + n.`],sol:sol7(...P)},'m11');});
+  blocks.push({nr:4,pts:16,el:a,sol:sol4,ewh:'je Teilaufgabe: Steigung bestimmen 3 Punkte, Gleichung aufstellen und lösen 4 Punkte, Funktion angeben 1 Punkt (also 2 × 8 Punkte)'});
+  /* ---- A5: Wertetabelle (Stationen 2, 3, 4, 8) ---- */
+  const W=K.w;const yv=W.xs.map(x=>W.m*x+W.n);const cy=W.m*W.c[0]+W.n,cOn=cy===W.c[1];
+  a=aufg(5,14,`Die Wertetabelle gehört zu einer linearen Funktion f.${wt(W.xs,yv)}<b>a)</b> Bestimmen Sie den Funktionsterm von f.<br><b>b)</b> Berechnen Sie f(${de(W.b1)}). Bestimmen Sie außerdem den x-Wert, für den f(x) = ${de(W.b2)} gilt.<br><b>c)</b> Prüfen Sie rechnerisch, ob der Punkt P(${de(W.c[0])}|${de(W.c[1])}) auf dem Graphen von f liegt.<br><b>d)</b> Berechnen Sie die Schnittpunkte des Graphen von f mit den Koordinatenachsen.`);
+  const step=W.xs[0]!==0;const d0=yv[1]-yv[0];
+  const sol6=`<p><b>a)</b> y ${d0>0?'wächst':'wird'} immer um ${de(Math.abs(d0))}${d0>0?'':' kleiner'} ⇒ <span class="mk">m = ${de(W.m)}</span>. ${step?`Bei x = 0 steht kein Wert – einen Schritt zurück: bei x = 0 ist y = ${de(yv[0])} − ${par(W.m)} = ${de(W.n)}`:`Bei x = 0 steht y = ${de(W.n)}`} ⇒ <span class="nk">n = ${de(W.n)}</span>.</p><p class="calc">f(x) = ${lin(W.m,W.n)}</p>
+   <p><b>b)</b> Version 1 – gesucht: y-Wert &nbsp; gegeben: x = ${de(W.b1)}</p>${v1sol(W.m,W.n,W.b1)}
+   <p>Version 2 – gesucht: x-Wert &nbsp; gegeben: y = ${de(W.b2)}</p>${v2sol(W.m,W.n,W.b2)}
+   <p><b>c)</b> gegeben: P(${de(W.c[0])}|${de(W.c[1])}) – x = ${de(W.c[0])} einsetzen:</p><p class="calc">f(${de(W.c[0])}) = ${de(W.m)} · ${par(W.c[0])} ${sgn(W.n)} = ${de(cy)} ${cOn?'✓':'≠ '+de(W.c[1])}</p><p>⇒ Der Punkt P(${de(W.c[0])}|${de(W.c[1])}) liegt ${cOn?'':'<b>nicht</b> '}auf dem Graphen von f.</p>
+   <p><b>d)</b></p>${sol8(W.m,W.n)}`;
+  renderTask(a.querySelector('.skh'),{id:add(K.k+'a6t'),title:'Ergebnisse a) bis d)',
+   fields:[{label:'a) m =',ans:W.m,name:'a) m',why:mW(W.m)},{label:'n =',ans:W.n,name:'a) n',why:()=>step?'Bei x = 0 steht kein Wert: Gehe einen Schritt zurück – y ändert sich dabei um −m.':'n ist der y-Wert bei x = 0.',br:true},
+     {label:`b) f(${de(W.b1)}) =`,ans:W.m*W.b1+W.n,name:'b) Version 1',why:yWhy(W.m,W.n,W.b1)},{label:'x =',ans:(W.b2-W.n)/W.m,name:'b) Version 2',why:xWhy(W.m,W.n,W.b2),br:true},
+     {label:`c) f(${de(W.c[0])}) =`,ans:cy,name:'c)',why:yWhy(W.m,W.n,W.c[0]),br:true},
+     {label:'d) S<sub>y</sub>: y =',ans:W.n,name:'d) S<sub>y</sub>',why:sW(W.n)},{label:'N: x =',ans:-W.n/W.m,name:'d) N',why:nW8(W.m,W.n),tol:0.006}],
+   tips:['a) wie Station 3 (Änderung von y pro Schritt ⇒ m, y-Wert bei x = 0 ⇒ n). b) wie Station 4 (Version 1 und 2). c) x-Wert des Punktes einsetzen und vergleichen. d) wie Station 8.',
+     `a) Von ${de(yv[0])} auf ${de(yv[1])} sind es ${d0>0?'+':'−'}${de(Math.abs(d0))}. b) f(${de(W.b1)}) einsetzen; ${de(W.b2)} = m · x + n umstellen. d) x = 0 einsetzen und f(x) = 0 setzen.`],sol:sol6},'m11');
+  blocks.push({nr:5,pts:14,el:a,sol:sol6,ewh:`a) Funktionsterm 3 P. · b) f(${de(W.b1)}) berechnet 2 P., x-Wert berechnet 3 P. · c) eingesetzt und entschieden 2 P. · d) Schnittpunkt y-Achse 1 P., Nullstelle 3 P.`});
+  /* ---- A6: Sachaufgabe ---- */
+  const S=K.s;const mb=(S.y2-S.y1)/(S.x2-S.x1),nb=S.y1-mb*S.x1,xz=-S.na/S.ma,xs=(nb-S.na)/(S.ma-mb),ys=S.ma*xs+S.na;
+  a=aufg(6,31,`${S.text}<br><b>a)</b> ${S.qa}<br><span class="small">[Kontrollergebnis: ${fName(S.fa,S.ma,S.na)}]</span><br><b>b)</b> ${S.qb}<br><b>c)</b> ${S.qc}<br><span class="small">[Kontrollergebnis: ${fName(S.fb,mb,nb)}]</span><br><b>d)</b> ${S.qd}<br><b>e)</b> ${S.qe}`);
+  const ansT2=t=>`<p><i>Antwort: ${t}</i></p>`;
+  const sol5=`<p><b>a)</b> Startwert ${de(S.na)}${S.ein} ⇒ n = ${de(S.na)}; pro ${S.per} ${de(-S.ma)}${S.ein} weniger ⇒ m = ${de(S.ma)} &nbsp; ⇒ <span class="calc">${fName(S.fa,S.ma,S.na)}</span></p>
+   <p><b>b)</b> gesucht: x-Wert &nbsp; gegeben: y = 0 und ${fName(S.fa,S.ma,S.na)}</p><div class="calc">Rechnung: &nbsp;&nbsp; ${S.fa}(x) = 0</div>${v2sol(S.ma,S.na,0).replace(/ &nbsp; ⇒ P\(.*?\)/,'')}${ansT2(S.ab)}
+   <p><b>c)</b> P₁(${cA(de(S.x1))}|${cB(de(S.y1))}), P₂(${cC(de(S.x2))}|${cD(de(S.y2))})</p>${sol7(S.x1,S.y1,S.x2,S.y2,S.fb).replace(/<p>gegeben:.*?<\/p>/,'')}
+   <p><b>d)</b> gesucht: y-Wert &nbsp; gegeben: x = 0</p><p class="calc">Rechnung: ${S.fb}(0) = ${de(mb)} · 0 ${sgn(nb)} = ${de(nb)}</p>${ansT2(S.ad)}
+   <p><b>e)</b> gesucht: Schnittpunkt von ${S.fa} und ${S.fb}</p>${sol9(S.ma,S.na,mb,nb).replace(/<p>gegeben:.*?<\/p>/,'').replace('f(x) = g(x)',`${S.fa}(x) = ${S.fb}(x)`).replace(/y-Wert berechnen: f\(/,`y-Wert berechnen: ${S.fa}(`)}${ansT2(S.ae)}`;
+  renderTask(a.querySelector('.skh'),{id:add(K.k+'a5'),title:'Ergebnisse b), d) und e)',
+   fields:[{label:`b) ${S.lb[0]} =`,ans:xz,name:'b)',why:xWhy(S.ma,S.na,0),br:true},{label:`d) ${S.ld[0]} =`,ans:nb,name:'d)',why:()=>'Zu Beginn ist x = 0. Setze x = 0 in die Funktion aus c) ein.',br:true},
+     {label:`e) ${S.le[0]} =`,ans:xs,name:'e) x-Wert',why:xW9(S.ma,S.na,mb,nb)},{label:`${S.le[1]} =`,ans:ys,name:'e) y-Wert',why:yW9()}],
+   tips:['a) Startwert ⇒ n, Änderung pro Einheit ⇒ m. b) y = 0 einsetzen (Nullstelle). c) Zwei Angaben ⇒ zwei Punkte (Station 7). d) x = 0 einsetzen. e) Schnittpunkt: beide Funktionen gleichsetzen (Station 9).',
+     `b) 0 = ${lin(S.ma,S.na)} umstellen. d) ${S.fb}(0) berechnen. e) ${lin(S.ma,S.na)} = ${lin(mb,nb)} umstellen, dann x in ${S.fa}(x) einsetzen.`],sol:sol5},'m11');
+  blocks.push({nr:6,pts:31,el:a,sol:sol5,ewh:'a) Funktion angeben 3 P. · b) Ansatz 2 P., Gleichung gelöst 3 P., Antwort 1 P. · c) Steigung bestimmen 3 P., Gleichung aufstellen und lösen 5 P., Funktion angeben 1 P. · d) berechnet 2 P., Antwort 1 P. · e) Ansatz 1 P., Gleichung gelöst 5 P., y-Wert berechnet 3 P., Antwort 1 P.'});
+  blocks.forEach(b=>photoPanel(K,b));
+}
+
+/* ---------- Foto-Rückmeldung (nur mit Claude) ---------- */
+const RULES=`Schreibweise der Lehrkraft (so sollen die Lösungen aussehen):
+- Zu jeder Teilaufgabe: gesucht – gegeben – Rechnung – Antwort (Antwortsatz mit Einheit) bei Sachaufgaben.
+- Gleichungen umstellen: jede Umformung in eine neue Zeile, am Zeilenanfang ⇔, die Rechenoperation rechts hinter einem senkrechten Strich, z. B. „−20 = −4x | : (−4)“. Erst die Zahl ohne x auf die andere Seite bringen, dann durch die Zahl vor x teilen.
+- Steigung aus zwei Punkten: m = (y₂ − y₁)/(x₂ − x₁) als Bruch mit eingesetzten Zahlen, negative Zahlen in Klammern; danach m und einen Punkt in f(x) = m · x + n einsetzen und nach n umstellen; am Ende den Funktionsterm f(x) = … hinschreiben.
+- Nullstelle: f(x) = 0 setzen und umstellen; Schnittpunkt mit der y-Achse: x = 0 einsetzen.
+- Schnittpunkt zweier Funktionen: f(x) = g(x) gleichsetzen; erst Zahlen ohne x auf eine Seite, dann Zahlen mit x auf die andere, dann teilen; „Schnittstelle: x = …“, „y-Wert berechnen: f(…) = …“, „Schnittpunkt: S(…|…)“.
+- Graph zeichnen: P₁(0|n) auf der y-Achse, Steigungsdreieck (Nenner nach rechts, Zähler nach oben/unten), Gerade mit Lineal durch beide Punkte.
+- Funktionsterm ablesen: n am Schnittpunkt mit der y-Achse, m mit Steigungsdreieck; waagerechte Gerade: m = 0.
+- Funktion oder nicht: Jedem x-Wert muss genau ein y-Wert zugeordnet werden (senkrechte-Linie-Test).`;
+async function shrink(file){try{const bmp=await createImageBitmap(file);const sc=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',0.85));}catch(e){return file;}}
+function photoPanel(K,b){
+  const box=document.createElement('div');box.className='photo';box.hidden=true;
+  box.innerHTML=`<h4>📷 Foto-Rückmeldung zu Aufgabe ${b.nr}</h4>
+   <p class="small">Fotografiere deine Lösung zu Aufgabe ${b.nr} (bis zu 3 Bilder, gut lesbar). Claude sagt dir, was schon richtig ist, und gibt dir <b>Tipps</b> zum Weitermachen – aber noch nicht die Lösung. Wenn du fertig bist, holst du dir die <b>abschließende Rückmeldung mit Musterlösung</b>.</p>
+   <p class="small">Hinweis: Claude kann sich beim Lesen von Handschrift oder Zeichnungen irren. Im Zweifel gilt die Musterlösung – oder frag deine Lehrkraft.</p>
+   <input type="file" accept="image/*" multiple class="ph-in" aria-label="Fotos deiner Lösung">
+   <div class="ph-prev"></div>
+   <div class="btns"><button class="main ph-hint" type="button">Tipps zu meiner Lösung</button><button class="ph-final locked" type="button" aria-disabled="true">Abschließende Rückmeldung + Musterlösung</button></div>
+   <div class="ph-out" aria-live="polite"></div><div class="ph-sol sol"><b>Musterlösung Aufgabe ${b.nr}:</b><div>${b.sol}</div></div>`;
+  b.el.appendChild(box);
+  const key=K.k+'-A'+b.nr;const fr=st.extra.foto||(st.extra.foto={});const rec=fr[key]||(fr[key]={h:0,f:0});
+  let files=[];const inp=box.querySelector('.ph-in'),prev=box.querySelector('.ph-prev'),out=box.querySelector('.ph-out'),fin=box.querySelector('.ph-final');
+  const unlock=()=>{const ok=rec.h>0;fin.classList.toggle('locked',!ok);fin.setAttribute('aria-disabled',ok?'false':'true');};unlock();
+  inp.onchange=()=>{files=[...inp.files].slice(0,3);prev.textContent='';files.forEach(f=>{const im=document.createElement('img');im.src=URL.createObjectURL(f);im.alt='Foto deiner Lösung';prev.appendChild(im);});if(inp.files.length>3){const p=document.createElement('p');p.className='small';p.textContent='Es werden nur die ersten 3 Bilder verwendet.';prev.appendChild(p);}};
+  const run=async mode=>{
+    if(!SAMPLE)return;
+    if(mode==='final'&&rec.h<1){out.className='ph-out fb show bad';out.textContent='Hol dir zuerst mindestens einmal „Tipps zu meiner Lösung“. Danach kannst du die abschließende Rückmeldung mit Musterlösung anfordern.';return;}
+    if(!files.length){out.className='ph-out fb show bad';out.textContent='Wähle zuerst ein Foto deiner Lösung aus.';return;}
+    const btns=box.querySelectorAll('button');btns.forEach(x=>x.disabled=true);out.className='ph-out fb show';out.textContent='Claude schaut sich deine Lösung an … (das kann bis zu einer Minute dauern)';
+    try{
+      const imgs=[];for(const f of files)imgs.push(await shrink(f));
+      const task=solText(b.el.querySelector('.q').innerHTML);
+      const prompt=`Du bist eine freundliche, genaue Mathematik-Lehrkraft an einer Fachoberschule (Klasse 11, Thema lineare Funktionen). Eine Schülerin oder ein Schüler hat Aufgabe ${b.nr} der „${K.title}“ auf Papier gelöst und ${imgs.length} Foto(s) hochgeladen. Sprich die Person mit „du“ an, ermutigend und konkret, in einfacher Sprache.
+
+AUFGABE ${b.nr} (${b.pts} Punkte):
+${task}
+
+MUSTERLÖSUNG (nur für dich):
+${solText(b.sol)}
+
+ERWARTUNGSHORIZONT (Punkte): ${b.ewh}
+
+${RULES}
+
+MODUS: ${mode==='hint'?`TIPPS. Dies ist Versuch ${rec.h+1}. Verrate KEINE Endergebnisse und schreibe keine fehlenden Rechenschritte vor. Sage, was schon richtig ist. Benenne jeden Fehler genau (welche Teilaufgabe, welche Zeile, was dort steht) und gib dazu einen Tipp, der zum Selbst-Korrigieren anregt. Fehlen Teilaufgaben, gib einen Tipp für den ersten Schritt. Weise auf Abweichungen von der Schreibweise hin. Wenn alles vollständig und richtig ist, setze "fertig": true.`:`ABSCHLUSS. Vergleiche die Lösung vollständig mit der Musterlösung. Nenne bei jedem Fehler die richtige Lösung bzw. Korrektur. Schätze die Punkte je Teilaufgabe nach dem Erwartungshorizont (ganze Punkte).`}
+Wenn das Foto unleserlich ist oder nicht zu dieser Aufgabe gehört, sag das freundlich und bewerte nichts.
+Lies Graphen-Zeichnungen sorgfältig: Prüfe y-Achsenabschnitt und Steigungsdreieck.
+
+Antworte NUR mit einem JSON-Objekt ohne weiteren Text:
+{"lesbar":true,"passtZurAufgabe":true,"richtig":["…"],"fehler":[{"wo":"z. B. b), 3. Zeile","problem":"…","tipp":"…"}],"schreibweise":[{"geschrieben":"…","besser":"…"}],"naechsterSchritt":"…","fertig":false${mode==='final'?',"punkte":[{"teil":"a)","erreicht":0,"max":0}]':''},"fazit":"…"}`;
+      const opts={modelTier:'default'};if(SAMPLE_IMG)opts.images=imgs;
+      const res=await SAMPLE(prompt,opts);
+      let j=null;try{const t=res.text;j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));}catch(e){}
+      out.className='ph-out fb show fbk';out.textContent='';
+      const h=(tag,txt,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=txt;out.appendChild(e);return e;};
+      if(!j){h('p',res.text);}
+      else if(j.lesbar===false||j.passtZurAufgabe===false){h('p',j.fazit||'Das Foto ist leider nicht gut lesbar oder passt nicht zu dieser Aufgabe. Fotografiere bitte noch einmal – gerade von oben, mit gutem Licht.');}
+      else{
+        if(j.richtig?.length){h('h5','✓ Das ist schon richtig','g');const ul=document.createElement('ul');j.richtig.forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li);});out.appendChild(ul);}
+        if(j.fehler?.length){h('h5','✗ Hier stimmt noch etwas nicht','r');j.fehler.forEach(f=>{const d=document.createElement('div');d.className='err';const w=document.createElement('b');w.textContent=(f.wo||'')+': ';d.append(w,f.problem||'');if(f.tipp){const t=document.createElement('div');t.className='tp';t.textContent='Tipp: '+f.tipp;d.appendChild(t);}out.appendChild(d);});}
+        if(j.schreibweise?.length){h('h5','✎ Aufschreiben wie in der Klausur');j.schreibweise.forEach(s=>{const d=document.createElement('div');d.className='sw';d.innerHTML='<span>Du hast geschrieben:</span> <code></code><br><span>So soll es aussehen:</span> <code></code>';const c=d.querySelectorAll('code');c[0].textContent=s.geschrieben||'';c[1].textContent=s.besser||'';out.appendChild(d);});}
+        if(mode==='final'&&j.punkte?.length){h('h5','Geschätzte Punkte');let e=0,m=0;const ul=document.createElement('ul');j.punkte.forEach(p=>{e+=+p.erreicht||0;m+=+p.max||0;const li=document.createElement('li');li.textContent=`${p.teil}: ${p.erreicht} von ${p.max}`;ul.appendChild(li);});out.appendChild(ul);h('p',`Zusammen etwa ${e} von ${b.pts} Punkten (Schätzung – die Note in der echten Klausur vergibt deine Lehrkraft).`,'small');}
+        if(mode==='hint'&&j.naechsterSchritt)h('p','Nächster Schritt: '+j.naechsterSchritt,'next1');
+        if(j.fazit)h('p',j.fazit,'small');
+        if(mode==='hint'&&j.fertig)h('p','Super – das sieht vollständig aus. Hol dir jetzt die abschließende Rückmeldung mit Musterlösung.','g');
+      }
+      if(mode==='hint')rec.h++;else{rec.f++;box.querySelector('.ph-sol').classList.add('show');}
+      save();unlock();
+    }catch(e){out.className='ph-out fb show bad';
+      out.textContent=e&&e.code==='not_granted'?'Die Foto-Rückmeldung ist für dich nicht freigeschaltet. Nutze die Selbstkontrolle oben.':(e&&e.code==='rate_limited'?'Gerade kommen zu viele Anfragen. Warte bitte ein paar Minuten und versuche es dann noch einmal.':'Das hat leider nicht geklappt. Versuche es später noch einmal oder nutze die Selbstkontrolle oben.');
+      if(e&&e.code==='not_granted')document.querySelectorAll('.photo').forEach(p=>p.hidden=true);}
+    finally{box.querySelectorAll('button').forEach(x=>x.disabled=false);unlock();}
+  };
+  box.querySelector('.ph-hint').onclick=()=>run('hint');
+  fin.onclick=()=>run('final');
+}
+const exHost=$('#exams');
+KLs.forEach((K,i)=>{const d=document.createElement('div');d.className='exam';d.id='ex-'+K.k;d.hidden=i!==0;exHost.appendChild(d);
+  d.innerHTML=`<div class="examHead"><h3>${K.title}</h3><span class="chip">ca. 90 Minuten</span><span class="chip">94 Punkte (+ Ordnung)</span><span class="chip">Taschenrechner erlaubt</span></div>`;buildExam(K,d);});
+$('#toClaude').href=CLAUDE_URL+'#m11';$('#toGh').href=GH_URL+'#m11';
+function showVer(){if(VERSION==='claude'){$('#exWrap').hidden=false;return;}const ok=st.ver==='ohne';$('#verChoose').hidden=ok;$('#verChosen').hidden=!ok;$('#exWrap').hidden=!ok;}
+$('#useNoClaude').onclick=()=>{st.ver='ohne';save();showVer();};$('#verChange').onclick=()=>{st.ver='';save();showVer();};showVer();
+document.querySelectorAll('#v-m11 [data-kl]').forEach(b=>b.onclick=()=>{document.querySelectorAll('#v-m11 [data-kl]').forEach(x=>x.classList.toggle('sel',x===b));document.querySelectorAll('#exams .exam').forEach(e=>e.hidden=e.id!=='ex-'+b.dataset.kl);});
+(async()=>{const no=()=>{if(VERSION==='claude')$('#cvNo').hidden=false;};try{if(!window.claude||!window.claude.use)return no();const s=await window.claude.use('sample');if(!s)return no();SAMPLE=s;try{SAMPLE_IMG=!!(await s.limits()).images;}catch(e){SAMPLE_IMG=false;}if(!SAMPLE_IMG)return no();
+  document.querySelectorAll('.photo').forEach(p=>p.hidden=false);document.querySelectorAll('.claudeOnly').forEach(p=>p.hidden=false);document.querySelectorAll('.noClaude').forEach(p=>p.hidden=true);}catch(e){}})();
+
+/* ================= Fortschritt & Abschluss ================= */
+const NAMES={m1:'Station 1 · Was ist eine Funktion?',m2:'Station 2 · Darstellungsformen',m3:'Station 3 · Lineare Funktionen',m4:'Station 4 · Funktionsterm anwenden',m5:'Station 5 · Term ablesen',m6:'Station 6 · Graph zeichnen',m7:'Station 7 · Term aus zwei Punkten',m8:'Station 8 · Achsenschnittpunkte',m9:'Station 9 · Schnittpunkt zweier Geraden',m10:'Station 10 · Sachaufgaben',m11:'Station 11 · Übungsklausuren'};
+const modDone=k=>MODS[k].length>0&&MODS[k].every(id=>st.tasks[id]?.ok||st.tasks[id]?.sol);
+const modOk=k=>MODS[k].filter(id=>st.tasks[id]?.ok).length;
+function updateProgress(){
+  let n=0;Object.keys(MODS).forEach(k=>{const d=modDone(k);if(d)n++;document.querySelector(`.route a[data-r="${k}"]`).classList.toggle('done',d);});
+  $('#progTxt').textContent=VERSION==='claude'?'Version mit Foto-Rückmeldung':`${n} von 11 Stationen erledigt`;
+  $('#statusList').innerHTML=Object.keys(MODS).filter(k=>VERSION!=='claude'||k==='m11').map(k=>{const tot=MODS[k].length,ok=modOk(k),sol=MODS[k].filter(id=>!st.tasks[id]?.ok&&st.tasks[id]?.sol).length;
+    return `<div><b>${NAMES[k]}</b><span class="tag">${ok} von ${tot} Übungen selbst gelöst${sol?` · ${sol} mit Lösungsweg`:''}</span></div>`;}).join('');
+  const reached=Object.keys(MODS).filter(modDone).map(k=>k.slice(1));
+  $('#proofTxt').textContent=`Lineare Funktionen (Selbstlernen): Stationen ${reached.length?reached.join(', '):'—'} bearbeitet. ${Object.keys(MODS).reduce((a,k)=>a+modOk(k),0)} von ${Object.values(MODS).flat().length} Übungen selbst richtig gelöst.`;
+}
+const SELF=['erklären, was eine Funktion ist, und mit der senkrechten Linie testen.','die sechs Darstellungsformen einer Funktion nennen.','aus einer Wertetabelle m und n bestimmen.','zu einem x-Wert den y-Wert berechnen (Version 1).','zu einem y-Wert den x-Wert berechnen (Version 2).','m und n aus einem Graphen ablesen.','den Graphen einer linearen Funktion mit Steigungsdreieck zeichnen.','aus zwei Punkten den Funktionsterm aufstellen.','die Schnittpunkte mit den Koordinatenachsen berechnen.','den Schnittpunkt zweier Geraden berechnen.','Sachaufgaben mit gesucht – gegeben – Rechnung – Antwort lösen.','eine ganze Übungsklausur zu linearen Funktionen bearbeiten.'];
+$('#selfCheck').innerHTML=SELF.map((t,i)=>`<li><label><input type="checkbox" id="sc${i}" ${st.self[i]?'checked':''}> Ich kann ${t}</label></li>`).join('');
+$('#selfCheck').addEventListener('change',e=>{const i=+e.target.id.slice(2);st.self[i]=e.target.checked;save();});
+$('#resetAll').onclick=e=>{const b=e.target;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Wirklich alles löschen? Nochmal klicken';return;}st=blank();save();location.hash='#start';location.reload();};
+
+/* ================= Name ================= */
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function drawName(){
+  const a=$('#nameArea');
+  if(NAME){a.innerHTML=`<div class="who"><span>Du arbeitest als: <b class="nob">${esc(NAME)}</b></span><button type="button" id="otherName">Nicht du? Anderen Namen eingeben</button></div>`;
+    $('#otherName').onclick=()=>{try{localStorage.removeItem(KEY+':name');}catch(e){}location.hash='#start';location.reload();};}
+  else{a.innerHTML=`<div class="def"><b>Bevor du startest:</b> Gib deinen Vor- und Nachnamen ein. Damit wird dein Fortschritt gespeichert und am Ende in deinen Abgabe-Code geschrieben.<div class="namebox"><input type="text" id="nameIn" autocomplete="off" placeholder="Vor- und Nachname" aria-label="Vor- und Nachname"><button class="main" type="button" id="nameGo">Starten</button></div><span id="nameErr" class="small"></span></div>`;
+    const go=()=>{const v=$('#nameIn').value.trim().replace(/\s+/g,' ');if(v.length<3){$('#nameErr').textContent='Bitte gib deinen vollständigen Namen ein.';return;}
+      try{localStorage.setItem(KEY+':name',v);}catch(e){}location.hash=VERSION==='claude'?'#m11':'#m1';location.reload();};
+    $('#nameGo').onclick=go;$('#nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')go();});}
+}
+drawName();
+
+/* ================= Abgabe-Code ================= */
+const TASKS=['m1','m2','m3a','m3b','m3c','m4a','m4b','m5','m6a','m6b','m6c','m7a','m7b','m7c','m8a','m8b','m8c','m9a','m9b','m9c','m10a','m10b',...EXAM_IDS];
+const GENS=['g3','g4','g5','g6','g7','g8','g9'];
+const b64e=t=>btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=t=>decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/'))));
+const hsh=t=>{let h=5381;for(const c of 'LF-salz-26'+t)h=((h*33)^c.charCodeAt(0))>>>0;return h.toString(36).slice(-5);};
+function makeCode(){
+  const k=TASKS.map(id=>{const r=st.tasks[id]||{};return [r.ok?1:0,r.sol?1:0,r.tries||0,r.tips||0];});
+  const x=GENS.map(id=>{const e=st.extra[id]||{};return [e.n||0,e.tries||0,e.tips||0,e.sol||0];});
+  const body=b64e(JSON.stringify({v:3,o:VERSION[0],f:Object.values(st.extra.foto||{}).reduce((a,r)=>[a[0]+(r.h||0),a[1]+(r.f||0)],[0,0]),n:NAME,s:st.start||0,t:Date.now(),k,x,c:SELF.map((_,i)=>st.self[i]?1:0)}));
+  return 'LF1-'+body+'-'+hsh(body);
+}
+function showCode(){$('#codeOut').value=NAME?makeCode():'Bitte gib zuerst auf der Startseite deinen Namen ein.';}
+$('#copyCode').onclick=async()=>{showCode();const ta=$('#codeOut');let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true;}catch(e){}
+  if(!ok){ta.focus();ta.select();try{ok=document.execCommand('copy');}catch(e){}}
+  $('#copyMsg').textContent=ok?'Kopiert! Füge den Code jetzt dort ein, wo du ihn abgeben sollst.':'Bitte markiere den Code oben und kopiere ihn mit Strg+C.';};
+
+/* ================= Lehrkraft-Ansicht ================= */
+const TKEY='lf-selbstlern-lehrkraft';
+let codes=[];try{codes=JSON.parse(localStorage.getItem(TKEY)||'[]');}catch(e){}
+function decode(code){const m=code.match(/^LF1-([A-Za-z0-9_-]+)-([a-z0-9]+)$/);if(!m||hsh(m[1])!==m[2])return null;try{const o=JSON.parse(b64d(m[1]));if(!o||![1,2,3].includes(o.v)||!Array.isArray(o.k))return null;while(o.k.length<TASKS.length)o.k.push(null);return o;}catch(e){return null;}}
+const STAT=[['Station 1',[0]],['Station 2',[1]],['Station 3',[2,3,4]],['Station 4',[5,6]],['Station 5',[7]],['Station 6',[8,9,10]],['Station 7',[11,12,13]],['Station 8',[14,15,16]],['Station 9',[17,18,19]],['Station 10',[20,21]],...KLs.map((K,i)=>['Übungsklausur '+(i+1),EXAM_IDS.map((id,j)=>id.startsWith(K.k)?22+j:-1).filter(j=>j>=0)])];
+const K=(o,i)=>o.k[i]||[0,0,0,0];
+const fmtT=ms=>{if(!ms)return '–';const d=new Date(ms);return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});};
+function rows(){
+  /* pro Name und Version gilt der neueste Code; Codes aus der GitHub- und der Claude-Version werden zusammengeführt */
+  const by={};codes.forEach(c=>{const o=decode(c);if(!o)return;const key=o.n.trim().toLowerCase()+'|'+(o.o||'g');if(!by[key]||by[key].t<o.t)by[key]=o;});
+  const per={};Object.values(by).forEach(o=>{const k=o.n.trim().toLowerCase();(per[k]=per[k]||[]).push(o);});
+  const act=q=>q?q[0]*1000+q[1]*100+q[2]+q[3]:-1;
+  return Object.values(per).map(L=>{L.sort((a,b)=>a.t-b.t);const last=L[L.length-1];
+    const k=TASKS.map((_,i)=>{let best=null;L.forEach(o=>{const q=o.k[i];if(q&&act(q)>=act(best))best=q;});return best;});
+    const x=(last.x||[]).map((_,i)=>[0,1,2,3].map(j=>Math.max(...L.map(o=>(o.x&&o.x[i]?o.x[i][j]:0)))));
+    const f=L.reduce((a,o)=>o.f?[a[0]+o.f[0],a[1]+o.f[1]]:a,[0,0]);
+    const vs=[...new Set(L.map(o=>o.o||'g'))];
+    return {n:last.n+(vs.length>1?' (beide Versionen)':(vs[0]==='c'?' (mit Claude)':'')),t:last.t,k,x,f};}).sort((a,b)=>a.n.localeCompare(b.n,'de'));}
+function drawTeacher(){
+  const R=rows();
+  if(!R.length){$('#resTable').innerHTML='<p class="small">Noch keine gültigen Codes eingefügt.</p>';return;}
+  const head=`<tr><th>Name</th><th>Abgabe</th>${STAT.map(s=>`<th>${s[0]}</th>`).join('')}<th>Übungen selbst gelöst</th><th>Prüfversuche</th><th>Tipps</th><th>Lösungswege</th><th>Zusatz­aufgaben</th><th>Foto-Rück­meldungen</th></tr>`;
+  const body=R.map(o=>{let ok=0,tr=0,tp=0,sl=0;o.k.forEach(q=>{if(!q)return;ok+=q[0];tr+=q[2];tp+=q[3];sl+=q[1];});const xn=(o.x||[]).reduce((a,q)=>a+q[0],0);
+    const cells=STAT.map(([,ix])=>{const g=ix.reduce((a,i)=>a+K(o,i)[0],0),v=ix.reduce((a,i)=>a+K(o,i)[2],0),t=ix.reduce((a,i)=>a+K(o,i)[3],0),l=ix.reduce((a,i)=>a+K(o,i)[1],0);
+      const cls=v===0?'s':(g===ix.length?'g':'r');return `<td class="n"><span class="${cls}">${g}/${ix.length}</span> · V ${v} · T ${t}${l?` · L ${l}`:''}</td>`;}).join('');
+    return `<tr><td class="n"><b>${esc(o.n)}</b></td><td class="n">${fmtT(o.t)}</td>${cells}<td class="n"><b>${ok}</b> / ${o.k.length}</td><td>${tr}</td><td>${tp}</td><td>${sl}</td><td>${xn}</td><td>${o.f?o.f[0]+o.f[1]:0}</td></tr>`;}).join('');
+  $('#resTable').innerHTML=`<table class="res">${head}${body}</table>`;
+}
+$('#evalBtn').onclick=()=>{const found=($('#codesIn').value.match(/LF1-[A-Za-z0-9_-]+-[a-z0-9]+/g)||[]);let good=0,bad=0;
+  found.forEach(c=>{if(decode(c)){good++;if(!codes.includes(c))codes.push(c);}else bad++;});
+  try{localStorage.setItem(TKEY,JSON.stringify(codes));}catch(e){}
+  $('#evalMsg').textContent=`${good} gültige Code(s) übernommen${bad?`, ${bad} ungültig (beschädigt oder verändert)`:''}.`;$('#codesIn').value='';drawTeacher();};
+$('#clearCodes').onclick=e=>{const b=e.target;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Wirklich leeren? Nochmal klicken';return;}b.dataset.c='';b.textContent='Liste leeren';codes=[];try{localStorage.removeItem(TKEY);}catch(e){}drawTeacher();};
+$('#copyTable').onclick=async()=>{const R=rows();const lines=[['Name','Abgabe',...STAT.flatMap(s=>[s[0]+' gelöst',s[0]+' Versuche',s[0]+' Tipps',s[0]+' Lösungswege']),'Übungen selbst gelöst','Prüfversuche','Tipps','Lösungswege','Zusatzaufgaben'].join('\t')];
+  R.forEach(o=>{let ok=0,tr=0,tp=0,sl=0;o.k.forEach(q=>{if(!q)return;ok+=q[0];tr+=q[2];tp+=q[3];sl+=q[1];});
+    lines.push([o.n,fmtT(o.t),...STAT.flatMap(([,ix])=>[ix.reduce((a,i)=>a+K(o,i)[0],0)+'/'+ix.length,ix.reduce((a,i)=>a+K(o,i)[2],0),ix.reduce((a,i)=>a+K(o,i)[3],0),ix.reduce((a,i)=>a+K(o,i)[1],0)]),ok+'/'+o.k.length,tr,tp,sl,(o.x||[]).reduce((a,q)=>a+q[0],0)].join('\t'));});
+  let ok=false;try{await navigator.clipboard.writeText(lines.join('\n'));ok=true;}catch(e){}
+  $('#evalMsg').textContent=ok?'Tabelle kopiert – in Excel einfach einfügen.':'Kopieren nicht möglich. Bitte die Tabelle markieren und mit Strg+C kopieren.';};
+drawTeacher();
+
+/* ================= Claude-Version: nur Übungsklausuren ================= */
+if(VERSION==='claude'){document.body.classList.add('cv');
+  document.title='Lineare Funktionen – Übungsklausuren mit Claude';$('.topRow h1').textContent='Übungsklausuren mit Claude';
+  const v=$('#v-start');v.querySelector('h2').textContent='Übungsklausuren mit Foto-Rückmeldung';
+  v.querySelector('.lead').innerHTML='Hier bearbeitest du die <b>Übungsklausuren zu den linearen Funktionen</b> und bekommst zu deinen Lösungsfotos eine Rückmeldung von Claude. Die Stationen 1–10 findest du in der normalen Lernseite.';
+  v.querySelectorAll(':scope>.cols,:scope>.def').forEach(e=>e.style.display='none');
+  const d=document.createElement('div');d.className='def';d.innerHTML='<b>Diese Version ist nur für dich, wenn du mindestens 18 Jahre alt bist und ein eigenes claude.ai-Konto hast.</b> Sonst nutze bitte die <a href="'+GH_URL+'#m11">Version ohne Claude</a>.<br>Gib deinen Namen genauso ein wie auf der normalen Lernseite – dann kann deine Lehrkraft beide Abgabe-Codes zusammenführen.';v.insertBefore(d,$('#nameArea'));
+  const g=$('#goM1');g.href='#m11';g.textContent='Zu den Übungsklausuren →';
+  $('#v-ende .next a').href='#m11';}
+
+/* ================= x und y fett ================= */
+const XY=/(^|[^A-Za-zÄÖÜäöüß])([xymn])(?![A-Za-zÄÖÜäöüß])/g;
+const OPS=/(^|[^A-Za-zÄÖÜäöüß])(Berechne|Bestimme|Vervollständige|Gib|Entscheide|Rechne|Schreibe|Tippe|Klicke|Zeichne|Lies|Ordne)(?![A-Za-zÄÖÜäöüß])/g;
+function wrapRe(root,RE,cls,scope){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('script,style,svg,textarea,title,b.xy,b.op,.nob,#v-lehrkraft'))return NodeFilter.FILTER_REJECT;if(scope&&!p.closest(scope))return NodeFilter.FILTER_REJECT;RE.lastIndex=0;return RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  const list=[];while(w.nextNode())list.push(w.currentNode);
+  list.forEach(n=>{const f=document.createDocumentFragment();let last=0,t=n.nodeValue;RE.lastIndex=0;let mm;
+    while((mm=RE.exec(t))){const k=mm.index+mm[1].length;f.append(t.slice(last,k));const b=document.createElement('b');b.className=cls;b.textContent=mm[2];f.append(b);last=k+mm[2].length;}
+    f.append(t.slice(last));n.replaceWith(f);});
+}
+function boldXY(root){wrapRe(root,OPS,'op','.q,.instr');wrapRe(root,XY,'xy');}
+boldXY(document.body);
+const xyObs=new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1)boldXY(n);else if(n.nodeType===3&&n.parentElement)boldXY(n.parentElement);});});
+xyObs.observe(document.body,{childList:true,subtree:true});
+
+/* ================= Navigation ================= */
+const VIEWS=['start','m1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11','ende','hilfe','lehrkraft'];
+function route(){const h=(location.hash||'#start').slice(1);let v=VIEWS.includes(h)?h:'start';
+  if(VERSION==='claude'&&/^m([1-9]|10)$/.test(v))v='m11';
+  if(!NAME&&!['start','hilfe','lehrkraft'].includes(v)){v='start';setTimeout(()=>{const i=$('#nameIn');if(i){i.focus();$('#nameErr').textContent='Bitte gib zuerst deinen Namen ein.';}},50);}
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('.route a').forEach(a=>a.classList.toggle('on',a.dataset.r===v));
+  $('#helpBtn').style.display=v==='hilfe'?'none':'';
+  if(v!=='hilfe')lastView=v;
+  if(v==='ende'){updateProgress();showCode();}
+  if(v==='lehrkraft')drawTeacher();window.scrollTo(0,0);}
+window.addEventListener('hashchange',route);
+let lastView='start';
+$('#helpBtn').onclick=()=>{location.hash='#hilfe';};
+$('#backBtn').onclick=()=>{location.hash='#'+lastView;};
+updateProgress();route();
+
+/* ---------- Schritt für Schritt: Stationen umbauen ---------- */
+['v-m1','v-m2','v-m3','v-m4','v-m5','v-m6','v-m7','v-m8','v-m9','v-m10'].forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const m=sec.querySelector('.meta');const d=document.createElement('div');d.className='modeSw';
+  d.innerHTML='<span>So möchte ich lernen:</span><button type="button" data-mode="step">Schritt für Schritt</button><button type="button" data-mode="all">Alles auf einmal</button><small>Schritt für Schritt: Links steht, was man jetzt macht, rechts dieselbe Zeile im Beispiel – Zeile für Zeile mit „Nächster Schritt“. Alles auf einmal: die ganze Rechnung sofort. Du kannst jederzeit wechseln.</small>';
+  (m||sec.querySelector('h2')).after(d);});
+document.querySelectorAll(['v-m1','v-m2','v-m3','v-m4','v-m5','v-m6','v-m7','v-m8','v-m9','v-m10'].map(i=>'#'+i+' .card').join(',')).forEach(e=>{if(e.closest('.heft,.task')||!e.querySelector('.calc'))return;AS.el(e);});
+applyMode();
+}
+</script>
+</body>
+</html>
